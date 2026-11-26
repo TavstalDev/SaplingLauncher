@@ -305,9 +305,9 @@
                         Classes="InstanceExpander"
                         Header="{Binding GroupName}"
                         IsExpanded="True">
-                        <ItemsRepeater ItemsSource="{Binding Instances}">
+                        <ItemsRepeater ItemsSource="{Binding Instances}" >
                             <ItemsRepeater.Layout>
-                                <StackLayout Orientation="Horizontal" Spacing="10" />
+                                <UniformGridLayout Orientation="Horizontal" MinRowSpacing="10" MinColumnSpacing="10" />
                             </ItemsRepeater.Layout>
                             <ItemsRepeater.ItemTemplate>
                                 <DataTemplate x:DataType="domain:InstanceModel">
