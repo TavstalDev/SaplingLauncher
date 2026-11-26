@@ -1,43 +1,41 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <SolidColorBrush x:Key="base-100" Color="#ffffff" />
-    <SolidColorBrush x:Key="base-200" Color="#ebedef" />
-    <SolidColorBrush x:Key="base-300" Color="#dfe2e6" />
+    <SolidColorBrush x:Key="base-200" Color="#f4f4f5" />
+    <SolidColorBrush x:Key="base-300" Color="#e9e9ec" />
     <SolidColorBrush x:Key="base-content" Color="#18181b" />
     <SolidColorBrush x:Key="base-overlay" Color="#B3000000" />
+    <SolidColorBrush x:Key="border-one" Color="#e0e0e4" />
+    <SolidColorBrush x:Key="border-two" Color="#d2d2d8" />
 
-    <SolidColorBrush x:Key="border-one" Color="#d1d5db" />
-    <SolidColorBrush x:Key="border-two" Color="#9ca3af" />
-
-    <SolidColorBrush x:Key="default" Color="#f3f4f6" />
-    <SolidColorBrush x:Key="default-border" Color="#d1d5db" />
+    <SolidColorBrush x:Key="default" Color="#eeeef0" />
+    <SolidColorBrush x:Key="default-border" Color="#d2d2d8" />
     <SolidColorBrush x:Key="default-content" Color="#18181b" />
 
-    <SolidColorBrush x:Key="primary" Color="#008033" />
-    <SolidColorBrush x:Key="primary-border" Color="#00481D" />
-    <SolidColorBrush x:Key="primary-content" Color="#ffffff" />
-
-    <SolidColorBrush x:Key="secondary" Color="#4b5563" />
-    <SolidColorBrush x:Key="secondary-border" Color="#374151" />
+    <SolidColorBrush x:Key="primary" Color="#00805A" />
+    <SolidColorBrush x:Key="primary-border" Color="#006648" />
+    <SolidColorBrush x:Key="primary-content" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="secondary" Color="#5B6170" />
+    <SolidColorBrush x:Key="secondary-border" Color="#444A58" />
     <SolidColorBrush x:Key="secondary-content" Color="#FFFFFF" />
 
-    <SolidColorBrush x:Key="accent" Color="#00d3bb" />
-    <SolidColorBrush x:Key="accent-content" Color="#022c26" />
+    <SolidColorBrush x:Key="accent" Color="#00a597" />
+    <SolidColorBrush x:Key="accent-content" Color="#00201d" />
 
-    <SolidColorBrush x:Key="neutral" Color="#09090b" />
+    <SolidColorBrush x:Key="neutral" Color="#1f2024" />
     <SolidColorBrush x:Key="neutral-content" Color="#FFFFFF" />
 
-    <SolidColorBrush x:Key="info" Color="#00bafe" />
-    <SolidColorBrush x:Key="info-content" Color="#042e49" />
+    <SolidColorBrush x:Key="info" Color="#0b9fe3" />
+    <SolidColorBrush x:Key="info-content" Color="#00141f" />
 
-    <SolidColorBrush x:Key="success" Color="#00d390" />
-    <SolidColorBrush x:Key="success-content" Color="#002d20" />
+    <SolidColorBrush x:Key="success" Color="#00a06a" />
+    <SolidColorBrush x:Key="success-content" Color="#001a11" />
 
-    <SolidColorBrush x:Key="warning" Color="#fcb700" />
-    <SolidColorBrush x:Key="warning-content" Color="#4d2100" />
+    <SolidColorBrush x:Key="warning" Color="#f5b000" />
+    <SolidColorBrush x:Key="warning-content" Color="#2b1400" />
 
-    <SolidColorBrush x:Key="error" Color="#ff637d" />
-    <SolidColorBrush x:Key="error-content" Color="#4d0218" />
+    <SolidColorBrush x:Key="error" Color="#ef4448" />
+    <SolidColorBrush x:Key="error-content" Color="#1a0005" />
 
-    <SolidColorBrush x:Key="text-faded" Color="#6b7280" />
-    <SolidColorBrush x:Key="text-muted" Color="#374151" />
+    <SolidColorBrush x:Key="text-faded" Color="#5F6573" />
+    <SolidColorBrush x:Key="text-muted" Color="#9499A5" />
 </ResourceDictionary>
