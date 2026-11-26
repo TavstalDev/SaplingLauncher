@@ -14,8 +14,8 @@ permissions:
 env:
   PROJECT_NAME: KonkordLauncher
   SLN_NAME: KonkordLauncher.sln
-  CSPROJ_PATH: ./KonkordLauncher/KonkordLauncher.csproj
-  TEST_PROJECT: ./KonkordLauncher.Tests/KonkordLauncher.Tests.csproj
+  CSPROJ_PATH: ./Desktop/Desktop.csproj
+  TEST_PROJECT: ./Tests/Tests.csproj
   DOTNET_VERSION: 10.0.x
 
 jobs:

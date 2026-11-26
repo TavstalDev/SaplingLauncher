@@ -8,7 +8,7 @@ on:
 
 env:
   SLN_NAME: KonkordLauncher.sln
-  TEST_PROJECT: ./KonkordLauncher.Tests/KonkordLauncher.Tests.csproj
+  TEST_PROJECT: ./Tests/Tests.csproj
 
 permissions:
   contents: read
