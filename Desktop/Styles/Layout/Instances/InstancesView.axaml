@@ -35,11 +35,25 @@
         <Setter Property="Margin" Value="0" />
     </Style>
 
-    <Style Selector="ListBox.InstancesPageContainer &gt; ListBoxItem:selected /template/ ContentPresenter">
+    <Style Selector="ListBox.InstancesPageContainer &gt; ListBoxItem /template/ ContentPresenter#PART_ContentPresenter">
         <Setter Property="Background" Value="Transparent" />
     </Style>
-
-    <Style Selector="ListBox.InstancesPageContainer &gt; ListBoxItem:pointerover /template/ ContentPresenter">
+    <Style Selector="ListBox.InstancesPageContainer &gt; ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="ListBox.InstancesPageContainer &gt; ListBoxItem:pressed /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="ListBox.InstancesPageContainer &gt; ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="ListBox.InstancesPageContainer &gt; ListBoxItem:selected:focus /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="ListBox.InstancesPageContainer &gt; ListBoxItem:selected:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="ListBox.InstancesPageContainer &gt; ListBoxItem:selected:pressed /template/ ContentPresenter#PART_ContentPresenter">
         <Setter Property="Background" Value="Transparent" />
     </Style>
     <!--  End Of InstancesPageContainer  -->

@@ -13,11 +13,25 @@
         <Setter Property="Margin" Value="0,0,0,12" />
     </Style>
 
-    <Style Selector="ListBox.PlayPageContainer &gt; ListBoxItem:selected /template/ ContentPresenter">
+    <Style Selector="ListBox.PlayPageContainer &gt; ListBoxItem /template/ ContentPresenter#PART_ContentPresenter">
         <Setter Property="Background" Value="Transparent" />
     </Style>
-
-    <Style Selector="ListBox.PlayPageContainer &gt; ListBoxItem:pointerover /template/ ContentPresenter">
+    <Style Selector="ListBox.PlayPageContainer &gt; ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="ListBox.PlayPageContainer &gt; ListBoxItem:pressed /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="ListBox.PlayPageContainer &gt; ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="ListBox.PlayPageContainer &gt; ListBoxItem:selected:focus /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="ListBox.PlayPageContainer &gt; ListBoxItem:selected:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="ListBox.PlayPageContainer &gt; ListBoxItem:selected:pressed /template/ ContentPresenter#PART_ContentPresenter">
         <Setter Property="Background" Value="Transparent" />
     </Style>
     <!--  End Of PlayPageContainer  -->

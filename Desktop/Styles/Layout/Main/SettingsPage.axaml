@@ -76,11 +76,25 @@
         <Setter Property="Margin" Value="0" />
     </Style>
 
-    <Style Selector="ListBox.SettingsPageContainer &gt; ListBoxItem:selected /template/ ContentPresenter">
+    <Style Selector="ListBox.SettingsPageContainer &gt; ListBoxItem /template/ ContentPresenter#PART_ContentPresenter">
         <Setter Property="Background" Value="Transparent" />
     </Style>
-
-    <Style Selector="ListBox.SettingsPageContainer &gt; ListBoxItem:pointerover /template/ ContentPresenter">
+    <Style Selector="ListBox.SettingsPageContainer &gt; ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="ListBox.SettingsPageContainer &gt; ListBoxItem:pressed /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="ListBox.SettingsPageContainer &gt; ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="ListBox.SettingsPageContainer &gt; ListBoxItem:selected:focus /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="ListBox.SettingsPageContainer &gt; ListBoxItem:selected:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="ListBox.SettingsPageContainer &gt; ListBoxItem:selected:pressed /template/ ContentPresenter#PART_ContentPresenter">
         <Setter Property="Background" Value="Transparent" />
     </Style>
     <!--  End Of SettingsPageContainer  -->
@@ -120,6 +134,7 @@
     <!--  Setting Name  -->
     <Style Selector="TextBlock.SettingsName">
         <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Foreground" Value="{DynamicResource base-content}" />
     </Style>
 
     <!--  Setting Description  -->
