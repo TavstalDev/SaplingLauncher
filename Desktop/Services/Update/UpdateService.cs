@@ -23,6 +23,20 @@ public class UpdateService : IUpdateService
     }
 
     /// <inheritdoc />
+    public bool IsPortable()
+    {
+        try
+        {
+            return !_updateManager.IsInstalled;
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "An error occurred while checking portable status.");
+            return false;
+        }
+    }
+
+    /// <inheritdoc />
     public async Task<bool> CheckAsync(CancellationToken cancellationToken = default)
     {
         try
