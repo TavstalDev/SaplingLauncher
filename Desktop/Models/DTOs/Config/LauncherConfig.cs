@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Text.Json.Serialization;
 using Tavstal.KonkordLauncher.Desktop.Models.Enums;
+using Tavstal.KonkordLauncher.Desktop.Services.Update;
 
 namespace Tavstal.KonkordLauncher.Desktop.Models.DTOs.Config;
 
@@ -21,6 +22,28 @@ public class LauncherConfig
         Language = "en"; // Default language
         Theme = EThemeType.DARK; // Default theme type
         var workingDir = Directory.GetCurrentDirectory();
+        AssetsDirectoryPath = Path.Combine(workingDir, "assets");
+        CacheDirectoryPath = Path.Combine(workingDir, "cache");
+        IconsDirectoryPath = Path.Combine(workingDir, "icons");
+        InstancesDirectoryPath = Path.Combine(workingDir, "instances");
+        JavaDirectoryPath = Path.Combine(workingDir, "java");
+        LibrariesDirectoryPath = Path.Combine(workingDir, "libraries");
+        ManifestsDirectoryPath = Path.Combine(workingDir, "manifests");
+        TranslationsDirectoryPath = Path.Combine(workingDir, "translations");
+        VersionsDirectoryPath = Path.Combine(workingDir, "versions");
+    }
+
+    /// <summary>
+    ///     Creates a new instance with provided working directory.
+    /// </summary>
+    /// <param name="workingDir">The work directory to be used.</param>
+    public LauncherConfig(string workingDir)
+    {
+        EnableAutomaticUpdates = true;
+        UpdateInterval = 24; // Default to 24 hours
+        NextUpdateCheck = DateTime.MinValue; // Default to never checked
+        Language = "en"; // Default language
+        Theme = EThemeType.DARK; // Default theme type
         AssetsDirectoryPath = Path.Combine(workingDir, "assets");
         CacheDirectoryPath = Path.Combine(workingDir, "cache");
         IconsDirectoryPath = Path.Combine(workingDir, "icons");

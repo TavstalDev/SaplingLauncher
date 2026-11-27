@@ -21,6 +21,19 @@ public class CoreConfig
     }
 
     /// <summary>
+    ///     Creates a new instance with default values.
+    /// </summary>
+    /// <param name="workDir">The default working directory to be used.</param>
+    public CoreConfig(string workDir)
+    {
+        Launcher = new LauncherConfig(workDir);
+        Java = new JavaConfig();
+        Minecraft = new MinecraftConfig();
+        Misc = new MiscConfig();
+        CacheRefreshDate = DateTime.UtcNow;
+    }
+
+    /// <summary>
     ///     Creates a new instance with the given settings.
     /// </summary>
     /// <param name="launcher">The launcher settings.</param>

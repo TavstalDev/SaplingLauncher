@@ -21,6 +21,7 @@ using Tavstal.KonkordLauncher.Desktop.Models.DTOs.MetaCache;
 using Tavstal.KonkordLauncher.Desktop.Serialization;
 using Tavstal.KonkordLauncher.Desktop.Services.Presentation.Abstractions;
 using Tavstal.KonkordLauncher.Desktop.Services.Storage;
+using Tavstal.KonkordLauncher.Desktop.Services.Update;
 using File = System.IO.File;
 using ModrinthJsonContext = Tavstal.KonkordLauncher.Desktop.Serialization.ModrinthJsonContext;
 using Version = Modrinth.Models.Version;
@@ -31,17 +32,16 @@ namespace Tavstal.KonkordLauncher.Desktop.Services.Content;
 public class MetaCacheService : IMetaCacheService, IHostedService
 {
     private readonly IBitmapService _bitmapService;
-    private readonly ConcurrentDictionary<string, MetaCache> _cache = new();
-    private readonly MemoryCache _fileMemoryCache = new(new MemoryCacheOptions { SizeLimit = 300 });
-
-    private readonly HttpClient _httpClient = new();
     private readonly ILauncherStore _launcherStore;
     private readonly IBeaconLogger _logger;
-    private readonly string _metaCachePath = Path.Combine(Directory.GetCurrentDirectory(), "meta.json");
     private readonly IModrinthApiClient _modrinthApiClient;
+    private readonly HttpClient _httpClient;
+    private readonly ConcurrentDictionary<string, MetaCache> _cache = new();
+    private readonly MemoryCache _fileMemoryCache = new(new MemoryCacheOptions { SizeLimit = 300 });
     private readonly TimeSpan _projectCacheDuration = TimeSpan.FromHours(24);
     private readonly SemaphoreSlim _saveLock = new(1, 1);
     private readonly TimeSpan _searchCacheDuration = TimeSpan.FromHours(1);
+    private readonly string _metaCachePath;
 
     /// <summary>
     ///     Initializes a new instance of the <see cref="MetaCacheService" /> class.
@@ -50,13 +50,18 @@ public class MetaCacheService : IMetaCacheService, IHostedService
     /// <param name="launcherStore">Launcher store used to resolve cache directory settings.</param>
     /// <param name="bitmapService">Bitmap service used to decode and cache images fetched from the web.</param>
     /// <param name="modrinthApiClient">API client used to fetch data from Modrinth when cache misses occur.</param>
+    /// <param name="httpClientFactory">The http client factory used to create the http client.</param>
+    /// <param name="updateService">The update service used to check the portable status of the application.</param>
     public MetaCacheService(IBeaconLogger<MetaCacheService> logger, ILauncherStore launcherStore,
-        IBitmapService bitmapService, IModrinthApiClient modrinthApiClient)
+        IBitmapService bitmapService, IModrinthApiClient modrinthApiClient, IHttpClientFactory httpClientFactory,
+        IUpdateService updateService)
     {
         _logger = logger;
         _launcherStore = launcherStore;
         _bitmapService = bitmapService;
         _modrinthApiClient = modrinthApiClient;
+        _httpClient = httpClientFactory.CreateClient("default");
+        _metaCachePath = Path.Combine(updateService.IsPortable() ? Directory.GetCurrentDirectory() : Program.GetApplicationDir(), "meta.json");
     }
 
     public async Task StartAsync(CancellationToken cancellationToken)

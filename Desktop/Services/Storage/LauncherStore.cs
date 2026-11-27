@@ -5,6 +5,9 @@ using System.IO;
 using System.Text.Json.Serialization.Metadata;
 using System.Threading;
 using System.Threading.Tasks;
+using Tavstal.BeaconSDK.Enums;
+using Tavstal.BeaconSDK.Helpers.IO;
+using Tavstal.BeaconSDK.Helpers.Platform;
 using Tavstal.BeaconSDK.Helpers.Serialization;
 using Tavstal.BeaconSDK.Models.Instance;
 using Tavstal.BeaconSDK.Models.Logging;
@@ -12,22 +15,28 @@ using Tavstal.BeaconSDK.Services.Abstractions;
 using Tavstal.KonkordLauncher.Desktop.Models.DTOs;
 using Tavstal.KonkordLauncher.Desktop.Models.DTOs.Config;
 using Tavstal.KonkordLauncher.Desktop.Serialization;
+using Tavstal.KonkordLauncher.Desktop.Services.Update;
 
 namespace Tavstal.KonkordLauncher.Desktop.Services.Storage;
 
 /// <inheritdoc />
 public class LauncherStore : ILauncherStore
 {
-    private readonly string _accountsPath = Path.Combine(Directory.GetCurrentDirectory(), "accounts.json");
-    private readonly ConcurrentDictionary<string, (DateTime lastWritten, object data)> _cache = [];
-    private readonly string _instancesPath = Path.Combine(Directory.GetCurrentDirectory(), "instances.json");
-    private readonly string _launcherConfigPath = Path.Combine(Directory.GetCurrentDirectory(), "config.json");
     private readonly IBeaconLogger _logger;
+    private readonly string _workDir;
+    private readonly string _accountsPath;
+    private readonly string _instancesPath;
+    private readonly string _launcherConfigPath;
     private readonly string _tempDir = Path.Combine(Path.GetTempPath(), $"kl-{Guid.NewGuid()}");
+    private readonly ConcurrentDictionary<string, (DateTime lastWritten, object data)> _cache = [];
 
-    public LauncherStore(IBeaconLogger<LauncherStore> logger)
+    public LauncherStore(IBeaconLogger<LauncherStore> logger, IUpdateService updateService)
     {
         _logger = logger;
+        _workDir = updateService.IsPortable() ? Directory.GetCurrentDirectory() : Program.GetApplicationDir();
+        _accountsPath = Path.Combine(_workDir, "accounts.json");
+        _instancesPath = Path.Combine(_workDir, "instances.json");
+        _launcherConfigPath = Path.Combine(_workDir, "config.json");
         Directory.CreateDirectory(_tempDir);
     }
 
@@ -52,7 +61,7 @@ public class LauncherStore : ILauncherStore
     {
         return await ReadOrRecreateAsync(_launcherConfigPath, () =>
         {
-            var config = new CoreConfig();
+            var config = new CoreConfig(_workDir);
             if (screenResolution != null)
             {
                 config.Minecraft.WindowWidth = screenResolution.X;
