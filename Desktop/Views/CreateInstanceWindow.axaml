@@ -11,10 +11,10 @@
     xmlns:localization="clr-namespace:Tavstal.KonkordLauncher.Desktop.Localization"
     Title="{localization:Translate instance.create.title}"
     Width="900"
-    Height="500"
+    Height="550"
     MinWidth="900"
-    MinHeight="500"
-    d:DesignHeight="500"
+    MinHeight="550"
+    d:DesignHeight="550"
     d:DesignWidth="900"
     x:DataType="vm:CreateInstanceViewModel"
     Background="Transparent"
@@ -41,17 +41,10 @@
                 <templates:CustomTitleBar />
 
                 <!--  Main Content  -->
-                <Grid Grid.Row="1" RowDefinitions="Auto, Auto, *">
-                    <!--  Title  -->
-                    <TextBlock
-                        Margin="25,0,25,15"
-                        HorizontalAlignment="Left"
-                        Classes="InstanceTitle"
-                        Text="{localization:Translate instance.create.instance.title}" />
-
+                <Grid Grid.Row="1" RowDefinitions="Auto, *">
                     <!--  Tab Buttons  -->
                     <Border
-                        Grid.Row="1"
+                        Grid.Row="0"
                         Margin="25,0,25,0"
                         Classes="SettingsTabBorder">
                         <WrapPanel Classes="SettingsTabWrapper">
@@ -81,7 +74,7 @@
 
                     <!--  Content  -->
                     <Carousel
-                        Grid.Row="2"
+                        Grid.Row="1"
                         Margin="0,15,0,0"
                         SelectedIndex="{Binding SelectedTab}">
                         <Carousel.PageTransition>

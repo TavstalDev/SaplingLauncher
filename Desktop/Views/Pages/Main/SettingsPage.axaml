@@ -16,12 +16,9 @@
         <DataTemplate x:DataType="domain:InstanceModel" DataType="domain:InstanceModel" />
     </UserControl.DataTemplates>
 
-    <Grid Margin="20,20,20,0" RowDefinitions="Auto, Auto, *">
-        <!--  Title  -->
-        <TextBlock Classes="MainContentTitle" Text="{localization:Translate main.page.settings.title}" />
-
+    <Grid Classes="MainContentArea" RowDefinitions="Auto, *">
         <!--  Settings Buttons  -->
-        <Border Grid.Row="1" Classes="SettingsTabBorder">
+        <Border Grid.Row="0" Classes="SettingsTabBorder">
             <WrapPanel Classes="SettingsTabWrapper">
                 <Button
                     Name="LauncherSettingsBtn"
@@ -52,7 +49,7 @@
 
         <!--  Settings Content  -->
         <Carousel
-            Grid.Row="2"
+            Grid.Row="1"
             Margin="0,15,0,0"
             SelectedIndex="{Binding CurrentSettingsTab}">
             <Carousel.PageTransition>

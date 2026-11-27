@@ -14,7 +14,7 @@
     mc:Ignorable="d">
 
     <Grid
-        Margin="20"
+        Classes="MainContentArea"
         RowDefinitions="Auto, *"
         RowSpacing="10">
         <!--  Title  -->

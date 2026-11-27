@@ -8,8 +8,7 @@
             <ControlTemplate>
                 <Border
                     x:Name="PART_DragArea"
-                    HorizontalAlignment="Stretch"
-                    Background="{TemplateBinding Background}">
+                    HorizontalAlignment="Stretch">
                     <Grid ColumnDefinitions="*, Auto">
                         <TextBlock Classes="WindowTitle" Text="{Binding $parent[Window].Title}" />
 

@@ -63,7 +63,8 @@
         </DataTemplate>
     </UserControl.DataTemplates>
 
-    <Grid Classes="MainContentArea" RowDefinitions="Auto, *">
+    <Grid Classes="MainContentArea"
+          RowDefinitions="Auto, *">
         <Grid ColumnDefinitions="*, Auto">
             <!--  Title  -->
             <TextBlock Classes="MainContentTitle" Text="{localization:Translate main.page.accounts.title}" />
@@ -76,10 +77,22 @@
             </Button>
         </Grid>
         <!--  No accounts text  -->
-        <TextBlock
-            Grid.Row="1"
-            IsVisible="{Binding !Accounts.AccountData.HasAccounts}"
-            Text="{localization:Translate main.page.accounts.empty}" />
+        <Grid Grid.Row="1" RowDefinitions="*, Auto, Auto, *"
+              RowSpacing="10"
+              IsVisible="{Binding !Accounts.AccountData.HasAccounts}">
+            <TextBlock
+                Grid.Row="1"
+                Classes="FontAwesome"
+                FontSize="24"
+                Foreground="{DynamicResource text-faded}"
+                Text="&#xf01c;"
+                HorizontalAlignment="Center"/>
+            <TextBlock
+                Grid.Row="2"
+                Foreground="{DynamicResource text-faded}"
+                Text="{localization:Translate main.page.accounts.empty}"
+                HorizontalAlignment="Center"/>
+        </Grid>
         <!--  Accounts Grid  -->
         <ListBox
             Grid.Row="1"

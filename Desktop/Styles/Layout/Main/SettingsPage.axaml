@@ -73,7 +73,7 @@
     <Style Selector="ListBox.SettingsPageContainer &gt; ListBoxItem">
         <Setter Property="Focusable" Value="False" />
         <Setter Property="Padding" Value="0" />
-        <Setter Property="Margin" Value="0" />
+        <Setter Property="Margin" Value="0, 0, 0, 20" />
     </Style>
 
     <Style Selector="ListBox.SettingsPageContainer &gt; ListBoxItem /template/ ContentPresenter#PART_ContentPresenter">
@@ -105,7 +105,7 @@
         <Setter Property="Orientation" Value="Vertical" />
     </Style>
     <Style Selector="Grid.SettingsWrapper">
-        <Setter Property="RowSpacing" Value="10" />
+        <Setter Property="RowSpacing" Value="20" />
         <Setter Property="ColumnSpacing" Value="10" />
     </Style>
 
@@ -116,7 +116,7 @@
         <Setter Property="CornerRadius" Value="8" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="Padding" Value="10" />
-        <Setter Property="Margin" Value="0, 0, 0, 20" />
+        <Setter Property="Margin" Value="0" />
     </Style>
 
     <!--  Category Title  -->

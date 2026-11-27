@@ -23,7 +23,7 @@
 
     <!--  MainContentArea Grid  -->
     <Style Selector="Grid.MainContentArea">
-        <Setter Property="Margin" Value="20" />
+        <Setter Property="Margin" Value="0" />
     </Style>
 
     <!--  MainContentTitle  -->
@@ -51,7 +51,7 @@
 
     <!--  Window Button Panel  -->
     <Style Selector="StackPanel.WindowBtnPanel">
-        <Setter Property="Margin" Value="0, 12, 12 ,12" />
+        <Setter Property="Margin" Value="12" />
         <Setter Property="HorizontalAlignment" Value="Right" />
         <Setter Property="Orientation" Value="Horizontal" />
         <Setter Property="Spacing" Value="8" />

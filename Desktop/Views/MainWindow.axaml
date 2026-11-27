@@ -210,7 +210,7 @@
                         <templates:CustomTitleBar />
 
                         <!--  Content Area  -->
-                        <Border Grid.Row="1" Margin="0,0,0,20">
+                        <Border Grid.Row="1" Margin="20">
                             <Carousel SelectedIndex="{Binding CurrentPageIndex}">
                                 <Carousel.PageTransition>
                                     <CompositePageTransition>

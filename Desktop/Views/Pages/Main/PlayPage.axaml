@@ -269,16 +269,11 @@
     </UserControl.Resources>
 
     <Grid
-        Margin="20,15,5,0"
         Classes="MainContentArea"
         RowDefinitions="Auto, *">
-        <Grid
-            Grid.Row="0"
-            Margin="0,0,15,20"
-            ColumnDefinitions="*, Auto">
+        <Grid ColumnDefinitions="*, Auto">
             <!--  Title  -->
             <TextBlock
-                Margin="0"
                 Classes="MainContentTitle"
                 Text="{localization:Translate main.page.play.title}" />
             <!--  Add instance button  -->
@@ -289,11 +284,25 @@
                 <TextBlock Classes="FontAwesome" Text="&#x2b;" />
             </Button>
         </Grid>
+
         <!--  No instances text  -->
-        <TextBlock
-            Grid.Row="1"
-            IsVisible="{Binding !Instances.HasInstances}"
-            Text="{localization:Translate main.page.play.empty}" />
+        <Grid Grid.Row="1" RowDefinitions="*, Auto, Auto, *"
+              RowSpacing="10"
+                    IsVisible="{Binding !Instances.HasInstances}">
+            <TextBlock
+                Grid.Row="1"
+                Classes="FontAwesome"
+                FontSize="24"
+                Foreground="{DynamicResource text-faded}"
+                Text="&#xf01c;"
+                HorizontalAlignment="Center"/>
+            <TextBlock
+                Grid.Row="2"
+                Foreground="{DynamicResource text-faded}"
+                Text="{localization:Translate main.page.play.empty}"
+                HorizontalAlignment="Center"/>
+        </Grid>
+
         <!--  Instances on Play Page  -->
         <ListBox
             Grid.Row="1"

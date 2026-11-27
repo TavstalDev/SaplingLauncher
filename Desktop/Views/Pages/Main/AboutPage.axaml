@@ -16,12 +16,9 @@
         <DataTemplate x:DataType="domain:InstanceModel" DataType="domain:InstanceModel" />
     </UserControl.DataTemplates>
 
-    <Grid Margin="20,20,20,0" RowDefinitions="Auto, Auto, *">
-        <!--  Title  -->
-        <TextBlock Classes="MainContentTitle" Text="{localization:Translate about.tab.about}" />
-
+    <Grid Classes="MainContentArea" RowDefinitions="Auto, *">
         <!--  Tab Buttons  -->
-        <Border Grid.Row="1" Classes="SettingsTabBorder">
+        <Border Grid.Row="0" Classes="SettingsTabBorder">
             <WrapPanel Classes="SettingsTabWrapper">
                 <Button
                     Name="AboutInfoBtn"
@@ -46,8 +43,8 @@
 
         <!--  Content  -->
         <Carousel
-            Grid.Row="2"
-            Margin="0,15,0,0"
+            Grid.Row="1"
+            Margin="0, 15, 0, 0"
             SelectedIndex="{Binding CurrentAboutTab}">
             <Carousel.PageTransition>
                 <CompositePageTransition>
@@ -55,7 +52,6 @@
                 </CompositePageTransition>
             </Carousel.PageTransition>
             <Carousel.Items>
-
                 <!--  About  -->
                 <ScrollViewer>
                     <Grid Classes="AboutWrapper" RowDefinitions="Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto">

@@ -49,19 +49,29 @@
     </UserControl.DataTemplates>
 
     <Grid
-        Margin="20,20,10,0"
         Classes="MainContentArea"
         RowDefinitions="Auto, Auto, *">
         <!--  Title  -->
         <TextBlock
-            Margin="0,0,0,20"
             Classes="MainContentTitle"
             Text="{localization:Translate main.page.patch.title}" />
         <!--  Empty text  -->
-        <TextBlock
-            Grid.Row="1"
-            IsVisible="{Binding !HasPatches}"
-            Text="{localization:Translate main.page.patch.empty}" />
+        <Grid Grid.Row="1" RowDefinitions="*, Auto, Auto, *"
+              RowSpacing="10"
+              IsVisible="{Binding !HasPatches}">
+            <TextBlock
+                Grid.Row="1"
+                Classes="FontAwesome"
+                FontSize="24"
+                Foreground="{DynamicResource text-faded}"
+                Text="&#xf01c;"
+                HorizontalAlignment="Center"/>
+            <TextBlock
+                Grid.Row="2"
+                Foreground="{DynamicResource text-faded}"
+                Text="{localization:Translate main.page.patch.empty}"
+                HorizontalAlignment="Center"/>
+        </Grid>
         <!--  News Grid  -->
         <ListBox
             Grid.Row="2"
