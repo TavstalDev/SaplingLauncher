@@ -84,62 +84,6 @@
         <Setter Property="Orientation" Value="Vertical" />
     </Style>
 
-    <!--  Scrollable Tab Control  -->
-    <Style Selector="TabControl.ModalVerticalTab">
-        <Setter Property="CornerRadius" Value="8" />
-        <Setter Property="Padding" Value="0" />
-        <Setter Property="Template">
-            <ControlTemplate>
-                <Border
-                    HorizontalAlignment="{TemplateBinding HorizontalAlignment}"
-                    VerticalAlignment="{TemplateBinding VerticalAlignment}"
-                    Background="{TemplateBinding Background}"
-                    BorderBrush="{TemplateBinding BorderBrush}"
-                    BorderThickness="{TemplateBinding BorderThickness}"
-                    CornerRadius="{TemplateBinding CornerRadius}">
-                    <DockPanel>
-                        <ScrollViewer
-                            Margin="0"
-                            DockPanel.Dock="{TemplateBinding TabStripPlacement}"
-                            HorizontalScrollBarVisibility="Disabled"
-                            VerticalScrollBarVisibility="Auto">
-                            <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" />
-                        </ScrollViewer>
-                        <ContentPresenter
-                            Name="PART_SelectedContentHost"
-                            Margin="{TemplateBinding Padding}"
-                            HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
-                            VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
-                            Content="{TemplateBinding SelectedContent}"
-                            ContentTemplate="{TemplateBinding SelectedContentTemplate}" />
-                    </DockPanel>
-                </Border>
-            </ControlTemplate>
-        </Setter>
-    </Style>
-
-    <!--  Scrollable Tab Item  -->
-    <Style Selector="TabItem.ModalVerticalTabItem">
-        <Setter Property="FontSize" Value="18" />
-        <Setter Property="Background" Value="{DynamicResource base-100}" />
-        <Setter Property="Foreground" Value="{DynamicResource base-content}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource border-two}" />
-        <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="CornerRadius" Value="8, 0, 0, 8" />
-        <Setter Property="Padding" Value="15 0" />
-        <Setter Property="Margin" Value="0" />
-    </Style>
-
-    <!--  Selected Scrollable Tab Item  -->
-    <Style Selector="TabItem.ModalVerticalTabItem:selected">
-        <Setter Property="Background" Value="{DynamicResource base-200}" />
-    </Style>
-
-    <!--  Hide the selected pipe in Scrollable Tab Item  -->
-    <Style Selector="TabItem.ModalVerticalTabItem:selected /template/ Border#PART_SelectedPipe">
-        <Setter Property="IsVisible" Value="False" />
-    </Style>
-
     <!--  Scrollable Wrapper Border for Modals  -->
     <Style Selector="Border.ModalScrollableWrapper">
         <Setter Property="Background" Value="{DynamicResource base-100}" />
@@ -155,32 +99,10 @@
         <Setter Property="RowSpacing" Value="15" />
     </Style>
 
-    <!--  ScrollViewer for Modals  -->
-    <Style Selector="ScrollViewer.ModalScrollViewer">
-        <Setter Property="Padding" Value="0,0,15,0" />
-    </Style>
-
-    <!--  Scrollable Inner Wrapper Border for Modals  -->
-    <Style Selector="Border.ModalInnerScrollableWrapper">
-        <Setter Property="Background" Value="{DynamicResource base-200}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource border-two}" />
-        <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="CornerRadius" Value="0, 8, 8, 0" />
-        <Setter Property="Padding" Value="15,15,10,15" />
-        <Setter Property="Margin" Value="0, -2, 0, 0" />
-    </Style>
-
     <!--  ScrollViewer for Tables  -->
     <Style Selector="ScrollViewer.TableScrollViewer">
         <Setter Property="HorizontalScrollBarVisibility" Value="Auto" />
         <Setter Property="VerticalAlignment" Value="Stretch" />
-    </Style>
-
-    <!--  Grid Title  -->
-    <Style Selector="TextBlock.ModalGridTitle">
-        <Setter Property="FontSize" Value="20" />
-        <Setter Property="FontWeight" Value="500" />
-        <Setter Property="Foreground" Value="{DynamicResource default-content}" />
     </Style>
 
     <!--  Grid Inner Content  -->

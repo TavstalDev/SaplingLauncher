@@ -1,9 +1,4 @@
 <Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <!--  Window Style  -->
-    <Style Selector="Border.InstanceView">
-        <Setter Property="Padding" Value="30" />
-    </Style>
-
     <!--  Title Style  -->
     <Style Selector="TextBlock.InstanceTitle">
         <Setter Property="FontSize" Value="20" />
@@ -12,14 +7,6 @@
         <Setter Property="Margin" Value="0, 0, 0, 20" />
         <Setter Property="HorizontalAlignment" Value="Center" />
         <Setter Property="TextAlignment" Value="Center" />
-    </Style>
-
-    <!--  Category Style  -->
-    <Style Selector="TextBlock.InstanceCategory">
-        <Setter Property="FontSize" Value="16" />
-        <Setter Property="FontWeight" Value="SemiBold" />
-        <Setter Property="Margin" Value="0,5" />
-        <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
 
     <!--  InstancesPageContainer  -->
@@ -57,29 +44,6 @@
         <Setter Property="Background" Value="Transparent" />
     </Style>
     <!--  End Of InstancesPageContainer  -->
-
-    <!--  Instance Wrapper Border  -->
-    <Style Selector="Border.InstanceWrapper">
-        <Setter Property="Background" Value="{DynamicResource base-100}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource border-two}" />
-        <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="CornerRadius" Value="0, 8, 8, 8" />
-        <Setter Property="Margin" Value="0,-2,0,0" />
-    </Style>
-
-    <!--  Instance Wrapper Grid  -->
-    <Style Selector="Grid.InstanceWrapper">
-        <Setter Property="ColumnSpacing" Value="15" />
-        <Setter Property="RowSpacing" Value="15" />
-        <Setter Property="Margin" Value="25,20,50,25" />
-    </Style>
-
-    <!--  Instance Modpack Wrapper  -->
-    <Style Selector="Grid.InstanceModpackWrapper">
-        <Setter Property="ColumnSpacing" Value="15" />
-        <Setter Property="RowSpacing" Value="15" />
-        <Setter Property="Margin" Value="25,20,25,25" />
-    </Style>
 
     <!--  Instance Icon  -->
     <Style Selector="Image.InstanceIcon">
@@ -179,14 +143,6 @@
         <Setter Property="Orientation" Value="Horizontal" />
         <Setter Property="HorizontalAlignment" Value="Right" />
         <Setter Property="Spacing" Value="10" />
-    </Style>
-
-    <!--  Instance Button TextBlock  -->
-    <Style Selector="TextBlock.InstanceButtonText">
-        <Setter Property="FontSize" Value="15" />
-        <Setter Property="FontWeight" Value="600" />
-        <Setter Property="Foreground" Value="{DynamicResource default-content}" />
-        <Setter Property="Padding" Value="5" />
     </Style>
 
     <!--  Mod Card  -->

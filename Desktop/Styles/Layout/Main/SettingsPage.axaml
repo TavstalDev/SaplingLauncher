@@ -105,8 +105,8 @@
         <Setter Property="Orientation" Value="Vertical" />
     </Style>
     <Style Selector="Grid.SettingsWrapper">
-        <Setter Property="RowSpacing" Value="20" />
-        <Setter Property="ColumnSpacing" Value="20" />
+        <Setter Property="RowSpacing" Value="10" />
+        <Setter Property="ColumnSpacing" Value="10" />
     </Style>
 
     <!--  Category Border  -->

@@ -35,10 +35,4 @@
         <Setter Property="Margin" Value="0, 0, 0, 8" />
         <Setter Property="TextWrapping" Value="Wrap" />
     </Style>
-
-    <Style Selector="TextBlock.NewsCardDescription">
-        <Setter Property="Foreground" Value="{DynamicResource base-content}" />
-        <Setter Property="Margin" Value="0, 0, 0, 8" />
-        <Setter Property="TextWrapping" Value="Wrap" />
-    </Style>
 </Styles>

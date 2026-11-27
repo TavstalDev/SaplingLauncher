@@ -13,14 +13,6 @@
         <Setter Property="Padding" Value="2" />
     </Style>
 
-    <!--  Label  -->
-    <Style Selector="Label.SidebarLabel">
-        <Setter Property="FontSize" Value="14" />
-        <Setter Property="HorizontalAlignment" Value="Center" />
-        <Setter Property="VerticalAlignment" Value="Center" />
-        <Setter Property="Foreground" Value="{DynamicResource text-muted}" />
-    </Style>
-
     <!--  MainContentArea Border  -->
     <Style Selector="Border.MainContentArea">
         <Setter Property="Background" Value="{DynamicResource base-100}" />

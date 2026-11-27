@@ -44,23 +44,6 @@
         <Setter Property="Foreground" Value="{DynamicResource base-content}" />
     </Style>
 
-    <!--  Progress Bar  -->
-    <Style Selector="ProgressBar.AccountsModalProgress">
-        <Setter Property="Height" Value="4" />
-        <Setter Property="Width" Value="300" />
-        <Setter Property="IsIndeterminate" Value="True" />
-        <Setter Property="Margin" Value="0,10,0,0" />
-    </Style>
-
-    <!--  Progress Text  -->
-    <Style Selector="TextBlock.AccountsModalProgressText">
-        <Setter Property="Foreground" Value="{DynamicResource default-content}" />
-        <Setter Property="HorizontalAlignment" Value="Center" />
-        <Setter Property="TextAlignment" Value="Center" />
-        <Setter Property="Margin" Value="30, 0, 30, 10" />
-        <Setter Property="TextWrapping" Value="Wrap" />
-    </Style>
-
     <!--  Progress Wrapper  -->
     <Style Selector="WrapPanel.AccountsModalProgressWrapper">
         <Setter Property="Orientation" Value="Horizontal" />
