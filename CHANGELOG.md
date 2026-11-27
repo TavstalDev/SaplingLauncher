@@ -40,8 +40,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (`IAsyncInitializable`) and a `NoopHostLifetime` for headless scenarios.
 - **Utilities**: `MemoryHelper`, `ReactiveHelper`, `BitmapSizes`, `IEventService` for theme/instance changes, and a
   custom asynchronous logger with exception details.
-- **Project infrastructure**: A release workflow, Dependabot configuration with labels, a label-sync workflow, and this
-  changelog (added to the solution as a solution item).
+- **Project infrastructure**: Build/test and release workflows, Dependabot configuration with labels, a label-sync
+  workflow, and this changelog (added to the solution as a solution item).
+- **Tests**: An NUnit test project (`Tests/Tests.csproj`) with coverlet and the NUnit adapter, registered in the solution.
+- **Portable detection**: `IUpdateService.IsPortable()` reports whether the launcher is installed, used to choose
+  storage locations and skip update checks for portable builds.
 
 ### Changed
 
@@ -66,6 +69,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added locking and cancellation support to meta-cache and JSON file operations.
 - Applied `.editorconfig` rules across the codebase and expanded XML documentation.
 - Enhanced progress text reporting in `ProgressWindow` and `AccountsWindow` via the translation service.
+- Installed builds now keep configuration, accounts, instances, and the metadata cache in an OS-specific application
+  directory; portable builds continue to use the working directory. Launcher logs remain in the working directory.
+- Refined the light theme color palette and ListBox/settings text styling.
 
 ### Deprecated
 
@@ -98,6 +104,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Security
 
 - Automatic account token refreshing and platform-specific secure token storage.
+- Randomly generated platform keys on first run, stored in a GUID-named file under the application directory instead of
+  hard-coded values.
 
 ## [1.0.8872.21250] - 2024-04-16
 
