@@ -442,6 +442,34 @@ public partial class CreateInstanceViewModel_Custom : KonkordObservableObject
     }
 
     [RelayCommand]
+    private Task ToggleReleases()
+    {
+        ShowReleases = !ShowReleases;
+        return Task.CompletedTask;
+    }
+
+    [RelayCommand]
+    private Task ToggleSnapshots()
+    {
+        ShowSnapshots = !ShowSnapshots;
+        return Task.CompletedTask;
+    }
+
+    [RelayCommand]
+    private Task ToggleBetas()
+    {
+        ShowBetas = !ShowBetas;
+        return Task.CompletedTask;
+    }
+
+    [RelayCommand]
+    private Task ToggleAlphas()
+    {
+        ShowAlphas = !ShowAlphas;
+        return Task.CompletedTask;
+    }
+
+    [RelayCommand]
     private void CustomModLoaderType(EMinecraftKind modLoaderType)
     {
         ModLoaderType = modLoaderType;

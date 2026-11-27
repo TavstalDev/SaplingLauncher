@@ -47,16 +47,55 @@
 
     <!--  Instance Icon  -->
     <Style Selector="Image.InstanceIcon">
-        <Setter Property="Height" Value="72" />
-        <Setter Property="Width" Value="72" />
+        <Setter Property="Height" Value="44" />
+        <Setter Property="Width" Value="44" />
     </Style>
 
-    <!--  Single Select Table  -->
-    <Style Selector="ListBox.InstanceTable">
-        <Setter Property="Background" Value="{DynamicResource base-200}" />
+    <!-- Instance Filter -->
+    <Style Selector="Border.InstanceFilter">
+        <Setter Property="Background" Value="{DynamicResource base-300}" />
         <Setter Property="BorderBrush" Value="{DynamicResource border-one}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="Padding" Value="1" />
+    </Style>
+
+    <Style Selector="Button.InstanceFilter">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+    </Style>
+
+    <Style Selector="Button.InstanceFilterActive /template/ ContentPresenter#PART_ContentPresenter,
+        Button.InstanceFilterActive:pointerover /template/ ContentPresenter#PART_ContentPresenter,
+        Button.InstanceFilterActive:pressed /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource success}" />
+        <Setter Property="Foreground" Value="{DynamicResource success-content}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource success-content}" />
+    </Style>
+
+    <!--  Single Select Table  -->
+    <Style Selector="Border.InstanceTable">
+        <Setter Property="Background" Value="{DynamicResource base-100}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource border-two}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="8" />
+    </Style>
+
+    <Style Selector="ListBox.InstanceTable">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="CornerRadius" Value="0, 0, 8, 8" />
+        <Setter Property="FontSize" Value="12" />
+    </Style>
+
+    <Style Selector="Border.InstanceTableTitle">
+        <Setter Property="BorderBrush" Value="{DynamicResource border-two}" />
+        <Setter Property="BorderThickness" Value="0, 0, 0, 1" />
+    </Style>
+
+    <Style Selector="TextBlock.InstanceTableTitle">
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Foreground" Value="{DynamicResource text-faded}" />
+        <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
 
     <Style Selector="DataGrid.InstanceTable">
@@ -135,7 +174,7 @@
     <Style Selector="Border.InstanceButtonBorder">
         <Setter Property="BorderBrush" Value="{DynamicResource border-one}" />
         <Setter Property="BorderThickness" Value="0, 1, 0, 0" />
-        <Setter Property="Padding" Value="20" />
+        <Setter Property="Padding" Value="20, 10" />
     </Style>
 
     <!--  Instance Button Wrapper  -->

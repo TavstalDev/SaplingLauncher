@@ -4,233 +4,259 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:enums="clr-namespace:Tavstal.BeaconSDK.Enums;assembly=BeaconSDK"
+    xmlns:localization="clr-namespace:Tavstal.KonkordLauncher.Desktop.Localization"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:vm="clr-namespace:Tavstal.KonkordLauncher.Desktop.Views.Models"
-    xmlns:localization="clr-namespace:Tavstal.KonkordLauncher.Desktop.Localization"
     x:Name="Root"
-    d:DesignHeight="450"
-    d:DesignWidth="800"
+    d:DesignHeight="500"
+    d:DesignWidth="900"
     x:DataType="vm:CreateInstanceViewModel"
     mc:Ignorable="d">
     <Grid RowDefinitions="*, Auto">
         <!--  Content  -->
-        <ScrollViewer Margin="25,0,25,0">
+        <Grid
+            Margin="25,0"
+            Classes="SettingsWrapper"
+            RowDefinitions="Auto, *">
+            <!--  Icon, Name & Group  -->
             <Grid
-                Margin="0,0,15,0"
-                Classes="SettingsWrapper"
-                RowDefinitions="Auto, Auto, Auto">
-                <!--  Basic Information  -->
-                <Border Classes="SettingsCategoryBorder">
-                    <Grid RowDefinitions="Auto, Auto">
-                        <!--  Category Title  -->
-                        <TextBlock Classes="SettingsCategoryText" Text="{localization:Translate instance.create.category.information.title}" />
+                Margin="0"
+                ColumnDefinitions="Auto,*,*"
+                ColumnSpacing="20">
+                <!--  Icon  -->
+                <Button Command="{Binding Custom.CustomIconSelectorCommand}">
+                    <Image Classes="InstanceIcon" Source="{Binding Custom.InstanceIcon.Value}" />
+                </Button>
+                <!--  Name  -->
+                <Grid
+                    Grid.Column="1"
+                    VerticalAlignment="Center"
+                    RowDefinitions="Auto, Auto"
+                    RowSpacing="8">
+                    <!--  Text  -->
+                    <TextBlock Classes="TextInput" Text="{localization:Translate instance.create.name}" />
+                    <!--  Input  -->
+                    <TextBox
+                        Grid.Row="1"
+                        Classes="TextInput"
+                        PlaceholderText="My Instance"
+                        Text="{Binding Custom.InstanceName, UpdateSourceTrigger=PropertyChanged}" />
+                </Grid>
+                <!--  Group  -->
+                <Grid
+                    Grid.Column="2"
+                    VerticalAlignment="Center"
+                    RowDefinitions="Auto, Auto"
+                    RowSpacing="8">
+                    <!--  Text  -->
+                    <TextBlock Classes="TextInput" Text="{localization:Translate instance.create.group}" />
+                    <!--  Input  -->
+                    <ComboBox
+                        Grid.Row="1"
+                        Classes="TextDropdown"
+                        SelectedIndex="0">
+                        <ComboBoxItem Content="None" />
+                    </ComboBox>
+                </Grid>
+            </Grid>
 
-                        <!--  Icon, Name & Group  -->
-                        <Grid
-                            Grid.Row="1"
-                            Margin="5,5,5,0"
-                            ColumnDefinitions="100,*,*"
-                            ColumnSpacing="20">
-                            <!--  Icon  -->
-                            <Button Command="{Binding Custom.CustomIconSelectorCommand}">
-                                <Image Classes="InstanceIcon" Source="{Binding Custom.InstanceIcon.Value}" />
-                            </Button>
-                            <!--  Name  -->
-                            <Grid
-                                Grid.Column="1"
-                                VerticalAlignment="Center"
-                                RowDefinitions="Auto, Auto"
-                                RowSpacing="8">
-                                <!--  Text  -->
-                                <TextBlock Classes="TextInput" Text="{localization:Translate instance.create.name}" />
-                                <!--  Input  -->
-                                <TextBox
-                                    Grid.Row="1"
-                                    Classes="TextInput"
-                                    PlaceholderText="My Instance"
-                                    Text="{Binding Custom.InstanceName, UpdateSourceTrigger=PropertyChanged}" />
-                            </Grid>
-                            <!--  Group  -->
-                            <Grid
-                                Grid.Column="2"
-                                VerticalAlignment="Center"
-                                RowDefinitions="Auto, Auto"
-                                RowSpacing="8">
-                                <!--  Text  -->
-                                <TextBlock Classes="TextInput" Text="{localization:Translate instance.create.group}" />
-                                <!--  Input  -->
-                                <ComboBox
-                                    Grid.Row="1"
-                                    Classes="TextDropdown"
-                                    SelectedIndex="0">
-                                    <ComboBoxItem Content="None" />
-                                </ComboBox>
-                            </Grid>
-                        </Grid>
-                    </Grid>
-                </Border>
-
+            <!-- Versions -->
+            <Grid Grid.Row="1" ColumnDefinitions="*, *" ColumnSpacing="20" Margin="0, 0, 0, 20">
                 <!--  Minecraft Version  -->
-                <Border Grid.Row="1" Classes="SettingsCategoryBorder">
-                    <Grid RowDefinitions="Auto, Auto">
-                        <!--  Category Title  -->
-                        <TextBlock Classes="SettingsCategoryText" Text="{localization:Translate instance.create.category.minecraft.version.title}" />
+                <Grid RowDefinitions="Auto, Auto, *" RowSpacing="10">
+                    <!-- Name & Search -->
+                   <Grid ColumnDefinitions="*, *">
+                       <!-- Name -->
+                       <TextBlock Classes="SettingsCategoryText"
+                                  Margin="0"
+                                  VerticalAlignment="Center"
+                                  Text="{localization:Translate instance.create.category.minecraft.version.title}" />
 
-                        <!--  Version Selector  -->
-                        <Grid
-                            Grid.Row="1"
-                            Margin="0,5,0,0"
-                            ColumnDefinitions="*, Auto"
-                            ColumnSpacing="15">
+                       <!-- Search -->
+                       <TextBox Grid.Column="1"
+                           Classes="InstanceSearch"
+                           PlaceholderText="{localization:Translate common.search}"
+                           Text="{Binding Custom.SearchQuery, UpdateSourceTrigger=PropertyChanged}" />
+                   </Grid>
 
-                            <Grid Grid.Column="0" RowDefinitions="Auto, *">
+                    <!-- Filters -->
+                    <Border Grid.Row="1" Classes="InstanceFilter">
+                        <Grid ColumnDefinitions="Auto, Auto, Auto, Auto">
+                            <!-- Releases -->
+                            <Button Classes="InstanceFilter"
+                                    Command="{Binding Custom.ToggleReleasesCommand}"
+                                    Classes.InstanceFilterActive="{Binding Custom.ShowReleases, Mode=TwoWay}"
+                                    Content="{localization:Translate instance.create.releases}" />
+                            <!-- Snapshots -->
+                            <Button Grid.Column="1" Classes="InstanceFilter"
+                                    Command="{Binding Custom.ToggleSnapshotsCommand}"
+                                    Classes.InstanceFilterActive="{Binding Custom.ShowSnapshots, Mode=TwoWay}"
+                                    Content="{localization:Translate instance.create.snapshots}" />
+                            <!-- Betas -->
+                            <Button Grid.Column="2" Classes="InstanceFilter"
+                                    Command="{Binding Custom.ToggleBetasCommand}"
+                                    Classes.InstanceFilterActive="{Binding Custom.ShowBetas, Mode=TwoWay}"
+                                    Content="{localization:Translate instance.create.betas}" />
+                            <!-- Alphas -->
+                            <Button Grid.Column="3" Classes="InstanceFilter"
+                                    Command="{Binding Custom.ToggleAlphasCommand}"
+                                    Classes.InstanceFilterActive="{Binding Custom.ShowAlphas, Mode=TwoWay}"
+                                    Content="{localization:Translate instance.create.alphas}" />
+                        </Grid>
+                    </Border>
+
+                    <!-- Table -->
+                    <Border Grid.Row="2" Classes="InstanceTable">
+                        <Grid RowDefinitions="Auto, *">
+                            <Border Grid.Row="0" Classes="InstanceTableTitle">
                                 <Grid
-                                    Grid.Row="0"
-                                    Margin="10,0,10,5"
+                                    Margin="10, 5"
+                                    ColumnSpacing="20"
                                     ColumnDefinitions="*, *, *">
                                     <TextBlock
                                         Grid.Column="0"
-                                        VerticalAlignment="Center"
+                                        Classes="InstanceTableTitle"
                                         Text="{localization:Translate instance.create.table.version}" />
                                     <TextBlock
                                         Grid.Column="1"
-                                        VerticalAlignment="Center"
+                                        Classes="InstanceTableTitle"
                                         Text="{localization:Translate instance.create.table.released}" />
                                     <TextBlock
                                         Grid.Column="2"
-                                        VerticalAlignment="Center"
+                                        Classes="InstanceTableTitle"
                                         Text="{localization:Translate instance.create.table.type}" />
                                 </Grid>
+                            </Border>
 
-                                <!--  Input  -->
-                                <ListBox
-                                    Grid.Row="1"
-                                    MaxHeight="250"
-                                    Classes="InstanceTable"
-                                    ItemsSource="{Binding Custom.MinecraftVersions}"
-                                    SelectedItem="{Binding Custom.SelectedMinecraftVersion, Mode=TwoWay}">
-                                    <ListBox.ItemTemplate>
-                                        <DataTemplate>
-                                            <Grid ColumnDefinitions="*, *, *">
-                                                <TextBlock
-                                                    Grid.Column="0"
-                                                    VerticalAlignment="Center"
-                                                    Text="{Binding Id}" />
-                                                <TextBlock
-                                                    Grid.Column="1"
-                                                    VerticalAlignment="Center"
-                                                    Text="{Binding ReleaseTime}" />
-                                                <TextBlock
-                                                    Grid.Column="2"
-                                                    VerticalAlignment="Center"
-                                                    Text="{Binding Type}" />
-                                            </Grid>
-                                        </DataTemplate>
-                                    </ListBox.ItemTemplate>
-                                </ListBox>
-                            </Grid>
-
-                            <!--  Version Options  -->
-                            <StackPanel Grid.Column="1" MaxWidth="175">
-                                <!--  Release  -->
-                                <CheckBox Content="{localization:Translate instance.create.releases}" IsChecked="{Binding Custom.ShowReleases, Mode=TwoWay}" />
-                                <!--  Snapshot  -->
-                                <CheckBox Content="{localization:Translate instance.create.snapshots}" IsChecked="{Binding Custom.ShowSnapshots, Mode=TwoWay}" />
-                                <!--  Beta  -->
-                                <CheckBox Content="{localization:Translate instance.create.betas}" IsChecked="{Binding Custom.ShowBetas, Mode=TwoWay}" />
-                                <!--  Alpha  -->
-                                <CheckBox Content="{localization:Translate instance.create.alphas}" IsChecked="{Binding Custom.ShowAlphas, Mode=TwoWay}" />
-                                <!--  Experiment  -->
-                                <CheckBox Content="{localization:Translate instance.create.experiments}" IsChecked="{Binding Custom.ShowExperiments, Mode=TwoWay}" />
-
-                                <!--  Search Box  -->
-                                <TextBox
-                                    Classes="InstanceSearch"
-                                    PlaceholderText="{localization:Translate common.search}"
-                                    Text="{Binding Custom.SearchQuery, UpdateSourceTrigger=PropertyChanged}" />
-                            </StackPanel>
+                            <!--  Input  -->
+                            <ListBox
+                                Grid.Row="1"
+                                Classes="InstanceTable"
+                                ItemsSource="{Binding Custom.MinecraftVersions}"
+                                SelectedItem="{Binding Custom.SelectedMinecraftVersion, Mode=TwoWay}">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid ColumnSpacing="20" ColumnDefinitions="*, *, *">
+                                            <TextBlock
+                                                Grid.Column="0"
+                                                VerticalAlignment="Center"
+                                                Text="{Binding Id}" />
+                                            <TextBlock
+                                                Grid.Column="1"
+                                                VerticalAlignment="Center"
+                                                Text="{Binding ReleaseTime, StringFormat={}{0:d}}" />
+                                            <TextBlock
+                                                Grid.Column="2"
+                                                VerticalAlignment="Center"
+                                                Text="{Binding Type}" />
+                                        </Grid>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
                         </Grid>
-                    </Grid>
-                </Border>
+                    </Border>
+                </Grid>
 
                 <!--  ModLoader  -->
-                <Border Grid.Row="2" Classes="SettingsCategoryBorder">
-                    <Grid RowDefinitions="Auto, Auto">
-                        <!--  Category Title  -->
-                        <TextBlock Classes="SettingsCategoryText" Text="{localization:Translate instance.create.category.mod_loader.title}" />
+                <Grid Grid.Column="1" RowDefinitions="Auto, Auto, *" RowSpacing="10">
+                    <!-- Name & Search -->
+                   <Grid ColumnDefinitions="*, *">
+                       <!-- Name -->
+                       <TextBlock Classes="SettingsCategoryText"
+                                  Margin="0"
+                                  VerticalAlignment="Center"
+                                  Text="{localization:Translate instance.create.category.mod_loader.title}" />
 
-                        <Grid
-                            Grid.Row="1"
-                            Margin="0,5,0,0"
-                            ColumnDefinitions="*, Auto"
-                            ColumnSpacing="15">
+                       <!-- Search -->
+                       <TextBox Grid.Column="1"
+                           Classes="InstanceSearch"
+                           PlaceholderText="{localization:Translate common.search}"
+                           Text="{Binding Custom.ModLoaderSearchQuery, UpdateSourceTrigger=PropertyChanged}" />
+                   </Grid>
 
-                            <Grid Grid.Column="0" RowDefinitions="Auto, *">
-                                <TextBlock
-                                    Grid.Row="0"
-                                    Margin="10,0,10,5"
-                                    VerticalAlignment="Center"
-                                    Text="{localization:Translate instance.create.table.version}" />
-                                <!--  Input  -->
-                                <ListBox
-                                    Grid.Row="1"
-                                    MaxHeight="250"
-                                    Classes="InstanceTable"
-                                    ItemsSource="{Binding Custom.ModLoaderVersionResult}"
-                                    SelectedItem="{Binding Custom.SelectedModLoader}">
-                                    <ListBox.ItemTemplate>
-                                        <DataTemplate>
-                                            <Grid ColumnDefinitions="*">
-                                                <TextBlock
-                                                    Grid.Column="0"
-                                                    VerticalAlignment="Center"
-                                                    Text="{Binding Version}" />
-                                            </Grid>
-                                        </DataTemplate>
-                                    </ListBox.ItemTemplate>
-                                </ListBox>
-                            </Grid>
-
-                            <!--  Mod Loader Options  -->
-                            <StackPanel Grid.Column="1" MaxWidth="175">
-                                <!--  None  -->
-                                <RadioButton
+                    <!-- Filters -->
+                    <Border Grid.Row="1" Classes="InstanceFilter">
+                        <Grid ColumnDefinitions="Auto, Auto, Auto, Auto, Auto">
+                            <!-- Vanilla -->
+                            <Button Classes="InstanceFilter"
                                     Command="{Binding Custom.CustomModLoaderTypeCommand}"
                                     CommandParameter="{x:Static enums:EMinecraftKind.VANILLA}"
-                                    Content="{localization:Translate common.none}"
-                                    IsChecked="True" />
-                                <!--  NeoForge  -->
-                                <RadioButton
+                                    Classes.InstanceFilterActive="{Binding Custom.ModLoaderType,
+                                        Converter={x:Static ObjectConverters.Equal},
+                                        ConverterParameter={x:Static enums:EMinecraftKind.VANILLA}}"
+                                    Content="{localization:Translate common.none}" />
+                            <!-- NeoForge -->
+                            <Button Grid.Column="1" Classes="InstanceFilter"
                                     Command="{Binding Custom.CustomModLoaderTypeCommand}"
                                     CommandParameter="{x:Static enums:EMinecraftKind.NEOFORGE}"
-                                    Content="NeoForge" />
-                                <!--  Forge  -->
-                                <RadioButton
+                                    Classes.InstanceFilterActive="{Binding Custom.ModLoaderType,
+                                        Converter={x:Static ObjectConverters.Equal},
+                                        ConverterParameter={x:Static enums:EMinecraftKind.NEOFORGE}}"
+                                    Content="NeoFore" />
+                            <!-- Forge -->
+                            <Button Grid.Column="2" Classes="InstanceFilter"
                                     Command="{Binding Custom.CustomModLoaderTypeCommand}"
                                     CommandParameter="{x:Static enums:EMinecraftKind.FORGE}"
+                                    Classes.InstanceFilterActive="{Binding Custom.ModLoaderType,
+                                        Converter={x:Static ObjectConverters.Equal},
+                                        ConverterParameter={x:Static enums:EMinecraftKind.FORGE}}"
                                     Content="Forge" />
-                                <!--  Fabric  -->
-                                <RadioButton
+                            <!-- Fabric -->
+                            <Button Grid.Column="3" Classes="InstanceFilter"
                                     Command="{Binding Custom.CustomModLoaderTypeCommand}"
                                     CommandParameter="{x:Static enums:EMinecraftKind.FABRIC}"
+                                    Classes.InstanceFilterActive="{Binding Custom.ModLoaderType,
+                                        Converter={x:Static ObjectConverters.Equal},
+                                        ConverterParameter={x:Static enums:EMinecraftKind.FABRIC}}"
                                     Content="Fabric" />
-                                <!--  Quilt  -->
-                                <RadioButton
+                            <!-- Quilt -->
+                            <Button Grid.Column="4" Classes="InstanceFilter"
                                     Command="{Binding Custom.CustomModLoaderTypeCommand}"
                                     CommandParameter="{x:Static enums:EMinecraftKind.QUILT}"
+                                    Classes.InstanceFilterActive="{Binding Custom.ModLoaderType,
+                                        Converter={x:Static ObjectConverters.Equal},
+                                        ConverterParameter={x:Static enums:EMinecraftKind.QUILT}}"
                                     Content="Quilt" />
-
-                                <!--  Search Box  -->
-                                <TextBox
-                                    Classes="InstanceSearch"
-                                    PlaceholderText="{localization:Translate common.search}"
-                                    Text="{Binding Custom.ModLoaderSearchQuery, UpdateSourceTrigger=PropertyChanged}" />
-                            </StackPanel>
                         </Grid>
-                    </Grid>
-                </Border>
+                    </Border>
+
+                    <!-- Table -->
+                    <Border Grid.Row="2" Classes="InstanceTable">
+                        <Grid RowDefinitions="Auto, *">
+                            <Border Grid.Row="0" Classes="InstanceTableTitle">
+                                <Grid
+                                    Margin="10, 5"
+                                    ColumnSpacing="20"
+                                    ColumnDefinitions="*">
+                                    <TextBlock
+                                        Grid.Column="0"
+                                        Classes="InstanceTableTitle"
+                                        Text="{localization:Translate instance.create.table.version}" />
+                                </Grid>
+                            </Border>
+
+                            <!--  Input  -->
+                            <ListBox
+                                Grid.Row="1"
+                                Classes="InstanceTable"
+                                ItemsSource="{Binding Custom.ModLoaderVersionResult}"
+                                SelectedItem="{Binding Custom.SelectedModLoader}">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid ColumnSpacing="20" ColumnDefinitions="*">
+                                            <TextBlock
+                                                Grid.Column="0"
+                                                VerticalAlignment="Center"
+                                                Text="{Binding Version}" />
+                                        </Grid>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </Grid>
+                    </Border>
+                </Grid>
             </Grid>
-        </ScrollViewer>
+        </Grid>
 
         <!--  Buttons  -->
         <Border Grid.Row="1" Classes="InstanceButtonBorder">

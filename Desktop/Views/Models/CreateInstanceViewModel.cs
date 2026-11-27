@@ -155,6 +155,8 @@ public partial class CreateInstanceViewModel : KonkordObservableObject, IKonkord
         await SwitchTabInteraction.Handle(tab);
     }
 
+
+
     #region Interactions
 
     /// <summary>
