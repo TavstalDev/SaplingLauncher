@@ -84,7 +84,7 @@ public class TranslationService : ITranslationService, IHostedService
             }
 
             var downloadUrl =
-                $"https://raw.githubusercontent.com/TavstalDev/KonkordLauncher/master/Desktoo/Assets/Lang/{language}.yml";
+                $"https://raw.githubusercontent.com/TavstalDev/KonkordLauncher/master/Desktop/Assets/Lang/{language}.yml";
             var resultYml = await _httpService.GetStringAsync(downloadUrl, null, cancellationToken);
             if (resultYml == null)
             {
