@@ -17,7 +17,7 @@ current behavior of the `2.0.0` codebase and call out known limitations where re
 
 ## Reference
 
-- [Troubleshooting](Troubleshooting.md) — log locations, data directories, startup failures, and known limitations.
+- [Troubleshooting](Troubleshooting.md) — log locations, data directories, startup failures, and known problems.
 - [Development](Development.md) — building from source, project layout, publishing, testing, and contributing.
 - [Changelog](../CHANGELOG.md) — notable changes by release.
 - [Main README](../README.md) — project overview and feature list.

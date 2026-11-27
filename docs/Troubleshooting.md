@@ -74,6 +74,11 @@ The current build uses Avalonia's automatic platform detection. If GPU rendering
 
 ## Known limitations
 
+- **Unmanaged memory usage**: The launcher's native/unmanaged memory footprint is higher than desired. It has been
+  reduced as far as practical, but Avalonia's dependencies (notably Skia and the platform rendering backends) set a floor
+  that the launcher cannot get below on its own. Suggestions for reducing it further are welcome.
+- **Markdown renderer memory leak**: The Markdown renderer (`MarkView.Avalonia`) leaks memory because of the way it
+  handles bitmaps. The maintainer is working on fixing this or replacing the library with an alternative.
 - CurseForge support is incomplete: importing does not download CurseForge mods, and export covers metadata and
   overrides rather than full dependency resolution. A server-side API is needed for full support.
 - The instance group selected during custom creation is not persisted.
