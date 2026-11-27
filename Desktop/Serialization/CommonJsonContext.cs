@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using Tavstal.KonkordLauncher.Desktop.Models.Config;
 using Tavstal.KonkordLauncher.Desktop.Models.DTOs;
 using Tavstal.KonkordLauncher.Desktop.Models.DTOs.Config;
 using Tavstal.KonkordLauncher.Desktop.Models.DTOs.MetaCache;
@@ -9,6 +10,7 @@ namespace Tavstal.KonkordLauncher.Desktop.Serialization;
 /// <summary>
 ///     Source generation context for JSON serialization/deserialization of common models.
 /// </summary>
+[JsonSerializable(typeof(KeysData))]
 [JsonSerializable(typeof(CoreConfig))]
 [JsonSerializable(typeof(AccountData))]
 [JsonSerializable(typeof(Instance))]

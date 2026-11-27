@@ -11,8 +11,13 @@ using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using ReactiveUI.Avalonia;
 using Tavstal.BeaconSDK;
+using Tavstal.BeaconSDK.Enums;
 using Tavstal.BeaconSDK.Helpers.IO;
+using Tavstal.BeaconSDK.Helpers.Platform;
+using Tavstal.BeaconSDK.Helpers.Serialization;
 using Tavstal.BeaconSDK.Models.Config;
+using Tavstal.KonkordLauncher.Desktop.Models.Config;
+using Tavstal.KonkordLauncher.Desktop.Serialization;
 using Tavstal.KonkordLauncher.Desktop.Services;
 using Tavstal.KonkordLauncher.Desktop.Services.Accounts;
 using Tavstal.KonkordLauncher.Desktop.Services.Content;
@@ -59,12 +64,9 @@ internal static class Program
 
         VelopackApp.Build().Run();
 
-        var appDir = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
-            "KonkordLauncher"
-        );
+        var appDir = GetApplicationDir();
         Directory.CreateDirectory(appDir);
-        var keysDir = Path.Combine(appDir, "keys");
+        var keysDir = Path.Combine(appDir, ".keys");
         Directory.CreateDirectory(keysDir);
 
         string workDir = Directory.GetCurrentDirectory();
@@ -81,6 +83,32 @@ internal static class Program
             FileSystemHelper.CompressFile(newPath, archivePath);
         }
 
+        string fallbackKeys = Path.Combine(keysDir, Guid.NewGuid().ToString());
+        KeysData keysData;
+        if (!File.Exists(fallbackKeys))
+        {
+            keysData = new KeysData();
+            if (!JsonHelper.WriteJsonFile(fallbackKeys, keysData, CommonJsonContext.Default.KeysData))
+            {
+                Console.WriteLine("Failed to write keys file. Exiting...");
+                return;
+            }
+        }
+        else
+        {
+            var localKeysData = JsonHelper.ReadJsonFile(keysDir, CommonJsonContext.Default.KeysData);
+            if (localKeysData == null)
+            {
+                localKeysData = new KeysData();
+                if (!JsonHelper.WriteJsonFile(fallbackKeys, localKeysData, CommonJsonContext.Default.KeysData))
+                {
+                    Console.WriteLine("Failed to read & write keys file. Exiting...");
+                    return;
+                }
+            }
+            keysData = localKeysData;
+        }
+
         var beaconConfig = new BeaconConfiguration
         {
             Auth = new AuthConfiguration { MicrosoftClientId = "496a0c42-aa74-41fe-b7bc-0ad155cdaa26" },
@@ -89,9 +117,9 @@ internal static class Program
                 ApplicationName = "KonkordLauncher",
                 ProtectorPurpose = "KonkordLauncher.Encryption.v1",
                 KeysDirectory = keysDir,
-                WindowsEntropy = [.. "9fJVajUUeynaqk3pvuoRkxjD5hsXRLMQ"u8],
-                LinuxKey = [.. "oN93VTwahenTgCCMoRJSswt3nkkZ7KFY"u8],
-                MacKey = [.. "7yx7QoAwLg2zPtwVsRYoXNA4Vtef2tVX"u8]
+                WindowsEntropy = keysData.WindowsEntropy,
+                LinuxKey = keysData.LinuxKey,
+                MacKey = keysData.MacKey
             },
             Http = new HttpConfig { Agent = "KonkordLauncher/2.0.0 (+https://github.com/TavstalDev/KonkordLauncher)" },
             Logging = new LoggingConfig
@@ -172,6 +200,31 @@ internal static class Program
             appHost.StopAsync().GetAwaiter().GetResult();
             Mutex.ReleaseMutex();
             Mutex.Dispose();
+        }
+    }
+
+    public static string GetApplicationDir()
+    {
+        switch (OSHelper.GetOperatingSystem())
+        {
+            case EOperatingSystem.WINDOWS:
+            {
+                string appDir = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+                return Path.Combine(appDir, ".konkordLauncher");
+            }
+            case EOperatingSystem.LINUX:
+            {
+                string homeDir = OSHelper.GetHomeDirectory();
+                return Path.Combine(homeDir, ".local", "share", ".konkordLauncher");
+            }
+            case EOperatingSystem.MACOS:
+            {
+                string homeDir = OSHelper.GetHomeDirectory();
+                return Path.Combine(homeDir, "Library", "Application Support", "konkordLauncher");
+            }
+            case EOperatingSystem.UNKNOWN:
+            default:
+                throw new ArgumentOutOfRangeException();
         }
     }
 
