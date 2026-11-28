@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using Tavstal.BeaconSDK.Models.Instance;
 using Tavstal.SaplingLauncher.Desktop.Models.DTOs;
 using Tavstal.SaplingLauncher.Desktop.Models.DTOs.Config;
+using Tavstal.SaplingLauncher.Desktop.Models.DTOs.Patch;
 
 namespace Tavstal.SaplingLauncher.Desktop.Services.Storage;
 

@@ -1,6 +1,7 @@
+using System;
 using System.Text.Json.Serialization;
 
-namespace Tavstal.SaplingLauncher.Desktop.Models.DTOs;
+namespace Tavstal.SaplingLauncher.Desktop.Models.DTOs.Patch;
 
 /// <summary>
 ///     Holds a patch note with a title, content, and URL.
@@ -68,4 +69,13 @@ public class PatchNote
     {
         set => Url = value;
     }
+
+    [JsonPropertyName("author")]
+    public PatchAuthor Author { get; set; }
+
+    [JsonPropertyName("prerelease")]
+    public bool Prerelease { get; set; }
+
+    [JsonPropertyName("created_at")]
+    public DateTime CreatedAt { get; set; }
 }

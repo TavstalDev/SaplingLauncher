@@ -4,6 +4,7 @@ using Tavstal.SaplingLauncher.Desktop.Models.Config;
 using Tavstal.SaplingLauncher.Desktop.Models.DTOs;
 using Tavstal.SaplingLauncher.Desktop.Models.DTOs.Config;
 using Tavstal.SaplingLauncher.Desktop.Models.DTOs.MetaCache;
+using Tavstal.SaplingLauncher.Desktop.Models.DTOs.Patch;
 
 namespace Tavstal.SaplingLauncher.Desktop.Serialization;
 

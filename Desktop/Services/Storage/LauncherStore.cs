@@ -5,15 +5,13 @@ using System.IO;
 using System.Text.Json.Serialization.Metadata;
 using System.Threading;
 using System.Threading.Tasks;
-using Tavstal.BeaconSDK.Enums;
-using Tavstal.BeaconSDK.Helpers.IO;
-using Tavstal.BeaconSDK.Helpers.Platform;
 using Tavstal.BeaconSDK.Helpers.Serialization;
 using Tavstal.BeaconSDK.Models.Instance;
 using Tavstal.BeaconSDK.Models.Logging;
 using Tavstal.BeaconSDK.Services.Abstractions;
 using Tavstal.SaplingLauncher.Desktop.Models.DTOs;
 using Tavstal.SaplingLauncher.Desktop.Models.DTOs.Config;
+using Tavstal.SaplingLauncher.Desktop.Models.DTOs.Patch;
 using Tavstal.SaplingLauncher.Desktop.Serialization;
 using Tavstal.SaplingLauncher.Desktop.Services.Update;
 

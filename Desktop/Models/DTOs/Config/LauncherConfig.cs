@@ -2,7 +2,6 @@ using System;
 using System.IO;
 using System.Text.Json.Serialization;
 using Tavstal.SaplingLauncher.Desktop.Models.Enums;
-using Tavstal.SaplingLauncher.Desktop.Services.Update;
 
 namespace Tavstal.SaplingLauncher.Desktop.Models.DTOs.Config;
 
