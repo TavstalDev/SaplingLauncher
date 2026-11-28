@@ -88,6 +88,10 @@
       "title": "Patch Notes"
       "empty": "No patches available."
       "read": "Read More"
+      "filter":
+        "all": "All"
+        "stable": "Stable"
+        "snapshot": "Snapshot"
     "accounts":
       "title": "Accounts"
       "empty": "No accounts found. Add one to start playing."
