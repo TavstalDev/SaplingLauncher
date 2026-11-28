@@ -4,9 +4,9 @@ using Avalonia.Controls;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
 using QRCoder;
-using Tavstal.KonkordLauncher.Desktop.Models.DTOs;
+using Tavstal.SaplingLauncher.Desktop.Models.DTOs;
 
-namespace Tavstal.KonkordLauncher.Desktop.Helpers;
+namespace Tavstal.SaplingLauncher.Desktop.Helpers;
 
 /// <summary>
 ///     Helpers for loading images from application resources or encoded data.

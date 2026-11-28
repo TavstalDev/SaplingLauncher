@@ -14,23 +14,23 @@ using Tavstal.BeaconSDK.Enums;
 using Tavstal.BeaconSDK.Helpers.Platform;
 using Tavstal.BeaconSDK.Models.Logging;
 using Tavstal.BeaconSDK.Services.Abstractions;
-using Tavstal.KonkordLauncher.Desktop.Models.Avalonia;
-using Tavstal.KonkordLauncher.Desktop.Models.Domain;
-using Tavstal.KonkordLauncher.Desktop.Models.Enums;
-using Tavstal.KonkordLauncher.Desktop.Models.Instance;
-using Tavstal.KonkordLauncher.Desktop.Services;
-using Tavstal.KonkordLauncher.Desktop.Services.Localization;
-using Tavstal.KonkordLauncher.Desktop.Services.Presentation.Abstractions;
-using Tavstal.KonkordLauncher.Desktop.Services.Storage;
-using Tavstal.KonkordLauncher.Desktop.Views.Models.EditInstance;
+using Tavstal.SaplingLauncher.Desktop.Models.Avalonia;
+using Tavstal.SaplingLauncher.Desktop.Models.Domain;
+using Tavstal.SaplingLauncher.Desktop.Models.Enums;
+using Tavstal.SaplingLauncher.Desktop.Models.Instance;
+using Tavstal.SaplingLauncher.Desktop.Services;
+using Tavstal.SaplingLauncher.Desktop.Services.Localization;
+using Tavstal.SaplingLauncher.Desktop.Services.Presentation.Abstractions;
+using Tavstal.SaplingLauncher.Desktop.Services.Storage;
+using Tavstal.SaplingLauncher.Desktop.Views.Models.EditInstance;
 
-namespace Tavstal.KonkordLauncher.Desktop.Views.Models;
+namespace Tavstal.SaplingLauncher.Desktop.Views.Models;
 
 /// <summary>
 ///     A view model for the Edit Instance window. It holds the tabs for logs, mods, resource packs, shader packs,
 ///     worlds, servers, screenshots and settings.
 /// </summary>
-public partial class EditInstanceViewModel : KonkordObservableObject
+public partial class EditInstanceViewModel : LauncherObservableObject
 {
     private const int MaxLogLines = 1000;
 

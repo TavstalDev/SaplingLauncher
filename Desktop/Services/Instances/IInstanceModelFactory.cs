@@ -1,7 +1,7 @@
-using Tavstal.KonkordLauncher.Desktop.Models.Domain;
-using Tavstal.KonkordLauncher.Desktop.Models.DTOs;
+using Tavstal.SaplingLauncher.Desktop.Models.Domain;
+using Tavstal.SaplingLauncher.Desktop.Models.DTOs;
 
-namespace Tavstal.KonkordLauncher.Desktop.Services.Instances;
+namespace Tavstal.SaplingLauncher.Desktop.Services.Instances;
 
 /// <summary>
 ///     Creates <see cref="InstanceModel" /> objects from stored instance data.

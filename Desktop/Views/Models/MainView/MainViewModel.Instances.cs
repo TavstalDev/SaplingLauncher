@@ -12,21 +12,21 @@ using Microsoft.Extensions.DependencyInjection;
 using Tavstal.BeaconSDK.Helpers.IO;
 using Tavstal.BeaconSDK.Models.Logging;
 using Tavstal.BeaconSDK.Services.Abstractions;
-using Tavstal.KonkordLauncher.Desktop.Models.Avalonia;
-using Tavstal.KonkordLauncher.Desktop.Models.Domain;
-using Tavstal.KonkordLauncher.Desktop.Models.Enums;
-using Tavstal.KonkordLauncher.Desktop.Services;
-using Tavstal.KonkordLauncher.Desktop.Services.Instances;
-using Tavstal.KonkordLauncher.Desktop.Services.Localization;
-using Tavstal.KonkordLauncher.Desktop.Services.Presentation.Abstractions;
-using Tavstal.KonkordLauncher.Desktop.Services.Storage;
+using Tavstal.SaplingLauncher.Desktop.Models.Avalonia;
+using Tavstal.SaplingLauncher.Desktop.Models.Domain;
+using Tavstal.SaplingLauncher.Desktop.Models.Enums;
+using Tavstal.SaplingLauncher.Desktop.Services;
+using Tavstal.SaplingLauncher.Desktop.Services.Instances;
+using Tavstal.SaplingLauncher.Desktop.Services.Localization;
+using Tavstal.SaplingLauncher.Desktop.Services.Presentation.Abstractions;
+using Tavstal.SaplingLauncher.Desktop.Services.Storage;
 
-namespace Tavstal.KonkordLauncher.Desktop.Views.Models.MainView;
+namespace Tavstal.SaplingLauncher.Desktop.Views.Models.MainView;
 
 /// <summary>
 ///     View-model responsible for managing the "Instances" section of the main view.
 /// </summary>
-public partial class MainViewModel_Instances : KonkordObservableObject
+public partial class MainViewModel_Instances : LauncherObservableObject
 {
     private readonly IDialogService _dialogService = null!;
     private readonly IEventService _eventService = null!;

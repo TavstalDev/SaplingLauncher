@@ -3,7 +3,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json.Serialization;
 
-namespace Tavstal.KonkordLauncher.Desktop.Models.Config;
+namespace Tavstal.SaplingLauncher.Desktop.Models.Config;
 
 public class KeysData
 {

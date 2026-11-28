@@ -1,6 +1,6 @@
 using System.Collections.ObjectModel;
 
-namespace Tavstal.KonkordLauncher.Desktop.Models.Domain;
+namespace Tavstal.SaplingLauncher.Desktop.Models.Domain;
 
 /// <summary>
 ///     A named group of instances, used to group them in the UI.

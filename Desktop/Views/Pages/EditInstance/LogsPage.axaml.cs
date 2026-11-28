@@ -1,9 +1,9 @@
 using System;
 using Avalonia;
 using Avalonia.Controls;
-using Tavstal.KonkordLauncher.Desktop.Views.Models;
+using Tavstal.SaplingLauncher.Desktop.Views.Models;
 
-namespace Tavstal.KonkordLauncher.Desktop.Views.Pages.EditInstance;
+namespace Tavstal.SaplingLauncher.Desktop.Views.Pages.EditInstance;
 
 public partial class LogsPage : UserControl
 {

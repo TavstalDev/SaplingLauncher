@@ -5,9 +5,9 @@ using System.Threading.Tasks;
 using Avalonia.Input.Platform;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform.Storage;
-using Tavstal.KonkordLauncher.Desktop.Services.Presentation.Abstractions;
+using Tavstal.SaplingLauncher.Desktop.Services.Presentation.Abstractions;
 
-namespace Tavstal.KonkordLauncher.Desktop.Services.Storage;
+namespace Tavstal.SaplingLauncher.Desktop.Services.Storage;
 
 /// <inheritdoc />
 public class FilePickerService : IFilePickerService

@@ -1,4 +1,4 @@
-namespace Tavstal.KonkordLauncher.Desktop.Models.Enums;
+namespace Tavstal.SaplingLauncher.Desktop.Models.Enums;
 
 /// <summary>
 ///     Represents the different platform types supported by the application.

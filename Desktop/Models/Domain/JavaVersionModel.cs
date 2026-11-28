@@ -1,7 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using Tavstal.BeaconSDK.Models.Java;
 
-namespace Tavstal.KonkordLauncher.Desktop.Models.Domain;
+namespace Tavstal.SaplingLauncher.Desktop.Models.Domain;
 
 /// <summary>
 ///     A Java version with its major version, full version text, architecture, and path.

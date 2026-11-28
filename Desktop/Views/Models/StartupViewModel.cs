@@ -3,14 +3,14 @@ using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using ReactiveUI.Binding;
-using Tavstal.KonkordLauncher.Desktop.Models.Avalonia;
+using Tavstal.SaplingLauncher.Desktop.Models.Avalonia;
 
-namespace Tavstal.KonkordLauncher.Desktop.Views.Models;
+namespace Tavstal.SaplingLauncher.Desktop.Views.Models;
 
 /// <summary>
 ///     The view model for the startup window that is shown while the launcher starts.
 /// </summary>
-public partial class StartupViewModel : KonkordObservableObject
+public partial class StartupViewModel : LauncherObservableObject
 {
     /// <summary>
     ///     Gets or sets the progress value.

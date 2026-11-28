@@ -17,20 +17,20 @@ using Tavstal.BeaconSDK.Models;
 using Tavstal.BeaconSDK.Models.Instance;
 using Tavstal.BeaconSDK.Models.Logging;
 using Tavstal.BeaconSDK.Services.Abstractions;
-using Tavstal.KonkordLauncher.Desktop.Localization;
-using Tavstal.KonkordLauncher.Desktop.Models;
-using Tavstal.KonkordLauncher.Desktop.Models.Avalonia;
-using Tavstal.KonkordLauncher.Desktop.Services;
-using Tavstal.KonkordLauncher.Desktop.Services.Localization;
-using Tavstal.KonkordLauncher.Desktop.Services.Presentation.Abstractions;
-using Tavstal.KonkordLauncher.Desktop.Services.Startup;
-using Tavstal.KonkordLauncher.Desktop.Services.Storage;
-using Tavstal.KonkordLauncher.Desktop.Services.Update;
-using Tavstal.KonkordLauncher.Desktop.Views.Models;
+using Tavstal.SaplingLauncher.Desktop.Localization;
+using Tavstal.SaplingLauncher.Desktop.Models;
+using Tavstal.SaplingLauncher.Desktop.Models.Avalonia;
+using Tavstal.SaplingLauncher.Desktop.Services;
+using Tavstal.SaplingLauncher.Desktop.Services.Localization;
+using Tavstal.SaplingLauncher.Desktop.Services.Presentation.Abstractions;
+using Tavstal.SaplingLauncher.Desktop.Services.Startup;
+using Tavstal.SaplingLauncher.Desktop.Services.Storage;
+using Tavstal.SaplingLauncher.Desktop.Services.Update;
+using Tavstal.SaplingLauncher.Desktop.Views.Models;
 
-namespace Tavstal.KonkordLauncher.Desktop.Views;
+namespace Tavstal.SaplingLauncher.Desktop.Views;
 
-public partial class StartupWindow : KonkordWindow<StartupViewModel>, IKonkordProgress
+public partial class StartupWindow : LauncherWindow<StartupViewModel>, ILauncherProgress
 {
     private readonly IEventService _eventService = null!;
     private readonly IJavaService _javaService = null!;
@@ -155,7 +155,7 @@ public partial class StartupWindow : KonkordWindow<StartupViewModel>, IKonkordPr
                 if (!path.Contains("Desktop.Assets.Icons"))
                     continue;
 
-                var fileName = path.Replace("Tavstal.KonkordLauncher.Desktop.Assets.Icons.", "");
+                var fileName = path.Replace("Tavstal.SaplingLauncher.Desktop.Assets.Icons.", "");
                 if (!fileName.EndsWith(".png"))
                     continue;
                 _logger.LogDebug($"Extracting icon: {fileName}");

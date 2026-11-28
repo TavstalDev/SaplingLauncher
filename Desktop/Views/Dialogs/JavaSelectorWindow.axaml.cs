@@ -4,16 +4,16 @@ using System.Threading.Tasks;
 using Avalonia.Controls;
 using ReactiveUI;
 using ReactiveUI.Primitives;
-using Tavstal.KonkordLauncher.Desktop.Models.Avalonia;
-using Tavstal.KonkordLauncher.Desktop.Services.Presentation.Abstractions;
-using JavaSelectorViewModel = Tavstal.KonkordLauncher.Desktop.Views.Dialogs.Models.JavaSelectorViewModel;
+using Tavstal.SaplingLauncher.Desktop.Models.Avalonia;
+using Tavstal.SaplingLauncher.Desktop.Services.Presentation.Abstractions;
+using JavaSelectorViewModel = Tavstal.SaplingLauncher.Desktop.Views.Dialogs.Models.JavaSelectorViewModel;
 
-namespace Tavstal.KonkordLauncher.Desktop.Views.Dialogs;
+namespace Tavstal.SaplingLauncher.Desktop.Views.Dialogs;
 
 /// <summary>
 ///     A dialog window for choosing a Java version.
 /// </summary>
-public partial class JavaSelectorWindow : KonkordWindow<JavaSelectorViewModel>
+public partial class JavaSelectorWindow : LauncherWindow<JavaSelectorViewModel>
 {
     /// <summary>
     ///     Initializes a new instance of the <see cref="JavaSelectorWindow" /> class for the designer.

@@ -4,16 +4,16 @@ using System.Threading.Tasks;
 using Avalonia.Controls;
 using ReactiveUI;
 using ReactiveUI.Primitives;
-using Tavstal.KonkordLauncher.Desktop.Models.Avalonia;
-using Tavstal.KonkordLauncher.Desktop.Services.Presentation.Abstractions;
-using IconSelectorViewModel = Tavstal.KonkordLauncher.Desktop.Views.Dialogs.Models.IconSelectorViewModel;
+using Tavstal.SaplingLauncher.Desktop.Models.Avalonia;
+using Tavstal.SaplingLauncher.Desktop.Services.Presentation.Abstractions;
+using IconSelectorViewModel = Tavstal.SaplingLauncher.Desktop.Views.Dialogs.Models.IconSelectorViewModel;
 
-namespace Tavstal.KonkordLauncher.Desktop.Views.Dialogs;
+namespace Tavstal.SaplingLauncher.Desktop.Views.Dialogs;
 
 /// <summary>
 ///     A dialog window for choosing an icon.
 /// </summary>
-public partial class IconSelectorWindow : KonkordWindow<IconSelectorViewModel>
+public partial class IconSelectorWindow : LauncherWindow<IconSelectorViewModel>
 {
     /// <summary>
     ///     Initializes a new instance of the <see cref="IconSelectorWindow" /> class for the designer.

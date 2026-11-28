@@ -12,12 +12,12 @@ using Tavstal.BeaconSDK.Models.Config;
 using Tavstal.BeaconSDK.Models.Logging;
 using Tavstal.BeaconSDK.Services.Abstractions;
 using Tavstal.BeaconSDK.Services.Abstractions.Auth;
-using Tavstal.KonkordLauncher.Desktop.Models;
-using Tavstal.KonkordLauncher.Desktop.Services.Accounts;
-using Tavstal.KonkordLauncher.Desktop.Services.Presentation.Abstractions;
-using Tavstal.KonkordLauncher.Desktop.Services.Storage;
+using Tavstal.SaplingLauncher.Desktop.Models;
+using Tavstal.SaplingLauncher.Desktop.Services.Accounts;
+using Tavstal.SaplingLauncher.Desktop.Services.Presentation.Abstractions;
+using Tavstal.SaplingLauncher.Desktop.Services.Storage;
 
-namespace Tavstal.KonkordLauncher.Desktop.Services.Startup;
+namespace Tavstal.SaplingLauncher.Desktop.Services.Startup;
 
 /// <inheritdoc />
 public class ValidationService : IValidationService
@@ -154,7 +154,7 @@ public class ValidationService : IValidationService
     }
 
     /// <inheritdoc />
-    public async Task<bool> ValidateManifests(IKonkordProgress? progressReporter = null,
+    public async Task<bool> ValidateManifests(ILauncherProgress? progressReporter = null,
         CancellationToken cancellationToken = default)
     {
         try
@@ -263,7 +263,7 @@ public class ValidationService : IValidationService
     }
 
     /// <inheritdoc />
-    public async Task<bool> ValidateCachesAsync(IKonkordProgress? progressReporter = null,
+    public async Task<bool> ValidateCachesAsync(ILauncherProgress? progressReporter = null,
         CancellationToken cancellationToken = default)
     {
         // Refresh GitHub cache
@@ -278,7 +278,7 @@ public class ValidationService : IValidationService
             try
             {
                 response =
-                    await client.GetStringAsync("https://api.github.com/repos/TavstalDev/KonkordLauncher/releases",
+                    await client.GetStringAsync("https://api.github.com/repos/TavstalDev/SaplingLauncher/releases",
                         cancellationToken);
                 if (string.IsNullOrWhiteSpace(response))
                 {

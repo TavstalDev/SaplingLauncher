@@ -1,10 +1,10 @@
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
-using Tavstal.KonkordLauncher.Desktop.Models.Config.Launcher;
-using Tavstal.KonkordLauncher.Desktop.Models.DTOs.InstanceConfig;
+using Tavstal.SaplingLauncher.Desktop.Models.Config.Launcher;
+using Tavstal.SaplingLauncher.Desktop.Models.DTOs.InstanceConfig;
 
-namespace Tavstal.KonkordLauncher.Desktop.Models.Config.Instance;
+namespace Tavstal.SaplingLauncher.Desktop.Models.Config.Instance;
 
 /// <summary>
 ///     Holds all configuration settings for an instance.

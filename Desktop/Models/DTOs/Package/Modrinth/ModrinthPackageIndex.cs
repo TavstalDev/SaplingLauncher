@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
 
-namespace Tavstal.KonkordLauncher.Desktop.Models.DTOs.Package.Modrinth;
+namespace Tavstal.SaplingLauncher.Desktop.Models.DTOs.Package.Modrinth;
 
 /// <summary>
 ///     Represents the Modrinth package index file for a modpack or instance export.

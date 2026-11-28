@@ -1,9 +1,9 @@
 using System.Threading.Tasks;
 using Modrinth.Models;
-using Tavstal.KonkordLauncher.Desktop.Services.Content;
-using Tavstal.KonkordLauncher.Desktop.Services.Presentation.Abstractions;
+using Tavstal.SaplingLauncher.Desktop.Services.Content;
+using Tavstal.SaplingLauncher.Desktop.Services.Presentation.Abstractions;
 
-namespace Tavstal.KonkordLauncher.Desktop.Models.DTOs.Modpack;
+namespace Tavstal.SaplingLauncher.Desktop.Models.DTOs.Modpack;
 
 public class ModPackPreview
 {
@@ -24,12 +24,12 @@ public class ModPackPreview
     {
         BitmapEntry icon;
         if (string.IsNullOrEmpty(project.IconUrl))
-            icon = await bitmapService.GetBitmapAsync("avares://KonkordLauncher/Assets/Images/default_world.png", 35);
+            icon = await bitmapService.GetBitmapAsync("avares://SaplingLauncher/Assets/Images/default_world.png", 35);
         else
         {
             var localIcon = await metaCacheService.GetImageAsync(project.IconUrl);
             if (localIcon == null)
-                icon = await bitmapService.GetBitmapAsync("avares://KonkordLauncher/Assets/Images/default_world.png",
+                icon = await bitmapService.GetBitmapAsync("avares://SaplingLauncher/Assets/Images/default_world.png",
                     35);
             else
                 icon = localIcon;

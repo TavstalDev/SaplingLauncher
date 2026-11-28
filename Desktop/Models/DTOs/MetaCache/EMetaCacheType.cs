@@ -1,4 +1,4 @@
-namespace Tavstal.KonkordLauncher.Desktop.Models.DTOs.MetaCache;
+namespace Tavstal.SaplingLauncher.Desktop.Models.DTOs.MetaCache;
 
 /// <summary>
 ///     Represents the type of metadata cached by the launcher.

@@ -3,15 +3,15 @@ using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using ReactiveUI.Binding;
-using Tavstal.KonkordLauncher.Desktop.Models.Avalonia;
-using Tavstal.KonkordLauncher.Desktop.Models.Enums;
+using Tavstal.SaplingLauncher.Desktop.Models.Avalonia;
+using Tavstal.SaplingLauncher.Desktop.Models.Enums;
 
-namespace Tavstal.KonkordLauncher.Desktop.Views.Dialogs.Models;
+namespace Tavstal.SaplingLauncher.Desktop.Views.Dialogs.Models;
 
 /// <summary>
 ///     ViewModel for the alert dialog window.
 /// </summary>
-public partial class AlertViewModel : KonkordObservableObject
+public partial class AlertViewModel : LauncherObservableObject
 {
     [ObservableProperty] private string _getIconColor;
 

@@ -1,6 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 
-namespace Tavstal.KonkordLauncher.Desktop.Models.Config.Launcher;
+namespace Tavstal.SaplingLauncher.Desktop.Models.Config.Launcher;
 
 /// <summary>
 ///     Holds the Minecraft settings for the launcher.

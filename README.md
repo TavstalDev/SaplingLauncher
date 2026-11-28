@@ -1,14 +1,14 @@
-<div>
-  <img src="Desktop/Assets/Images/logo2.png" alt="KonkordLauncher" width="320" />
+<div align="center">
+  <img src="Desktop/Assets/Images/Logos/title_1080.png" alt="Sapling Launcher" width="320" />
 </div>
 
-# KonkordLauncher
+# Sapling Launcher
 
-![Release (latest by date)](https://img.shields.io/github/v/release/TavstalDev/KonkordLauncher?style=plastic-square)
-![Workflow Status](https://img.shields.io/github/actions/workflow/status/TavstalDev/KonkordLauncher/release.yml?branch=stable&label=build&style=plastic-square)
-![License](https://img.shields.io/github/license/TavstalDev/KonkordLauncher?style=plastic-square)
-![Downloads](https://img.shields.io/github/downloads/TavstalDev/KonkordLauncher/total?style=plastic-square)
-![Issues](https://img.shields.io/github/issues/TavstalDev/KonkordLauncher?style=plastic-square)
+![Release (latest by date)](https://img.shields.io/github/v/release/TavstalDev/SaplingLauncher?style=plastic-square)
+![Workflow Status](https://img.shields.io/github/actions/workflow/status/TavstalDev/SaplingLauncher/release.yml?branch=stable&label=build&style=plastic-square)
+![License](https://img.shields.io/github/license/TavstalDev/SaplingLauncher?style=plastic-square)
+![Downloads](https://img.shields.io/github/downloads/TavstalDev/SaplingLauncher/total?style=plastic-square)
+![Issues](https://img.shields.io/github/issues/TavstalDev/SaplingLauncher?style=plastic-square)
 
 > Work in progress. See the [documentation](docs/README.md) and the [changelog](CHANGELOG.md) for more details.
 
@@ -26,7 +26,7 @@
 
 ## Description
 
-KonkordLauncher is a free and open-source Minecraft launcher written in C# with .NET 10 and Avalonia UI. It is designed to be lightweight, fast, and user-friendly, providing a seamless experience for launching and managing Minecraft instances across Windows, Linux, and macOS.
+Sapling Launcher is a free and open-source Minecraft launcher written in C# with .NET 10 and Avalonia UI. It is designed to be lightweight, fast, and user-friendly, providing a seamless experience for launching and managing Minecraft instances across Windows, Linux, and macOS.
 
 ## Features
 
@@ -48,53 +48,52 @@ KonkordLauncher is a free and open-source Minecraft launcher written in C# with 
 
 ## Screenshots
 
-| Instances | Create instance |
-|:---:|:---:|
+|                 Instances                    |                     Create instance                      |
+|:--------------------------------------------:|:--------------------------------------------------------:|
 | ![Instances](docs/screenshots/instances.png) | ![Create instance](docs/screenshots/create-instance.png) |
 
-| Accounts| Settings |
-|:---:|:---:|
-| ![Mods and resources](docs/screenshots/accounts.png) | ![Accounts](docs/screenshots/settings.png) |
+|                      Accounts                        |                 Skins                 |
+|:----------------------------------------------------:|:-------------------------------------:|
+| ![Mods and resources](docs/screenshots/accounts.png) | ![Skins](docs/screenshots/skins.png)  |
+
+|                  Settings                  |                      Instance Settings                       |
+|:------------------------------------------:|:------------------------------------------------------------:|
+| ![Settings](docs/screenshots/settings.png) | ![Instance Settings](docs/screenshots/instance-settings.png) |
 
 ## Installation
 
 Download the latest build for your platform from the
-[Releases page](https://github.com/TavstalDev/KonkordLauncher/releases) and run the installer. See the
+[Releases page](https://github.com/TavstalDev/SaplingLauncher/releases) and run the installer. See the
 [Installation Guide](docs/Installation.md) for prerequisites, portable builds, and data-location details.
 
 ## Disclaimer
 
-KonkordLauncher is an independent project and is **not affiliated with Mojang AB**, Microsoft, or the official Minecraft team in any way.
+Sapling Launcher is an independent project and is **not affiliated with Mojang AB**, Microsoft, or the official Minecraft team in any way.
 
 ## Credits
 
 Credits to the following projects and resources:
 
-- **FontAwesome** icons
-- **Minecraft Block Icons** (source: [https://minecraft.wiki/](https://minecraft.wiki/))
-- **TextStudio's Minecraft 3D Text Creator**
-  ([https://www.textstudio.com/logo/minecraft-3d-text-41](https://www.textstudio.com/logo/minecraft-3d-text-41))
-- **Avalonia UI** ([https://avaloniaui.net/](https://avaloniaui.net/))
-- **CommunityToolkit.Mvvm**
-  ([https://learn.microsoft.com/en-us/dotnet/communitytoolkit/mvvm/](https://learn.microsoft.com/en-us/dotnet/communitytoolkit/mvvm/))
-- **ReactiveUI** ([https://reactiveui.net/](https://reactiveui.net/))
-- **System.Text.Json**
-  ([https://learn.microsoft.com/en-us/dotnet/api/system.text.json](https://learn.microsoft.com/en-us/dotnet/api/system.text.json))
+- **FontAwesome** icons (https://fontawesome.com/)
+- **Minecraft Block Icons** (https://minecraft.wiki/)
+- **Avalonia UI** (https://avaloniaui.net/)
+- **CommunityToolkit.Mvvm** (https://learn.microsoft.com/en-us/dotnet/communitytoolkit/mvvm/)
+- **ReactiveUI** (https://reactiveui.net/)
+- **System.Text.Json** (https://learn.microsoft.com/en-us/dotnet/api/system.text.json)
 - **MarkView.Avalonia**
-- **Velopack** ([https://velopack.io/](https://velopack.io/))
-- **YamlDotNet** ([https://github.com/aaubry/YamlDotNet](https://github.com/aaubry/YamlDotNet))
-- **BeaconSDK**
-- **DiscordRichPresence**
-- **MinecraftSkinRender**
-- **CmlLib.Forge** for references regarding forge versions
-- **Modrinth** for their API ([https://docs.modrinth.com/](https://docs.modrinth.com/))
-- **CurseForge** for their API ([https://docs.curseforge.com/](https://docs.curseforge.com/))
-- **Mojang** for making Minecraft
-- **PrismLauncher** for inspiration ([https://prismlauncher.org/](https://prismlauncher.org/))
+- **Velopack** (https://velopack.io/)
+- **YamlDotNet** (https://github.com/aaubry/YamlDotNet)
+- **BeaconSDK** (https://github.com/TavstalDev/BeaconSDK/)
+- **MinecraftSkinRender** (https://github.com/Coloryr/MinecraftSkinRender)
+- **CmlLib.Forge** for references regarding forge versions (https://github.com/CmlLib/CmlLib.Core.Installer.Forge)
+- **Modrinth** for their API (https://docs.modrinth.com/)
+- **CurseForge** for their API (https://docs.curseforge.com/)
+- **Mojang** for making Minecraft (https://www.minecraft.net/en-us)
+- **PrismLauncher** for inspiration (https://prismlauncher.org/)
 
 ## License
 
 The code of the project is licensed under the GNU General Public License v3.0.
 
-Images and other media assets are licensed under their respective licenses and are not owned by the KonkordLauncher
+Images and other media assets are licensed under their respective licenses and are not owned by the Sapling Launcher
 project.

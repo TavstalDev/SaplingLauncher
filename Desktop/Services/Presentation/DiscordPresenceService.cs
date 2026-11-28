@@ -3,9 +3,9 @@ using Avalonia.Controls;
 using DiscordRPC;
 using Tavstal.BeaconSDK.Models.Logging;
 using Tavstal.BeaconSDK.Services.Abstractions;
-using Tavstal.KonkordLauncher.Desktop.Services.Presentation.Abstractions;
+using Tavstal.SaplingLauncher.Desktop.Services.Presentation.Abstractions;
 
-namespace Tavstal.KonkordLauncher.Desktop.Services.Presentation;
+namespace Tavstal.SaplingLauncher.Desktop.Services.Presentation;
 
 /// <inheritdoc />
 public class DiscordPresenceService : IDiscordPresenceService
@@ -28,7 +28,7 @@ public class DiscordPresenceService : IDiscordPresenceService
         {
             Details = "Starting...",
             Timestamps = Timestamps.Now,
-            Assets = new Assets { LargeImageKey = "logo", LargeImageText = "Konkord Launcher" }
+            Assets = new Assets { LargeImageKey = "logo", LargeImageText = "Sapling Launcher" }
         });
     }
 

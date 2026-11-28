@@ -11,19 +11,19 @@ using ReactiveUI.Primitives;
 using Tavstal.BeaconSDK.Enums;
 using Tavstal.BeaconSDK.Models;
 using Tavstal.BeaconSDK.Services.Abstractions.Auth;
-using Tavstal.KonkordLauncher.Desktop.Localization;
-using Tavstal.KonkordLauncher.Desktop.Models;
-using Tavstal.KonkordLauncher.Desktop.Models.Avalonia;
-using Tavstal.KonkordLauncher.Desktop.Services.Localization;
-using Tavstal.KonkordLauncher.Desktop.Services.Presentation.Abstractions;
-using Tavstal.KonkordLauncher.Desktop.Views.Models;
+using Tavstal.SaplingLauncher.Desktop.Localization;
+using Tavstal.SaplingLauncher.Desktop.Models;
+using Tavstal.SaplingLauncher.Desktop.Models.Avalonia;
+using Tavstal.SaplingLauncher.Desktop.Services.Localization;
+using Tavstal.SaplingLauncher.Desktop.Services.Presentation.Abstractions;
+using Tavstal.SaplingLauncher.Desktop.Views.Models;
 
-namespace Tavstal.KonkordLauncher.Desktop.Views;
+namespace Tavstal.SaplingLauncher.Desktop.Views;
 
 /// <summary>
 ///     The window used to sign in to and manage launcher accounts.
 /// </summary>
-public partial class AccountsWindow : KonkordWindow<AccountsViewModel>, IKonkordProgress
+public partial class AccountsWindow : LauncherWindow<AccountsViewModel>, ILauncherProgress
 {
     private readonly IMicrosoftAuthService _microsoftAuthService = null!;
     private readonly IMicrosoftDeviceAuthService _microsoftDeviceAuthService = null!;

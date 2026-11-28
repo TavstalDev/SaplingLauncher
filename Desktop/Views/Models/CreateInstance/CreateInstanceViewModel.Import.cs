@@ -12,22 +12,22 @@ using Tavstal.BeaconSDK.Helpers.IO;
 using Tavstal.BeaconSDK.Models.Instance;
 using Tavstal.BeaconSDK.Models.Logging;
 using Tavstal.BeaconSDK.Services.Abstractions;
-using Tavstal.KonkordLauncher.Desktop.Models;
-using Tavstal.KonkordLauncher.Desktop.Models.Avalonia;
-using Tavstal.KonkordLauncher.Desktop.Models.Enums;
-using Tavstal.KonkordLauncher.Desktop.Services;
-using Tavstal.KonkordLauncher.Desktop.Services.Instances;
-using Tavstal.KonkordLauncher.Desktop.Services.Localization;
-using Tavstal.KonkordLauncher.Desktop.Services.Presentation.Abstractions;
-using Tavstal.KonkordLauncher.Desktop.Services.Storage;
+using Tavstal.SaplingLauncher.Desktop.Models;
+using Tavstal.SaplingLauncher.Desktop.Models.Avalonia;
+using Tavstal.SaplingLauncher.Desktop.Models.Enums;
+using Tavstal.SaplingLauncher.Desktop.Services;
+using Tavstal.SaplingLauncher.Desktop.Services.Instances;
+using Tavstal.SaplingLauncher.Desktop.Services.Localization;
+using Tavstal.SaplingLauncher.Desktop.Services.Presentation.Abstractions;
+using Tavstal.SaplingLauncher.Desktop.Services.Storage;
 
-namespace Tavstal.KonkordLauncher.Desktop.Views.Models.CreateInstance;
+namespace Tavstal.SaplingLauncher.Desktop.Views.Models.CreateInstance;
 
 /// <summary>
 ///     A view model for the Import tab of the Create Instance window. It imports an instance from a file or a web
 ///     address.
 /// </summary>
-public partial class CreateInstanceViewModel_Import : KonkordObservableObject
+public partial class CreateInstanceViewModel_Import : LauncherObservableObject
 {
     private readonly IDialogService _dialogService = null!;
     private readonly IEventService _eventService = null!;
@@ -36,7 +36,7 @@ public partial class CreateInstanceViewModel_Import : KonkordObservableObject
     private readonly ILauncherStore _launcherStore = null!;
     private readonly IBeaconLogger _logger = null!;
     private readonly ModrinthPackageService _modrinthPackageService = null!;
-    private readonly IKonkordProgress _progress = null!;
+    private readonly ILauncherProgress _progress = null!;
     private readonly IScreenService _screenService = null!;
     private readonly ITranslationService _translationService = null!;
 
@@ -60,7 +60,7 @@ public partial class CreateInstanceViewModel_Import : KonkordObservableObject
     /// <param name="modrinthPackageService">The service that imports modpacks and instances.</param>
     /// <param name="dialogService">The service that shows dialogs.</param>
     /// <param name="filePickerService">The service that opens file pickers.</param>
-    public CreateInstanceViewModel_Import(IKonkordProgress progress, IScreenService screenService,
+    public CreateInstanceViewModel_Import(ILauncherProgress progress, IScreenService screenService,
         ILauncherStore launcherStore, ITranslationService translationService,
         IHttpService httpService, IEventService eventService, ModrinthPackageService modrinthPackageService,
         IDialogService dialogService, IFilePickerService filePickerService)

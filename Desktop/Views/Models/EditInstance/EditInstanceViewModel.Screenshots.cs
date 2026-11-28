@@ -7,18 +7,18 @@ using Avalonia.Media.Imaging;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Tavstal.BeaconSDK.Helpers.IO;
-using Tavstal.KonkordLauncher.Desktop.Constants;
-using Tavstal.KonkordLauncher.Desktop.Models.Avalonia;
-using Tavstal.KonkordLauncher.Desktop.Models.Instance;
-using Tavstal.KonkordLauncher.Desktop.Services.Presentation.Abstractions;
-using Tavstal.KonkordLauncher.Desktop.Services.Storage;
+using Tavstal.SaplingLauncher.Desktop.Constants;
+using Tavstal.SaplingLauncher.Desktop.Models.Avalonia;
+using Tavstal.SaplingLauncher.Desktop.Models.Instance;
+using Tavstal.SaplingLauncher.Desktop.Services.Presentation.Abstractions;
+using Tavstal.SaplingLauncher.Desktop.Services.Storage;
 
-namespace Tavstal.KonkordLauncher.Desktop.Views.Models.EditInstance;
+namespace Tavstal.SaplingLauncher.Desktop.Views.Models.EditInstance;
 
 /// <summary>
 ///     Handles the screenshots tab of the instance editor.
 /// </summary>
-public partial class EditInstanceViewModel_Screenshots : KonkordObservableObject
+public partial class EditInstanceViewModel_Screenshots : LauncherObservableObject
 {
     private readonly IBitmapService _bitmapService = null!;
     private readonly IFilePickerService _filePickerService = null!;

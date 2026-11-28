@@ -5,9 +5,9 @@ using System.Text.Json.Serialization;
 using System.Threading.Tasks;
 using Tavstal.BeaconSDK.Enums;
 using Tavstal.BeaconSDK.Helpers.Serialization;
-using Tavstal.KonkordLauncher.Desktop.Serialization;
+using Tavstal.SaplingLauncher.Desktop.Serialization;
 
-namespace Tavstal.KonkordLauncher.Desktop.Models.DTOs;
+namespace Tavstal.SaplingLauncher.Desktop.Models.DTOs;
 
 /// <summary>
 ///     Holds the data of a launcher instance.

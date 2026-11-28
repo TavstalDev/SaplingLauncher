@@ -1,4 +1,4 @@
-namespace Tavstal.KonkordLauncher.Desktop.Models.Enums;
+namespace Tavstal.SaplingLauncher.Desktop.Models.Enums;
 
 /// <summary>
 ///     Tabs available in the "Instance Settings" section of the UI.

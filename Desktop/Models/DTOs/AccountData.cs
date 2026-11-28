@@ -2,7 +2,7 @@
 using System.Text.Json.Serialization;
 using Tavstal.BeaconSDK.Models.Accounts;
 
-namespace Tavstal.KonkordLauncher.Desktop.Models.DTOs;
+namespace Tavstal.SaplingLauncher.Desktop.Models.DTOs;
 
 /// <summary>
 ///     Holds the saved accounts and the selected account.

@@ -1,12 +1,12 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
     <PropertyGroup>
-        <AssemblyTitle>KonkordLauncher</AssemblyTitle>
-        <ApplicationId>KonkordLauncher</ApplicationId>
-        <AssemblyName>KonkordLauncher</AssemblyName>
+        <AssemblyTitle>SaplingLauncher</AssemblyTitle>
+        <ApplicationId>SaplingLauncher</ApplicationId>
+        <AssemblyName>SaplingLauncher</AssemblyName>
         <Description>A modern, user-friendly launcher for Minecraft, designed to enhance the gaming experience with a sleek interface and powerful features.</Description>
         <Company>Tavstal</Company>
-        <Product>KonkordLauncher</Product>
-        <ApplicationIcon>$(MSBuildProjectDirectory)\favicon.ico</ApplicationIcon>
+        <Product>SaplingLauncher</Product>
+        <ApplicationIcon>$(MSBuildProjectDirectory)\Assets\Images\Logos\favicon.ico</ApplicationIcon>
         <Copyright>Copyright © 2026 Tavstal</Copyright>
         <ComVisible>false</ComVisible>
         <Guid>5C0F1C0A-2258-4DD5-B454-0ED8FFF9E5A8</Guid>
@@ -15,7 +15,7 @@
         <Version>2.0.0</Version>
 
         <TargetFramework>net10.0</TargetFramework>
-        <RootNamespace>Tavstal.KonkordLauncher.Desktop</RootNamespace>
+        <RootNamespace>Tavstal.SaplingLauncher.Desktop</RootNamespace>
         <OutputType>WinExe</OutputType>
         <Nullable>enable</Nullable>
         <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
@@ -69,7 +69,6 @@
 
     <ItemGroup>
         <AvaloniaResource Include="Assets\**"/>
-        <AvaloniaResource Include="favicon.ico"/>
     </ItemGroup>
 
     <ItemGroup>

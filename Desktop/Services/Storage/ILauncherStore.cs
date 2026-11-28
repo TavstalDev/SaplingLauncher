@@ -2,10 +2,10 @@ using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 using Tavstal.BeaconSDK.Models.Instance;
-using Tavstal.KonkordLauncher.Desktop.Models.DTOs;
-using Tavstal.KonkordLauncher.Desktop.Models.DTOs.Config;
+using Tavstal.SaplingLauncher.Desktop.Models.DTOs;
+using Tavstal.SaplingLauncher.Desktop.Models.DTOs.Config;
 
-namespace Tavstal.KonkordLauncher.Desktop.Services.Storage;
+namespace Tavstal.SaplingLauncher.Desktop.Services.Storage;
 
 public interface ILauncherStore
 {

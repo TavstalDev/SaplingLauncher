@@ -6,12 +6,12 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using Modrinth.Models;
 using Modrinth.Models.Enums.Project;
 using Tavstal.BeaconSDK.Helpers.IO;
-using Tavstal.KonkordLauncher.Desktop.Models.DTOs;
-using Tavstal.KonkordLauncher.Desktop.Models.Enums;
-using Tavstal.KonkordLauncher.Desktop.Services.Content;
+using Tavstal.SaplingLauncher.Desktop.Models.DTOs;
+using Tavstal.SaplingLauncher.Desktop.Models.Enums;
+using Tavstal.SaplingLauncher.Desktop.Services.Content;
 using Version = Modrinth.Models.Version;
 
-namespace Tavstal.KonkordLauncher.Desktop.Models.Instance;
+namespace Tavstal.SaplingLauncher.Desktop.Models.Instance;
 
 /// <summary>
 ///     Represents a base model for a downloadable resource, providing observable properties for UI binding and a factory

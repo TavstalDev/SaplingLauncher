@@ -16,22 +16,22 @@ using ReactiveUI.Binding;
 using Tavstal.BeaconSDK.Helpers.IO;
 using Tavstal.BeaconSDK.Models.Logging;
 using Tavstal.BeaconSDK.Services.Abstractions;
-using Tavstal.KonkordLauncher.Desktop.Constants;
-using Tavstal.KonkordLauncher.Desktop.Helpers;
-using Tavstal.KonkordLauncher.Desktop.Models.Avalonia;
-using Tavstal.KonkordLauncher.Desktop.Models.Domain;
-using Tavstal.KonkordLauncher.Desktop.Models.DTOs;
-using Tavstal.KonkordLauncher.Desktop.Models.Enums;
-using Tavstal.KonkordLauncher.Desktop.Models.Instance;
-using Tavstal.KonkordLauncher.Desktop.Services.Presentation.Abstractions;
-using Tavstal.KonkordLauncher.Desktop.Services.Storage;
+using Tavstal.SaplingLauncher.Desktop.Constants;
+using Tavstal.SaplingLauncher.Desktop.Helpers;
+using Tavstal.SaplingLauncher.Desktop.Models.Avalonia;
+using Tavstal.SaplingLauncher.Desktop.Models.Domain;
+using Tavstal.SaplingLauncher.Desktop.Models.DTOs;
+using Tavstal.SaplingLauncher.Desktop.Models.Enums;
+using Tavstal.SaplingLauncher.Desktop.Models.Instance;
+using Tavstal.SaplingLauncher.Desktop.Services.Presentation.Abstractions;
+using Tavstal.SaplingLauncher.Desktop.Services.Storage;
 
-namespace Tavstal.KonkordLauncher.Desktop.Views.Models.EditInstance;
+namespace Tavstal.SaplingLauncher.Desktop.Views.Models.EditInstance;
 
 /// <summary>
 ///     Handles the mods tab of the instance editor.
 /// </summary>
-public partial class EditInstanceViewModel_Mods : KonkordObservableObject
+public partial class EditInstanceViewModel_Mods : LauncherObservableObject
 {
     private readonly IBitmapService _bitmapService = null!;
     private readonly IDialogService _dialogService = null!;

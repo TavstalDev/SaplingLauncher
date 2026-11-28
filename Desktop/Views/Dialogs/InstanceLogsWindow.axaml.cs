@@ -5,16 +5,16 @@ using Avalonia;
 using Avalonia.Controls;
 using ReactiveUI;
 using ReactiveUI.Primitives;
-using Tavstal.KonkordLauncher.Desktop.Models.Avalonia;
-using Tavstal.KonkordLauncher.Desktop.Services.Presentation.Abstractions;
-using Tavstal.KonkordLauncher.Desktop.Views.Dialogs.Models;
+using Tavstal.SaplingLauncher.Desktop.Models.Avalonia;
+using Tavstal.SaplingLauncher.Desktop.Services.Presentation.Abstractions;
+using Tavstal.SaplingLauncher.Desktop.Views.Dialogs.Models;
 
-namespace Tavstal.KonkordLauncher.Desktop.Views.Dialogs;
+namespace Tavstal.SaplingLauncher.Desktop.Views.Dialogs;
 
 /// <summary>
 ///     A dialog window that shows the log output of an instance.
 /// </summary>
-public partial class InstanceLogsWindow : KonkordWindow<InstanceLogsViewModel>
+public partial class InstanceLogsWindow : LauncherWindow<InstanceLogsViewModel>
 {
     /// <summary>
     ///     Initializes a new instance of the <see cref="InstanceLogsWindow" /> class for the designer.

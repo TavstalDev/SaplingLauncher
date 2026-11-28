@@ -17,22 +17,22 @@ using ReactiveUI.Binding;
 using Tavstal.BeaconSDK.Helpers.IO;
 using Tavstal.BeaconSDK.Models.Logging;
 using Tavstal.BeaconSDK.Services.Abstractions;
-using Tavstal.KonkordLauncher.Desktop.Constants;
-using Tavstal.KonkordLauncher.Desktop.Helpers;
-using Tavstal.KonkordLauncher.Desktop.Models.Avalonia;
-using Tavstal.KonkordLauncher.Desktop.Models.Domain;
-using Tavstal.KonkordLauncher.Desktop.Models.DTOs;
-using Tavstal.KonkordLauncher.Desktop.Models.Enums;
-using Tavstal.KonkordLauncher.Desktop.Models.Instance;
-using Tavstal.KonkordLauncher.Desktop.Services.Presentation.Abstractions;
-using Tavstal.KonkordLauncher.Desktop.Services.Storage;
+using Tavstal.SaplingLauncher.Desktop.Constants;
+using Tavstal.SaplingLauncher.Desktop.Helpers;
+using Tavstal.SaplingLauncher.Desktop.Models.Avalonia;
+using Tavstal.SaplingLauncher.Desktop.Models.Domain;
+using Tavstal.SaplingLauncher.Desktop.Models.DTOs;
+using Tavstal.SaplingLauncher.Desktop.Models.Enums;
+using Tavstal.SaplingLauncher.Desktop.Models.Instance;
+using Tavstal.SaplingLauncher.Desktop.Services.Presentation.Abstractions;
+using Tavstal.SaplingLauncher.Desktop.Services.Storage;
 
-namespace Tavstal.KonkordLauncher.Desktop.Views.Models.EditInstance;
+namespace Tavstal.SaplingLauncher.Desktop.Views.Models.EditInstance;
 
 /// <summary>
 ///     Handles the resource packs tab of the instance editor.
 /// </summary>
-public partial class EditInstanceViewModel_ResourcePacks : KonkordObservableObject
+public partial class EditInstanceViewModel_ResourcePacks : LauncherObservableObject
 {
     private readonly IBitmapService _bitmapService = null!;
     private readonly IDialogService _dialogService = null!;
@@ -243,7 +243,7 @@ public partial class EditInstanceViewModel_ResourcePacks : KonkordObservableObje
 
                     if (icon.Key == null)
                         icon = _bitmapService.GetBitmap(
-                            "avares://KonkordLauncher/Assets/Images/default_world.png", BitmapSizes.DefaultWorldIcon);
+                            "avares://SaplingLauncher/Assets/Images/default_world.png", BitmapSizes.DefaultWorldIcon);
 
 
                     var instanceResource = instanceResources.FirstOrDefault(x =>

@@ -9,10 +9,10 @@ using Avalonia.Platform;
 using Microsoft.Extensions.Hosting;
 using Tavstal.BeaconSDK.Models.Logging;
 using Tavstal.BeaconSDK.Services.Abstractions;
-using Tavstal.KonkordLauncher.Desktop.Models.DTOs;
-using Tavstal.KonkordLauncher.Desktop.Services.Presentation.Abstractions;
+using Tavstal.SaplingLauncher.Desktop.Models.DTOs;
+using Tavstal.SaplingLauncher.Desktop.Services.Presentation.Abstractions;
 
-namespace Tavstal.KonkordLauncher.Desktop.Services.Presentation;
+namespace Tavstal.SaplingLauncher.Desktop.Services.Presentation;
 
 /// <inheritdoc cref="IBitmapService" />
 public class BitmapService : IHostedService, IBitmapService

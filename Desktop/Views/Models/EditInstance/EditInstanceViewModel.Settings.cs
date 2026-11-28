@@ -12,22 +12,22 @@ using Tavstal.BeaconSDK.Enums;
 using Tavstal.BeaconSDK.Helpers.Platform;
 using Tavstal.BeaconSDK.Models.Logging;
 using Tavstal.BeaconSDK.Services.Abstractions;
-using Tavstal.KonkordLauncher.Desktop.Models.Avalonia;
-using Tavstal.KonkordLauncher.Desktop.Models.Config.Instance;
-using Tavstal.KonkordLauncher.Desktop.Models.DTOs;
-using Tavstal.KonkordLauncher.Desktop.Models.DTOs.Config;
-using Tavstal.KonkordLauncher.Desktop.Models.DTOs.InstanceConfig;
-using Tavstal.KonkordLauncher.Desktop.Services;
-using Tavstal.KonkordLauncher.Desktop.Services.Localization;
-using Tavstal.KonkordLauncher.Desktop.Services.Presentation.Abstractions;
-using Tavstal.KonkordLauncher.Desktop.Services.Storage;
+using Tavstal.SaplingLauncher.Desktop.Models.Avalonia;
+using Tavstal.SaplingLauncher.Desktop.Models.Config.Instance;
+using Tavstal.SaplingLauncher.Desktop.Models.DTOs;
+using Tavstal.SaplingLauncher.Desktop.Models.DTOs.Config;
+using Tavstal.SaplingLauncher.Desktop.Models.DTOs.InstanceConfig;
+using Tavstal.SaplingLauncher.Desktop.Services;
+using Tavstal.SaplingLauncher.Desktop.Services.Localization;
+using Tavstal.SaplingLauncher.Desktop.Services.Presentation.Abstractions;
+using Tavstal.SaplingLauncher.Desktop.Services.Storage;
 
-namespace Tavstal.KonkordLauncher.Desktop.Views.Models.EditInstance;
+namespace Tavstal.SaplingLauncher.Desktop.Views.Models.EditInstance;
 
 /// <summary>
 ///     Handles the settings tab of the instance editor.
 /// </summary>
-public partial class EditInstanceViewModel_Settings : KonkordObservableObject
+public partial class EditInstanceViewModel_Settings : LauncherObservableObject
 {
     private readonly IDialogService _dialogService = null!;
     private readonly IEventService _eventService = null!;

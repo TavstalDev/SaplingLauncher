@@ -2,9 +2,9 @@ using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Tavstal.BeaconSDK.Services.Abstractions;
-using Tavstal.KonkordLauncher.Desktop.Models.DTOs;
+using Tavstal.SaplingLauncher.Desktop.Models.DTOs;
 
-namespace Tavstal.KonkordLauncher.Desktop.Models.Domain;
+namespace Tavstal.SaplingLauncher.Desktop.Models.Domain;
 
 /// <summary>
 ///     Holds the list of accounts and the ID of the selected account.

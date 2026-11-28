@@ -1,4 +1,4 @@
-namespace Tavstal.KonkordLauncher.Desktop.Models.Enums;
+namespace Tavstal.SaplingLauncher.Desktop.Models.Enums;
 
 /// <summary>
 ///     Represents the tabs available in the About dialog/window of the application.

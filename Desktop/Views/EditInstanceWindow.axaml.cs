@@ -5,18 +5,18 @@ using System.Threading.Tasks;
 using Avalonia.Controls;
 using ReactiveUI;
 using ReactiveUI.Primitives;
-using Tavstal.KonkordLauncher.Desktop.Models.Avalonia;
-using Tavstal.KonkordLauncher.Desktop.Models.Enums;
-using Tavstal.KonkordLauncher.Desktop.Services;
-using Tavstal.KonkordLauncher.Desktop.Services.Presentation.Abstractions;
-using Tavstal.KonkordLauncher.Desktop.Views.Models;
+using Tavstal.SaplingLauncher.Desktop.Models.Avalonia;
+using Tavstal.SaplingLauncher.Desktop.Models.Enums;
+using Tavstal.SaplingLauncher.Desktop.Services;
+using Tavstal.SaplingLauncher.Desktop.Services.Presentation.Abstractions;
+using Tavstal.SaplingLauncher.Desktop.Views.Models;
 
-namespace Tavstal.KonkordLauncher.Desktop.Views;
+namespace Tavstal.SaplingLauncher.Desktop.Views;
 
 /// <summary>
 ///     The window used to view and change the settings of a game instance.
 /// </summary>
-public partial class EditInstanceWindow : KonkordWindow<EditInstanceViewModel>
+public partial class EditInstanceWindow : LauncherWindow<EditInstanceViewModel>
 {
     private readonly IDiscordPresenceService _discordPresenceService = null!;
     private readonly IEventService _eventService = null!;

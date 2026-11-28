@@ -8,19 +8,19 @@ using Avalonia.Threading;
 using ReactiveUI;
 using ReactiveUI.Primitives;
 using Tavstal.BeaconSDK.Models;
-using Tavstal.KonkordLauncher.Desktop.Localization;
-using Tavstal.KonkordLauncher.Desktop.Models;
-using Tavstal.KonkordLauncher.Desktop.Models.Avalonia;
-using Tavstal.KonkordLauncher.Desktop.Services.Localization;
-using Tavstal.KonkordLauncher.Desktop.Services.Presentation.Abstractions;
-using Tavstal.KonkordLauncher.Desktop.Views.Dialogs.Models;
+using Tavstal.SaplingLauncher.Desktop.Localization;
+using Tavstal.SaplingLauncher.Desktop.Models;
+using Tavstal.SaplingLauncher.Desktop.Models.Avalonia;
+using Tavstal.SaplingLauncher.Desktop.Services.Localization;
+using Tavstal.SaplingLauncher.Desktop.Services.Presentation.Abstractions;
+using Tavstal.SaplingLauncher.Desktop.Views.Dialogs.Models;
 
-namespace Tavstal.KonkordLauncher.Desktop.Views.Dialogs;
+namespace Tavstal.SaplingLauncher.Desktop.Views.Dialogs;
 
 /// <summary>
 ///     A dialog window that shows progress and status text during long tasks.
 /// </summary>
-public partial class ProgressWindow : KonkordWindow<ProgressViewModel>, IKonkordProgress
+public partial class ProgressWindow : LauncherWindow<ProgressViewModel>, ILauncherProgress
 {
     private readonly ITranslationService _translationService = null!;
 

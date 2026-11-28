@@ -35,12 +35,12 @@ Access and refresh tokens are encrypted rather than stored as plain text. On fir
 key material and writes it to `<appDir>/.keys` in a GUID-named file containing JSON. `<appDir>` is the OS-specific
 application directory:
 
-- Windows: `%LOCALAPPDATA%\.konkordLauncher`
-- Linux: `~/.local/share/.konkordLauncher`
-- macOS: `~/Library/Application Support/konkordLauncher`
+- Windows: `%LOCALAPPDATA%\.saplingLauncher`
+- Linux: `~/.local/share/.saplingLauncher`
+- macOS: `~/Library/Application Support/saplingLauncher`
 
 The file holds the Windows entropy value and the Linux/macOS keys used by the data protector. The launcher uses a fixed
-application name (`KonkordLauncher`) and protector purpose (`KonkordLauncher.Encryption.v1`). Keep the `.keys` directory
+application name (`SaplingLauncher`) and protector purpose (`SaplingLauncher.Encryption.v1`). Keep the `.keys` directory
 if you want saved accounts to keep working: regenerating the keys prevents previously encrypted tokens from being
 decrypted. The key location is the same for portable and installed builds. See also
 [Data location](Installation.md#data-location).

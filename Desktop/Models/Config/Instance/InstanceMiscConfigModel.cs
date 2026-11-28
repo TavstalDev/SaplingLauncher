@@ -1,6 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 
-namespace Tavstal.KonkordLauncher.Desktop.Models.Config.Instance;
+namespace Tavstal.SaplingLauncher.Desktop.Models.Config.Instance;
 
 /// <summary>
 ///     Holds other settings for an instance, such as custom libraries and server options.

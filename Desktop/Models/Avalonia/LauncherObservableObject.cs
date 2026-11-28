@@ -1,14 +1,14 @@
 using System;
 using System.Reactive.Disposables;
 using CommunityToolkit.Mvvm.ComponentModel;
-using Tavstal.KonkordLauncher.Desktop.Helpers;
+using Tavstal.SaplingLauncher.Desktop.Helpers;
 
-namespace Tavstal.KonkordLauncher.Desktop.Models.Avalonia;
+namespace Tavstal.SaplingLauncher.Desktop.Models.Avalonia;
 
 /// <summary>
 ///     Base class for observable view-models that need deterministic cleanup.
 /// </summary>
-public abstract class KonkordObservableObject : ObservableObject, IDisposable
+public abstract class LauncherObservableObject : ObservableObject, IDisposable
 {
     private bool _isDisposed;
 

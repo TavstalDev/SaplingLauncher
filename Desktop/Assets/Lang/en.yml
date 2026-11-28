@@ -1,10 +1,10 @@
-# KonkordLauncher - English (en) locale
+# SaplingLauncher - English (en) locale
 #
 # ---------------------------------------------------------------------
 # Region: Startup
 # ---------------------------------------------------------------------
 "startup":
-  "title": "Konkord Launcher - Starting..."
+  "title": "Sapling Launcher - Starting..."
   "progress":
     "initializing": "Initializing..."
     "checking": "Checking for updates..."
@@ -59,7 +59,7 @@
 # Region: Main
 # ---------------------------------------------------------------------
 "main":
-  "title": "Konkord Launcher - Main Window"
+  "title": "Sapling Launcher - Main Window"
   "window":
     "minimize": "Minimize"
     "maximize": "Maximize / Restore"
@@ -223,7 +223,7 @@
     # Region: Resources
     # ---------------------------------------------------------------------
     "selector":
-      "window": "Konkord Launcher - Version Selector"
+      "window": "Sapling Launcher - Version Selector"
       "title": "Version Selector"
       "description": "Change the version of the instance."
   "update":
@@ -255,7 +255,7 @@
   # Region: Create
   # ---------------------------------------------------------------------
   "create":
-    "title": "KonkordLauncher - New Instance"
+    "title": "SaplingLauncher - New Instance"
     "instance":
       "title": "Create Instance"
     "category":
@@ -354,7 +354,7 @@
   # Region: Edit
   # ---------------------------------------------------------------------
   "edit":
-    "window": "KonkordLauncher - Edit Instance"
+    "window": "SaplingLauncher - Edit Instance"
     "title": "Editing Instance:"
     "downloadPacks": "Download Packs"
     "downloadMods": "Download Mods"
@@ -370,7 +370,7 @@
       "screenshots": "Screenshots"
       "settings": "Settings"
     "log":
-      "title": "KonkordLauncher - Logs"
+      "title": "SaplingLauncher - Logs"
     "latestLog": "LATEST LOG"
     "subTitle":
       "window": "WINDOW"
@@ -407,7 +407,7 @@
   # Region: Exporting
   # ---------------------------------------------------------------------
   "export":
-    "window": "KonkordLauncher - Export Instance"
+    "window": "SaplingLauncher - Export Instance"
     "title": "Export Instance"
     "subtitle": "Create a distributable package with selected files and metadata."
     "name": "Name"
@@ -432,14 +432,14 @@
   # ---------------------------------------------------------------------
   "resource":
     "download":
-      "window": "Konkord Launcher - Resource Downloader"
+      "window": "Sapling Launcher - Resource Downloader"
       "title": "Download Resource"
       "description": "Select the resources that you want to download."
       "preview": "Select a resource to see its preview."
       "selected": "[Selected]"
       "installed": "[Installed]"
     "review":
-      "window": "Konkord Launcher - Resource Downloader Review"
+      "window": "Sapling Launcher - Resource Downloader Review"
       "title": "Review Selection"
       "description": "You are about to download the following content:"
       "file": "File:"
@@ -543,7 +543,7 @@
     "about": "About"
     "license": "License"
     "credits": "Credits"
-  "description": "Konkord Launcher is an open-source, lightweight, and highly customizable Minecraft launcher designed for power users and modding enthusiasts. It provides advanced control over game instances, resource management, and versioning."
+  "description": "Sapling Launcher is an open-source, lightweight, and highly customizable Minecraft launcher designed for power users and modding enthusiasts. It provides advanced control over game instances, resource management, and versioning."
   "version": "Version:"
   "buildDate": "Build date:"
   "branch": "Branch:"
@@ -561,7 +561,7 @@
 # Region: Auth
 # ---------------------------------------------------------------------
 "auth":
-  "title": "KonkordLauncher - New Account"
+  "title": "SaplingLauncher - New Account"
   "add":
     "account": "Add New Account"
   "tab":
@@ -623,7 +623,7 @@
 # Region: Java
 # ---------------------------------------------------------------------
 "java":
-  "title": "KonkordLauncher - Java Selector"
+  "title": "SaplingLauncher - Java Selector"
   "select":
     # [renamed from "java.select"]
     "title": "Select Java Version"
@@ -670,13 +670,13 @@
     "utility": "Utility"
     "worldgen": "Worldgen"
 "iconSelector":
-  "window": "KonkordLauncher - Icon Selector"
+  "window": "SaplingLauncher - Icon Selector"
   "title": "Select a Icon"
   "subtitle": "Select a icon for an instance."
 "alert":
-  "title": "KonkordLauncher - Alert"
+  "title": "SaplingLauncher - Alert"
 "input":
-  "title": "KonkordLauncher - Input"
+  "title": "SaplingLauncher - Input"
 "install":
-  "title": "KonkordLauncher - Progress"
+  "title": "SaplingLauncher - Progress"
   "progress": "Progress"

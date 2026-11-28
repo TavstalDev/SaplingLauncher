@@ -1,4 +1,4 @@
-namespace Tavstal.KonkordLauncher.Desktop.Models.DTOs.Modpack;
+namespace Tavstal.SaplingLauncher.Desktop.Models.DTOs.Modpack;
 
 public class ModPackVersion
 {

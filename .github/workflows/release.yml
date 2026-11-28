@@ -12,8 +12,8 @@ permissions:
   id-token: write
 
 env:
-  PROJECT_NAME: KonkordLauncher
-  SLN_NAME: KonkordLauncher.sln
+  PROJECT_NAME: SaplingLauncher
+  SLN_NAME: SaplingLauncher.sln
   CSPROJ_PATH: ./Desktop/Desktop.csproj
   TEST_PROJECT: ./Tests/Tests.csproj
   DOTNET_VERSION: 10.0.x
@@ -59,11 +59,11 @@ jobs:
         include:
           - os: windows-latest
             rid: win-x64
-            exe: KonkordLauncher.exe
+            exe: SaplingLauncher.exe
             artifact: windows
           - os: ubuntu-latest
             rid: linux-x64
-            exe: KonkordLauncher
+            exe: SaplingLauncher
             artifact: linux
     runs-on: ${{ matrix.os }}
     defaults:

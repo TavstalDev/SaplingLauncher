@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using CommunityToolkit.Mvvm.ComponentModel;
-using Tavstal.KonkordLauncher.Desktop.Models.DTOs;
-using Tavstal.KonkordLauncher.Desktop.Models.DTOs.Config;
+using Tavstal.SaplingLauncher.Desktop.Models.DTOs;
+using Tavstal.SaplingLauncher.Desktop.Models.DTOs.Config;
 
-namespace Tavstal.KonkordLauncher.Desktop.Models.Config.Launcher;
+namespace Tavstal.SaplingLauncher.Desktop.Models.Config.Launcher;
 
 /// <summary>
 ///     Holds the main settings for the launcher.

@@ -1,7 +1,7 @@
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace Tavstal.KonkordLauncher.Desktop.Services.Localization;
+namespace Tavstal.SaplingLauncher.Desktop.Services.Localization;
 
 /// <summary>
 ///     Provides translation / localization lookup for application strings.

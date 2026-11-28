@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace Tavstal.KonkordLauncher.Desktop.Models.DTOs.Config;
+namespace Tavstal.SaplingLauncher.Desktop.Models.DTOs.Config;
 
 /// <summary>
 ///     Holds other launcher settings, such as custom commands and library paths.

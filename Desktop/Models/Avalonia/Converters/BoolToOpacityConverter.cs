@@ -3,7 +3,7 @@ using System.Diagnostics;
 using System.Globalization;
 using Avalonia.Data.Converters;
 
-namespace Tavstal.KonkordLauncher.Desktop.Models.Avalonia.Converters;
+namespace Tavstal.SaplingLauncher.Desktop.Models.Avalonia.Converters;
 
 /// <summary>
 ///     Converts a boolean value into an opacity value for UI bindings.

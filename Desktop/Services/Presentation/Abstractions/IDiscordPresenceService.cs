@@ -1,6 +1,6 @@
 using DiscordRPC;
 
-namespace Tavstal.KonkordLauncher.Desktop.Services.Presentation.Abstractions;
+namespace Tavstal.SaplingLauncher.Desktop.Services.Presentation.Abstractions;
 
 /// <summary>
 ///     Updates the Discord Rich Presence of the launcher.

@@ -9,12 +9,12 @@ using Microsoft.Extensions.DependencyInjection;
 using Tavstal.BeaconSDK.Helpers.IO;
 using Tavstal.BeaconSDK.Models.Logging;
 using Tavstal.BeaconSDK.Services.Abstractions;
-using Tavstal.KonkordLauncher.Desktop.Models.Enums;
-using Tavstal.KonkordLauncher.Desktop.Services;
-using Tavstal.KonkordLauncher.Desktop.Services.Storage;
-using Tavstal.KonkordLauncher.Desktop.Views;
+using Tavstal.SaplingLauncher.Desktop.Models.Enums;
+using Tavstal.SaplingLauncher.Desktop.Services;
+using Tavstal.SaplingLauncher.Desktop.Services.Storage;
+using Tavstal.SaplingLauncher.Desktop.Views;
 
-namespace Tavstal.KonkordLauncher.Desktop;
+namespace Tavstal.SaplingLauncher.Desktop;
 
 /// <summary>
 ///     The main Avalonia application class.

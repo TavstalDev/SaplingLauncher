@@ -92,5 +92,5 @@ The current build uses Avalonia's automatic platform detection. If GPU rendering
 
 ## Still stuck
 
-Open an issue on the [GitHub repository](https://github.com/TavstalDev/KonkordLauncher/issues) with your OS, launcher
+Open an issue on the [GitHub repository](https://github.com/TavstalDev/SaplingLauncher/issues) with your OS, launcher
 version, steps to reproduce, and the relevant `logs/latest.log` excerpt. Remove account tokens or other sensitive data before sharing logs. 

@@ -1,4 +1,4 @@
-﻿namespace Tavstal.KonkordLauncher.Tests;
+﻿namespace Tavstal.SaplingLauncher.Tests;
 
 public class Tests
 {

@@ -4,14 +4,14 @@ using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
-using Tavstal.KonkordLauncher.Desktop.Models.Avalonia;
+using Tavstal.SaplingLauncher.Desktop.Models.Avalonia;
 
-namespace Tavstal.KonkordLauncher.Desktop.Views.Models.MainView;
+namespace Tavstal.SaplingLauncher.Desktop.Views.Models.MainView;
 
 /// <summary>
 ///     The view model for the "About" page. It shows version and license information.
 /// </summary>
-public partial class MainViewModel_About : KonkordObservableObject
+public partial class MainViewModel_About : LauncherObservableObject
 {
     /// <summary>
     ///     Gets the launcher version.
@@ -42,7 +42,7 @@ public partial class MainViewModel_About : KonkordObservableObject
     {
         // Load LICENSE
         var assembly = Assembly.GetExecutingAssembly();
-        await using var stream = assembly.GetManifestResourceStream("Tavstal.KonkordLauncher.Desktop.Assets.LICENSE");
+        await using var stream = assembly.GetManifestResourceStream("Tavstal.SaplingLauncher.Desktop.Assets.LICENSE");
         using var reader = new StreamReader(stream!);
         License = Regex.Replace((await reader.ReadToEndAsync(cancellationToken)).Trim(), " {3,}", " ");
     }

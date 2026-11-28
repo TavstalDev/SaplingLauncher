@@ -1,6 +1,6 @@
-using Tavstal.KonkordLauncher.Desktop.Models.DTOs;
+using Tavstal.SaplingLauncher.Desktop.Models.DTOs;
 
-namespace Tavstal.KonkordLauncher.Desktop.Models.Instance;
+namespace Tavstal.SaplingLauncher.Desktop.Models.Instance;
 
 /// <summary>
 ///     Represents a server model that extends the <see cref="MinecraftServer" /> class.

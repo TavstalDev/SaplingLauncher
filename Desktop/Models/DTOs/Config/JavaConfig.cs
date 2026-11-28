@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace Tavstal.KonkordLauncher.Desktop.Models.DTOs.Config;
+namespace Tavstal.SaplingLauncher.Desktop.Models.DTOs.Config;
 
 /// <summary>
 ///     Holds the Java settings, such as memory, path, and JVM arguments.

@@ -2,7 +2,7 @@ using System;
 using System.IO;
 using System.Text.Json.Serialization;
 
-namespace Tavstal.KonkordLauncher.Desktop.Models.DTOs.MetaCache;
+namespace Tavstal.SaplingLauncher.Desktop.Models.DTOs.MetaCache;
 
 /// <summary>
 ///     Represents a cached metadata entry stored on disk.

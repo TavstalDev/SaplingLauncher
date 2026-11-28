@@ -7,16 +7,16 @@ using Avalonia.Interactivity;
 using Avalonia.Threading;
 using ReactiveUI;
 using ReactiveUI.Primitives;
-using Tavstal.KonkordLauncher.Desktop.Models.Avalonia;
-using Tavstal.KonkordLauncher.Desktop.Services.Presentation.Abstractions;
-using Tavstal.KonkordLauncher.Desktop.Views.Dialogs.Models;
+using Tavstal.SaplingLauncher.Desktop.Models.Avalonia;
+using Tavstal.SaplingLauncher.Desktop.Services.Presentation.Abstractions;
+using Tavstal.SaplingLauncher.Desktop.Views.Dialogs.Models;
 
-namespace Tavstal.KonkordLauncher.Desktop.Views.Dialogs;
+namespace Tavstal.SaplingLauncher.Desktop.Views.Dialogs;
 
 /// <summary>
 ///     A dialog window for browsing and downloading resources, such as mods, for an instance.
 /// </summary>
-public partial class ResourceDownloadWindow : KonkordWindow<ResourceDownloadViewModel>
+public partial class ResourceDownloadWindow : LauncherWindow<ResourceDownloadViewModel>
 {
     /// <summary>
     ///     Initializes a new instance of the <see cref="ResourceDownloadWindow" /> class for the designer.

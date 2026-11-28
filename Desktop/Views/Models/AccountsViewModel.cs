@@ -16,21 +16,21 @@ using Tavstal.BeaconSDK.Models.Logging;
 using Tavstal.BeaconSDK.Models.Microsoft;
 using Tavstal.BeaconSDK.Services.Abstractions;
 using Tavstal.BeaconSDK.Services.Abstractions.Auth;
-using Tavstal.KonkordLauncher.Desktop.Helpers;
-using Tavstal.KonkordLauncher.Desktop.Models.Avalonia;
-using Tavstal.KonkordLauncher.Desktop.Models.Enums;
-using Tavstal.KonkordLauncher.Desktop.Services;
-using Tavstal.KonkordLauncher.Desktop.Services.Accounts;
-using Tavstal.KonkordLauncher.Desktop.Services.Localization;
-using Tavstal.KonkordLauncher.Desktop.Services.Presentation.Abstractions;
-using Tavstal.KonkordLauncher.Desktop.Services.Storage;
+using Tavstal.SaplingLauncher.Desktop.Helpers;
+using Tavstal.SaplingLauncher.Desktop.Models.Avalonia;
+using Tavstal.SaplingLauncher.Desktop.Models.Enums;
+using Tavstal.SaplingLauncher.Desktop.Services;
+using Tavstal.SaplingLauncher.Desktop.Services.Accounts;
+using Tavstal.SaplingLauncher.Desktop.Services.Localization;
+using Tavstal.SaplingLauncher.Desktop.Services.Presentation.Abstractions;
+using Tavstal.SaplingLauncher.Desktop.Services.Storage;
 
-namespace Tavstal.KonkordLauncher.Desktop.Views.Models;
+namespace Tavstal.SaplingLauncher.Desktop.Views.Models;
 
 /// <summary>
 ///     The view model for the accounts window. It handles Microsoft and offline sign-in.
 /// </summary>
-public partial class AccountsViewModel : KonkordObservableObject
+public partial class AccountsViewModel : LauncherObservableObject
 {
     private readonly IMicrosoftAuthService _authService = null!;
     private readonly IMicrosoftDeviceAuthService _deviceAuthService = null!;

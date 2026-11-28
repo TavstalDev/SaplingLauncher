@@ -20,20 +20,20 @@ using Tavstal.BeaconSDK.Models.Logging;
 using Tavstal.BeaconSDK.Models.MojangApi.User;
 using Tavstal.BeaconSDK.Services.Abstractions;
 using Tavstal.BeaconSDK.Services.Abstractions.Auth;
-using Tavstal.KonkordLauncher.Desktop.Constants;
-using Tavstal.KonkordLauncher.Desktop.Models.Avalonia;
-using Tavstal.KonkordLauncher.Desktop.Models.Domain;
-using Tavstal.KonkordLauncher.Desktop.Models.DTOs;
-using Tavstal.KonkordLauncher.Desktop.Models.Enums;
-using Tavstal.KonkordLauncher.Desktop.Services;
-using Tavstal.KonkordLauncher.Desktop.Services.Localization;
-using Tavstal.KonkordLauncher.Desktop.Services.Presentation.Abstractions;
-using Tavstal.KonkordLauncher.Desktop.Services.Storage;
-using ImageHelper = Tavstal.KonkordLauncher.Desktop.Helpers.ImageHelper;
+using Tavstal.SaplingLauncher.Desktop.Constants;
+using Tavstal.SaplingLauncher.Desktop.Models.Avalonia;
+using Tavstal.SaplingLauncher.Desktop.Models.Domain;
+using Tavstal.SaplingLauncher.Desktop.Models.DTOs;
+using Tavstal.SaplingLauncher.Desktop.Models.Enums;
+using Tavstal.SaplingLauncher.Desktop.Services;
+using Tavstal.SaplingLauncher.Desktop.Services.Localization;
+using Tavstal.SaplingLauncher.Desktop.Services.Presentation.Abstractions;
+using Tavstal.SaplingLauncher.Desktop.Services.Storage;
+using ImageHelper = Tavstal.SaplingLauncher.Desktop.Helpers.ImageHelper;
 
-namespace Tavstal.KonkordLauncher.Desktop.Views.Models.MainView;
+namespace Tavstal.SaplingLauncher.Desktop.Views.Models.MainView;
 
-public partial class MainViewModel_Accounts : KonkordObservableObject
+public partial class MainViewModel_Accounts : LauncherObservableObject
 {
     private readonly IMicrosoftAuthService _authService = null!;
     private readonly IBitmapService _bitmapService = null!;
@@ -51,7 +51,7 @@ public partial class MainViewModel_Accounts : KonkordObservableObject
         if (!Design.IsDesignMode)
             return;
         AccountAvatar =
-            ImageHelper.LoadDesignTime("avares://KonkordLauncher/Assets/Images/Placeholders/steve_head.png");
+            ImageHelper.LoadDesignTime("avares://SaplingLauncher/Assets/Images/Placeholders/steve_head.png");
     }
 
     public MainViewModel_Accounts(ILauncherStore launcherStore, ITranslationService translationService,
@@ -62,7 +62,7 @@ public partial class MainViewModel_Accounts : KonkordObservableObject
         if (Design.IsDesignMode)
         {
             AccountAvatar =
-                ImageHelper.LoadDesignTime("avares://KonkordLauncher/Assets/Images/Placeholders/steve_head.png");
+                ImageHelper.LoadDesignTime("avares://SaplingLauncher/Assets/Images/Placeholders/steve_head.png");
             return;
         }
 
@@ -77,7 +77,7 @@ public partial class MainViewModel_Accounts : KonkordObservableObject
         _dialogService = dialogService;
         _filePickerService = filePickerService;
 
-        AccountAvatar = _bitmapService.GetBitmap("avares://KonkordLauncher/Assets/Images/Placeholders/steve_head.png",
+        AccountAvatar = _bitmapService.GetBitmap("avares://SaplingLauncher/Assets/Images/Placeholders/steve_head.png",
             BitmapSizes.AccountAvatar);
     }
 
@@ -571,7 +571,7 @@ public partial class MainViewModel_Accounts : KonkordObservableObject
             try
             {
                 noCapeImg = await _bitmapService.GetBitmapAsync(
-                    "avares://KonkordLauncher/Assets/Images/Placeholders/no_cape.png", BitmapSizes.CapePreview);
+                    "avares://SaplingLauncher/Assets/Images/Placeholders/no_cape.png", BitmapSizes.CapePreview);
             }
             catch (Exception ex)
             {
@@ -637,7 +637,7 @@ public partial class MainViewModel_Accounts : KonkordObservableObject
         AccountAvatar = File.Exists(avatarPath)
             ? await _bitmapService.GetBitmapAsync(avatarPath, BitmapSizes.AccountAvatar)
             : await _bitmapService.GetBitmapAsync(
-                "avares://KonkordLauncher/Assets/Images/Placeholders/steve_head.png", BitmapSizes.AccountAvatar);
+                "avares://SaplingLauncher/Assets/Images/Placeholders/steve_head.png", BitmapSizes.AccountAvatar);
     }
 
 

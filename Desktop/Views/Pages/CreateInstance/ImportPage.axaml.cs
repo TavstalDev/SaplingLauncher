@@ -1,8 +1,8 @@
 using Avalonia.Controls;
 using Avalonia.Interactivity;
-using Tavstal.KonkordLauncher.Desktop.Views.Models;
+using Tavstal.SaplingLauncher.Desktop.Views.Models;
 
-namespace Tavstal.KonkordLauncher.Desktop.Views.Pages.CreateInstance;
+namespace Tavstal.SaplingLauncher.Desktop.Views.Pages.CreateInstance;
 
 public partial class ImportPage : UserControl
 {

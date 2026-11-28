@@ -1,9 +1,9 @@
 using System;
 using Avalonia.Controls;
 using Tavstal.BeaconSDK.Models;
-using Tavstal.KonkordLauncher.Desktop.Services.Localization;
+using Tavstal.SaplingLauncher.Desktop.Services.Localization;
 
-namespace Tavstal.KonkordLauncher.Desktop.Localization;
+namespace Tavstal.SaplingLauncher.Desktop.Localization;
 
 public static class TranslationHelper
 {

@@ -1,6 +1,6 @@
 # Documentation
 
-Welcome to the KonkordLauncher documentation. The launcher is still a work in progress, so these pages describe the
+Welcome to the Sapling Launcher documentation. The launcher is still a work in progress, so these pages describe the
 current behavior of the `2.0.0` codebase and call out known limitations where relevant.
 
 ## User guides

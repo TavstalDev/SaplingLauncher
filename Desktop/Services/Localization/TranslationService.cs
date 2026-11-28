@@ -7,11 +7,11 @@ using System.Threading.Tasks;
 using Microsoft.Extensions.Hosting;
 using Tavstal.BeaconSDK.Models.Logging;
 using Tavstal.BeaconSDK.Services.Abstractions;
-using Tavstal.KonkordLauncher.Desktop.Localization;
-using Tavstal.KonkordLauncher.Desktop.Services.Storage;
+using Tavstal.SaplingLauncher.Desktop.Localization;
+using Tavstal.SaplingLauncher.Desktop.Services.Storage;
 using YamlDotNet.RepresentationModel;
 
-namespace Tavstal.KonkordLauncher.Desktop.Services.Localization;
+namespace Tavstal.SaplingLauncher.Desktop.Services.Localization;
 
 /// <inheritdoc cref="ITranslationService" />
 public class TranslationService : ITranslationService, IHostedService
@@ -84,7 +84,7 @@ public class TranslationService : ITranslationService, IHostedService
             }
 
             var downloadUrl =
-                $"https://raw.githubusercontent.com/TavstalDev/KonkordLauncher/master/Desktop/Assets/Lang/{language}.yml";
+                $"https://raw.githubusercontent.com/TavstalDev/SaplingLauncher/master/Desktop/Assets/Lang/{language}.yml";
             var resultYml = await _httpService.GetStringAsync(downloadUrl, null, cancellationToken);
             if (resultYml == null)
             {
@@ -171,7 +171,7 @@ public class TranslationService : ITranslationService, IHostedService
     private static Stream? OpenDefaultTranslationsStream()
     {
         return Assembly.GetExecutingAssembly()
-            .GetManifestResourceStream("Tavstal.KonkordLauncher.Desktop.Assets.Lang.en.yml");
+            .GetManifestResourceStream("Tavstal.SaplingLauncher.Desktop.Assets.Lang.en.yml");
     }
 
     private Dictionary<string, string> LoadTranslations(TextReader reader)

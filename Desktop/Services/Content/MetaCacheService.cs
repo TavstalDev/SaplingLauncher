@@ -15,18 +15,18 @@ using Modrinth.Models;
 using Tavstal.BeaconSDK.Helpers.Serialization;
 using Tavstal.BeaconSDK.Models.Logging;
 using Tavstal.BeaconSDK.Services.Abstractions;
-using Tavstal.KonkordLauncher.Desktop.Constants;
-using Tavstal.KonkordLauncher.Desktop.Models.DTOs;
-using Tavstal.KonkordLauncher.Desktop.Models.DTOs.MetaCache;
-using Tavstal.KonkordLauncher.Desktop.Serialization;
-using Tavstal.KonkordLauncher.Desktop.Services.Presentation.Abstractions;
-using Tavstal.KonkordLauncher.Desktop.Services.Storage;
-using Tavstal.KonkordLauncher.Desktop.Services.Update;
+using Tavstal.SaplingLauncher.Desktop.Constants;
+using Tavstal.SaplingLauncher.Desktop.Models.DTOs;
+using Tavstal.SaplingLauncher.Desktop.Models.DTOs.MetaCache;
+using Tavstal.SaplingLauncher.Desktop.Serialization;
+using Tavstal.SaplingLauncher.Desktop.Services.Presentation.Abstractions;
+using Tavstal.SaplingLauncher.Desktop.Services.Storage;
+using Tavstal.SaplingLauncher.Desktop.Services.Update;
 using File = System.IO.File;
-using ModrinthJsonContext = Tavstal.KonkordLauncher.Desktop.Serialization.ModrinthJsonContext;
+using ModrinthJsonContext = Tavstal.SaplingLauncher.Desktop.Serialization.ModrinthJsonContext;
 using Version = Modrinth.Models.Version;
 
-namespace Tavstal.KonkordLauncher.Desktop.Services.Content;
+namespace Tavstal.SaplingLauncher.Desktop.Services.Content;
 
 /// <inheritdoc cref="IMetaCacheService" />
 public class MetaCacheService : IMetaCacheService, IHostedService

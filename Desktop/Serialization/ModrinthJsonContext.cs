@@ -2,10 +2,10 @@ using System.Collections.Generic;
 using System.Text.Json.Serialization;
 using Modrinth.Models;
 using Modrinth.Models.Errors;
-using Tavstal.KonkordLauncher.Desktop.Models.DTOs.Package.Modrinth;
+using Tavstal.SaplingLauncher.Desktop.Models.DTOs.Package.Modrinth;
 using Version = Modrinth.Models.Version;
 
-namespace Tavstal.KonkordLauncher.Desktop.Serialization;
+namespace Tavstal.SaplingLauncher.Desktop.Serialization;
 
 /// <summary>
 ///     Provides a compile-time, source-generated JSON serialization context for the Modrinth API models.

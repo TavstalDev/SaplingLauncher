@@ -125,7 +125,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial tagged release.
 
-[Unreleased]: https://github.com/TavstalDev/KonkordLauncher/compare/1.0.8872.21250...HEAD
-[1.0.8872.21250]: https://github.com/TavstalDev/KonkordLauncher/compare/1.0.8872.20548...1.0.8872.21250
-[1.0.8872.20548]: https://github.com/TavstalDev/KonkordLauncher/compare/1.0.8872.20195...1.0.8872.20548
-[1.0.8872.20195]: https://github.com/TavstalDev/KonkordLauncher/releases/tag/1.0.8872.20195
+[Unreleased]: https://github.com/TavstalDev/SaplingLauncher/compare/1.0.8872.21250...HEAD
+[1.0.8872.21250]: https://github.com/TavstalDev/SaplingLauncher/compare/1.0.8872.20548...1.0.8872.21250
+[1.0.8872.20548]: https://github.com/TavstalDev/SaplingLauncher/compare/1.0.8872.20195...1.0.8872.20548
+[1.0.8872.20195]: https://github.com/TavstalDev/SaplingLauncher/releases/tag/1.0.8872.20195

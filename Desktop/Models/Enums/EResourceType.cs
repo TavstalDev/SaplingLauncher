@@ -1,4 +1,4 @@
-namespace Tavstal.KonkordLauncher.Desktop.Models.Enums;
+namespace Tavstal.SaplingLauncher.Desktop.Models.Enums;
 
 /// <summary>
 ///     Types of resources that can be associated with an instance (used for categorizing and handling

@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
 
-namespace Tavstal.KonkordLauncher.Desktop.Models.DTOs.Package;
+namespace Tavstal.SaplingLauncher.Desktop.Models.DTOs.Package;
 
 /// <summary>
 ///     Represents a file or directory entry inside a package tree.

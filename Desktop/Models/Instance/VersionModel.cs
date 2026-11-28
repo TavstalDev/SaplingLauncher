@@ -1,6 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 
-namespace Tavstal.KonkordLauncher.Desktop.Models.Instance;
+namespace Tavstal.SaplingLauncher.Desktop.Models.Instance;
 
 /// <summary>
 ///     Represents a version model containing version details such as version number, release date, and type.

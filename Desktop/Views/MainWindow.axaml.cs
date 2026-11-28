@@ -5,19 +5,19 @@ using System.Threading.Tasks;
 using Avalonia.Controls;
 using ReactiveUI;
 using ReactiveUI.Primitives;
-using Tavstal.KonkordLauncher.Desktop.Models.Avalonia;
-using Tavstal.KonkordLauncher.Desktop.Models.Enums;
-using Tavstal.KonkordLauncher.Desktop.Services.Presentation.Abstractions;
+using Tavstal.SaplingLauncher.Desktop.Models.Avalonia;
+using Tavstal.SaplingLauncher.Desktop.Models.Enums;
+using Tavstal.SaplingLauncher.Desktop.Services.Presentation.Abstractions;
 using Button = Avalonia.Controls.Button;
-using MainViewModel = Tavstal.KonkordLauncher.Desktop.Views.Models.MainViewModel;
+using MainViewModel = Tavstal.SaplingLauncher.Desktop.Views.Models.MainViewModel;
 
-namespace Tavstal.KonkordLauncher.Desktop.Views;
+namespace Tavstal.SaplingLauncher.Desktop.Views;
 
 // ReSharper disable once PartialTypeWithSinglePart
 /// <summary>
 ///     The main window of the launcher.
 /// </summary>
-public partial class MainWindow : KonkordWindow<MainViewModel>
+public partial class MainWindow : LauncherWindow<MainViewModel>
 {
     private readonly IDiscordPresenceService _discordPresenceService = null!;
     private readonly ITopLevelProvider _topLevelProvider = null!;

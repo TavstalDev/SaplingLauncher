@@ -2,10 +2,10 @@ using System;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Microsoft.Extensions.DependencyInjection;
 using Tavstal.BeaconSDK.Helpers.IO;
-using Tavstal.KonkordLauncher.Desktop.Models.DTOs;
-using Tavstal.KonkordLauncher.Desktop.Services.Localization;
+using Tavstal.SaplingLauncher.Desktop.Models.DTOs;
+using Tavstal.SaplingLauncher.Desktop.Services.Localization;
 
-namespace Tavstal.KonkordLauncher.Desktop.Models.Instance;
+namespace Tavstal.SaplingLauncher.Desktop.Models.Instance;
 
 /// <summary>
 ///     Represents a model for a Minecraft world, including its metadata and utility methods.

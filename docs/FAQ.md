@@ -1,6 +1,6 @@
 # FAQ
 
-## Is KonkordLauncher free?
+## Is Sapling Launcher free?
 
 Yes. It is free and open-source software licensed under [GPL-3.0](../LICENSE). It is not affiliated with Mojang AB or
 Microsoft.
@@ -18,7 +18,7 @@ to download one when an instance is launched. You can also set a Java path globa
 
 ## Where are my instances and settings stored?
 
-Installed builds use an OS-specific application directory (for example `~/.local/share/.konkordLauncher` on Linux);
+Installed builds use an OS-specific application directory (for example `~/.local/share/.saplingLauncher` on Linux);
 portable and source builds use the directory they were started from. Settings, accounts, instances, and caches live
 there. Launcher logs stay in `logs/` under the working directory. See
 [Data location](Installation.md#data-location).
@@ -54,4 +54,4 @@ Only English is bundled and working at the moment. The translation infrastructur
 ## How do I report a problem?
 
 Include your OS, launcher version, reproduction steps, and the relevant `logs/latest.log` excerpt in a
-[GitHub issue](https://github.com/TavstalDev/KonkordLauncher/issues). Remove sensitive data before sharing logs. See [Troubleshooting](Troubleshooting.md).
+[GitHub issue](https://github.com/TavstalDev/SaplingLauncher/issues). Remove sensitive data before sharing logs. See [Troubleshooting](Troubleshooting.md).

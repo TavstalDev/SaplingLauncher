@@ -4,7 +4,7 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.VisualTree;
 
-namespace Tavstal.KonkordLauncher.Desktop.Styles.Templates;
+namespace Tavstal.SaplingLauncher.Desktop.Styles.Templates;
 
 /// <summary>
 ///     A templated control that provides window resizing functionality through styled resize handles.

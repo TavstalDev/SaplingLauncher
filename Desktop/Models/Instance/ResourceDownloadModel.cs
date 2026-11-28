@@ -1,13 +1,13 @@
 using CommunityToolkit.Mvvm.ComponentModel;
-using Tavstal.KonkordLauncher.Desktop.Models.Avalonia;
-using Tavstal.KonkordLauncher.Desktop.Models.Enums;
+using Tavstal.SaplingLauncher.Desktop.Models.Avalonia;
+using Tavstal.SaplingLauncher.Desktop.Models.Enums;
 
-namespace Tavstal.KonkordLauncher.Desktop.Models.Instance;
+namespace Tavstal.SaplingLauncher.Desktop.Models.Instance;
 
 /// <summary>
 ///     Represents a downloadable resource associated with a project instance, including metadata and download state.
 /// </summary>
-public partial class ResourceDownloadModel : KonkordObservableObject
+public partial class ResourceDownloadModel : LauncherObservableObject
 {
     /// <summary>
     ///     Gets or sets the project identifier.

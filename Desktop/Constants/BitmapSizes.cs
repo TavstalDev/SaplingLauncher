@@ -1,4 +1,4 @@
-namespace Tavstal.KonkordLauncher.Desktop.Constants;
+namespace Tavstal.SaplingLauncher.Desktop.Constants;
 
 /// <summary>
 ///     Bitmap widths used by the UI.

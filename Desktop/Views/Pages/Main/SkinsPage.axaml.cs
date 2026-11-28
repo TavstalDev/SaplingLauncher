@@ -1,6 +1,6 @@
 using Avalonia.Controls;
 
-namespace Tavstal.KonkordLauncher.Desktop.Views.Pages.Main;
+namespace Tavstal.SaplingLauncher.Desktop.Views.Pages.Main;
 
 public partial class SkinsPage : UserControl
 {

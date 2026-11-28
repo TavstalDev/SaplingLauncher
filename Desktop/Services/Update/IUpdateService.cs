@@ -1,7 +1,7 @@
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace Tavstal.KonkordLauncher.Desktop.Services.Update;
+namespace Tavstal.SaplingLauncher.Desktop.Services.Update;
 
 public interface IUpdateService
 {

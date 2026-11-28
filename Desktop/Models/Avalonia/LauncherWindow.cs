@@ -3,39 +3,39 @@ using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Input;
 using ReactiveUI.Avalonia;
-using Tavstal.KonkordLauncher.Desktop.Helpers;
-using Tavstal.KonkordLauncher.Desktop.Services.Presentation.Abstractions;
+using Tavstal.SaplingLauncher.Desktop.Helpers;
+using Tavstal.SaplingLauncher.Desktop.Services.Presentation.Abstractions;
 
-namespace Tavstal.KonkordLauncher.Desktop.Models.Avalonia;
+namespace Tavstal.SaplingLauncher.Desktop.Models.Avalonia;
 
 /// <summary>
-///     Base window class used across the Konkord desktop UI that extends ReactiveUI's
+///     Base window class used across the Sapling desktop UI that extends ReactiveUI's
 ///     <see cref="ReactiveWindow{TViewModel}" />.
 ///     Provides common window helpers (drag/resize, clipboard helpers, file/folder pickers) and ensures the view-model
 ///     is disposed when the window closes.
 /// </summary>
 /// <typeparam name="TViewModel">Type of the view model assigned to the window.</typeparam>
-public abstract class KonkordWindow<TViewModel> : ReactiveWindow<TViewModel> where TViewModel : class
+public abstract class LauncherWindow<TViewModel> : ReactiveWindow<TViewModel> where TViewModel : class
 {
     private readonly IBitmapService? _bitmapService;
 
     /// <summary>
-    ///     Initializes a new instance of the <see cref="KonkordWindow{TViewModel}" /> class and subscribes to the
+    ///     Initializes a new instance of the <see cref="LauncherWindow{TViewModel}" /> class and subscribes to the
     ///     <see cref="Window.Closed" /> event.
     /// </summary>
-    protected KonkordWindow()
+    protected LauncherWindow()
     {
-        Icon = new WindowIcon("avares://KonkordLauncher/Assets/Images/logo.png");
+        Icon = new WindowIcon("avares://SaplingLauncher/Assets/Images/Logos/logo.png");
     }
 
     /// <summary>
-    ///     Initializes a new instance of the <see cref="KonkordWindow{TViewModel}" /> class and subscribes to the
+    ///     Initializes a new instance of the <see cref="LauncherWindow{TViewModel}" /> class and subscribes to the
     ///     <see cref="Window.Closed" /> event.
     /// </summary>
-    protected KonkordWindow(IBitmapService bitmapService)
+    protected LauncherWindow(IBitmapService bitmapService)
     {
         _bitmapService = bitmapService;
-        Icon = new WindowIcon(bitmapService.GetBitmap("avares://KonkordLauncher/Assets/Images/logo.png", 64).Value!);
+        Icon = new WindowIcon(bitmapService.GetBitmap("avares://SaplingLauncher/Assets/Images/Logos/logo.png", 64).Value!);
         Opened += OnOpened;
         Closed += OnClosed;
     }
@@ -58,7 +58,7 @@ public abstract class KonkordWindow<TViewModel> : ReactiveWindow<TViewModel> whe
     /// <param name="e">Window closing event arguments.</param>
     protected override void OnClosing(WindowClosingEventArgs e)
     {
-        _bitmapService?.Release("avares://KonkordLauncher/Assets/Images/logo.png");
+        _bitmapService?.Release("avares://SaplingLauncher/Assets/Images/Logos/logo.png");
         (DataContext as IDisposable)?.Dispose();
         base.OnClosing(e);
     }

@@ -1,7 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
-using Tavstal.KonkordLauncher.Desktop.Models.Enums;
+using Tavstal.SaplingLauncher.Desktop.Models.Enums;
 
-namespace Tavstal.KonkordLauncher.Desktop.Models.Config.Launcher;
+namespace Tavstal.SaplingLauncher.Desktop.Models.Config.Launcher;
 
 /// <summary>
 ///     Holds the launcher settings, such as updates, language, theme, and folder paths.

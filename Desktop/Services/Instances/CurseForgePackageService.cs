@@ -10,18 +10,18 @@ using Tavstal.BeaconSDK.Helpers.Serialization;
 using Tavstal.BeaconSDK.Models.Instance;
 using Tavstal.BeaconSDK.Models.Logging;
 using Tavstal.BeaconSDK.Services.Abstractions;
-using Tavstal.KonkordLauncher.Desktop.Models;
-using Tavstal.KonkordLauncher.Desktop.Models.DTOs;
-using Tavstal.KonkordLauncher.Desktop.Models.DTOs.Config;
-using Tavstal.KonkordLauncher.Desktop.Models.DTOs.InstanceConfig;
-using Tavstal.KonkordLauncher.Desktop.Models.DTOs.Package;
-using Tavstal.KonkordLauncher.Desktop.Models.DTOs.Package.CurseForge;
-using Tavstal.KonkordLauncher.Desktop.Models.Enums;
-using Tavstal.KonkordLauncher.Desktop.Serialization;
-using Tavstal.KonkordLauncher.Desktop.Services.Storage;
-using CurseForgeJsonContext = Tavstal.KonkordLauncher.Desktop.Serialization.CurseForgeJsonContext;
+using Tavstal.SaplingLauncher.Desktop.Models;
+using Tavstal.SaplingLauncher.Desktop.Models.DTOs;
+using Tavstal.SaplingLauncher.Desktop.Models.DTOs.Config;
+using Tavstal.SaplingLauncher.Desktop.Models.DTOs.InstanceConfig;
+using Tavstal.SaplingLauncher.Desktop.Models.DTOs.Package;
+using Tavstal.SaplingLauncher.Desktop.Models.DTOs.Package.CurseForge;
+using Tavstal.SaplingLauncher.Desktop.Models.Enums;
+using Tavstal.SaplingLauncher.Desktop.Serialization;
+using Tavstal.SaplingLauncher.Desktop.Services.Storage;
+using CurseForgeJsonContext = Tavstal.SaplingLauncher.Desktop.Serialization.CurseForgeJsonContext;
 
-namespace Tavstal.KonkordLauncher.Desktop.Services.Instances;
+namespace Tavstal.SaplingLauncher.Desktop.Services.Instances;
 
 /// <summary>
 ///     Imports and exports CurseForge packages stored as <c>.zip</c> files.
@@ -49,7 +49,7 @@ public class CurseForgePackageService : IPackageService
     /// <inheritdoc />
     public async Task<Instance?> ImportAsync(string sourcePath, Resolution resolution, string? customName = null,
         string? customGroup = null,
-        string? customIconUrl = null, IKonkordProgress? progress = null, CancellationToken cancellationToken = default)
+        string? customIconUrl = null, ILauncherProgress? progress = null, CancellationToken cancellationToken = default)
     {
         try
         {
@@ -198,7 +198,7 @@ public class CurseForgePackageService : IPackageService
     /// <inheritdoc />
     public async Task<bool> ExportAsync(Instance instance, List<FileNode> fileNodes, string targetPath,
         string exportVersion = "1.0.0",
-        string summary = "", IKonkordProgress? progress = null, CancellationToken cancellationToken = default)
+        string summary = "", ILauncherProgress? progress = null, CancellationToken cancellationToken = default)
     {
         var resourceFile = instance.GetResourceConfigPath();
         List<InstanceResource> resources = [];

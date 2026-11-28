@@ -17,22 +17,22 @@ using Tavstal.BeaconSDK.Models.Instance;
 using Tavstal.BeaconSDK.Models.Instance.Config;
 using Tavstal.BeaconSDK.Models.Logging;
 using Tavstal.BeaconSDK.Services.Abstractions;
-using Tavstal.KonkordLauncher.Desktop.Constants;
-using Tavstal.KonkordLauncher.Desktop.Models.DTOs;
-using Tavstal.KonkordLauncher.Desktop.Models.DTOs.InstanceConfig;
-using Tavstal.KonkordLauncher.Desktop.Models.Enums;
-using Tavstal.KonkordLauncher.Desktop.Services;
-using Tavstal.KonkordLauncher.Desktop.Services.Localization;
-using Tavstal.KonkordLauncher.Desktop.Services.Presentation.Abstractions;
-using Tavstal.KonkordLauncher.Desktop.Services.Storage;
-using Tavstal.KonkordLauncher.Desktop.Views.Dialogs;
+using Tavstal.SaplingLauncher.Desktop.Constants;
+using Tavstal.SaplingLauncher.Desktop.Models.DTOs;
+using Tavstal.SaplingLauncher.Desktop.Models.DTOs.InstanceConfig;
+using Tavstal.SaplingLauncher.Desktop.Models.Enums;
+using Tavstal.SaplingLauncher.Desktop.Services;
+using Tavstal.SaplingLauncher.Desktop.Services.Localization;
+using Tavstal.SaplingLauncher.Desktop.Services.Presentation.Abstractions;
+using Tavstal.SaplingLauncher.Desktop.Services.Storage;
+using Tavstal.SaplingLauncher.Desktop.Views.Dialogs;
 
-namespace Tavstal.KonkordLauncher.Desktop.Models.Domain;
+namespace Tavstal.SaplingLauncher.Desktop.Models.Domain;
 
 /// <summary>
 ///     An instance shown in the launcher, with its settings and launch behavior.
 /// </summary>
-public partial class InstanceModel : ObservableObject, IKonkordProgress, IDisposable
+public partial class InstanceModel : ObservableObject, ILauncherProgress, IDisposable
 {
     private readonly BeaconConfiguration _beaconConfiguration;
     private readonly IBitmapService _bitmapService;
@@ -96,7 +96,7 @@ public partial class InstanceModel : ObservableObject, IKonkordProgress, IDispos
         IconPath = instance.IconPath;
         Icon = !string.IsNullOrEmpty(IconPath) ?
             _bitmapService.GetBitmap(IconPath, BitmapSizes.InstanceModel)
-            : bitmapService.GetBitmap("avares://KonkordLauncher/Assets/Icons/dirt.png", BitmapSizes.InstanceModel);
+            : bitmapService.GetBitmap("avares://SaplingLauncher/Assets/Icons/dirt.png", BitmapSizes.InstanceModel);
         MinecraftVersion = instance.MinecraftVersion;
         CustomVersion = instance.CustomVersion;
         Kind = instance.Kind;
@@ -281,7 +281,7 @@ public partial class InstanceModel : ObservableObject, IKonkordProgress, IDispos
                 !string.IsNullOrEmpty(serverAddress) ? serverAddress
                 : ConfigModel.Misc.JoinServerOnLaunch ? ConfigModel.Misc.ServerAddress : null
             );
-            var launcherDetails = new LauncherDetails("KonkordLauncher", Program.Version);
+            var launcherDetails = new LauncherDetails("SaplingLauncher", Program.Version);
             var clientDetails = new ClientDetails(
                 Encoding.UTF8.GetString(account.GetAccessToken(_encryptionService)),
                 account.DisplayName,

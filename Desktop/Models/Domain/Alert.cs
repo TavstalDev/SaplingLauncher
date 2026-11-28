@@ -1,6 +1,6 @@
-using Tavstal.KonkordLauncher.Desktop.Models.Enums;
+using Tavstal.SaplingLauncher.Desktop.Models.Enums;
 
-namespace Tavstal.KonkordLauncher.Desktop.Models.Domain;
+namespace Tavstal.SaplingLauncher.Desktop.Models.Domain;
 
 /// <summary>
 ///     An alert with a title, message, and type.

@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
-using Tavstal.KonkordLauncher.Desktop.Models.DTOs.Config;
+using Tavstal.SaplingLauncher.Desktop.Models.DTOs.Config;
 
-namespace Tavstal.KonkordLauncher.Desktop.Models.DTOs.InstanceConfig;
+namespace Tavstal.SaplingLauncher.Desktop.Models.DTOs.InstanceConfig;
 
 /// <summary>
 ///     Holds the settings of an instance.

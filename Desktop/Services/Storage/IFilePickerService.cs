@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using Avalonia.Media.Imaging;
 
-namespace Tavstal.KonkordLauncher.Desktop.Services.Storage;
+namespace Tavstal.SaplingLauncher.Desktop.Services.Storage;
 
 public interface IFilePickerService
 {

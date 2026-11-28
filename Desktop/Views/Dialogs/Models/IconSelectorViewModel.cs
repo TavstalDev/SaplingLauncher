@@ -12,16 +12,16 @@ using ReactiveUI.Binding;
 using Tavstal.BeaconSDK.Helpers.IO;
 using Tavstal.BeaconSDK.Models.Logging;
 using Tavstal.BeaconSDK.Services.Abstractions;
-using Tavstal.KonkordLauncher.Desktop.Constants;
-using Tavstal.KonkordLauncher.Desktop.Models.Avalonia;
-using Tavstal.KonkordLauncher.Desktop.Services.Localization;
-using Tavstal.KonkordLauncher.Desktop.Services.Presentation.Abstractions;
-using Tavstal.KonkordLauncher.Desktop.Services.Storage;
-using IconDataModel = Tavstal.KonkordLauncher.Desktop.Models.Domain.IconDataModel;
+using Tavstal.SaplingLauncher.Desktop.Constants;
+using Tavstal.SaplingLauncher.Desktop.Models.Avalonia;
+using Tavstal.SaplingLauncher.Desktop.Services.Localization;
+using Tavstal.SaplingLauncher.Desktop.Services.Presentation.Abstractions;
+using Tavstal.SaplingLauncher.Desktop.Services.Storage;
+using IconDataModel = Tavstal.SaplingLauncher.Desktop.Models.Domain.IconDataModel;
 
-namespace Tavstal.KonkordLauncher.Desktop.Views.Dialogs.Models;
+namespace Tavstal.SaplingLauncher.Desktop.Views.Dialogs.Models;
 
-public partial class IconSelectorViewModel : KonkordObservableObject
+public partial class IconSelectorViewModel : LauncherObservableObject
 {
     private readonly IBitmapService _bitmapService = null!;
     private readonly IFilePickerService _filePickerService = null!;

@@ -12,12 +12,12 @@ using Tavstal.BeaconSDK.Helpers.Serialization;
 using Tavstal.BeaconSDK.Models.Instance;
 using Tavstal.BeaconSDK.Models.Logging;
 using Tavstal.BeaconSDK.Services.Abstractions;
-using Tavstal.KonkordLauncher.Desktop.Models.DTOs;
-using Tavstal.KonkordLauncher.Desktop.Models.DTOs.Config;
-using Tavstal.KonkordLauncher.Desktop.Serialization;
-using Tavstal.KonkordLauncher.Desktop.Services.Update;
+using Tavstal.SaplingLauncher.Desktop.Models.DTOs;
+using Tavstal.SaplingLauncher.Desktop.Models.DTOs.Config;
+using Tavstal.SaplingLauncher.Desktop.Serialization;
+using Tavstal.SaplingLauncher.Desktop.Services.Update;
 
-namespace Tavstal.KonkordLauncher.Desktop.Services.Storage;
+namespace Tavstal.SaplingLauncher.Desktop.Services.Storage;
 
 /// <inheritdoc />
 public class LauncherStore : ILauncherStore

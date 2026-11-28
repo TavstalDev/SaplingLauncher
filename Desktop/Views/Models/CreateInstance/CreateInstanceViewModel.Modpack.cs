@@ -18,26 +18,26 @@ using Tavstal.BeaconSDK.Models.Instance;
 using Tavstal.BeaconSDK.Models.Logging;
 using Tavstal.BeaconSDK.Models.MojangApi;
 using Tavstal.BeaconSDK.Services.Abstractions;
-using Tavstal.KonkordLauncher.Desktop.Models;
-using Tavstal.KonkordLauncher.Desktop.Models.Avalonia;
-using Tavstal.KonkordLauncher.Desktop.Models.DTOs.Modpack;
-using Tavstal.KonkordLauncher.Desktop.Models.Enums;
-using Tavstal.KonkordLauncher.Desktop.Models.Instance;
-using Tavstal.KonkordLauncher.Desktop.Services;
-using Tavstal.KonkordLauncher.Desktop.Services.Content;
-using Tavstal.KonkordLauncher.Desktop.Services.Instances;
-using Tavstal.KonkordLauncher.Desktop.Services.Localization;
-using Tavstal.KonkordLauncher.Desktop.Services.Presentation.Abstractions;
-using Tavstal.KonkordLauncher.Desktop.Services.Storage;
+using Tavstal.SaplingLauncher.Desktop.Models;
+using Tavstal.SaplingLauncher.Desktop.Models.Avalonia;
+using Tavstal.SaplingLauncher.Desktop.Models.DTOs.Modpack;
+using Tavstal.SaplingLauncher.Desktop.Models.Enums;
+using Tavstal.SaplingLauncher.Desktop.Models.Instance;
+using Tavstal.SaplingLauncher.Desktop.Services;
+using Tavstal.SaplingLauncher.Desktop.Services.Content;
+using Tavstal.SaplingLauncher.Desktop.Services.Instances;
+using Tavstal.SaplingLauncher.Desktop.Services.Localization;
+using Tavstal.SaplingLauncher.Desktop.Services.Presentation.Abstractions;
+using Tavstal.SaplingLauncher.Desktop.Services.Storage;
 // ReSharper disable UnusedParameterInPartialMethod
 
-namespace Tavstal.KonkordLauncher.Desktop.Views.Models.CreateInstance;
+namespace Tavstal.SaplingLauncher.Desktop.Views.Models.CreateInstance;
 
 /// <summary>
 ///     A view model for the Modpack tab of the Create Instance window. It searches for modpacks and installs the
 ///     selected one.
 /// </summary>
-public partial class CreateInstanceViewModel_Modpack : KonkordObservableObject
+public partial class CreateInstanceViewModel_Modpack : LauncherObservableObject
 {
     private readonly IBitmapService _bitmapService = null!;
     private readonly IDialogService _dialogService = null!;
@@ -47,7 +47,7 @@ public partial class CreateInstanceViewModel_Modpack : KonkordObservableObject
     private readonly IBeaconLogger _logger = null!;
     private readonly IMetaCacheService _metaCacheService = null!;
     private readonly ModrinthPackageService _modrinthPackageService = null!;
-    private readonly IKonkordProgress _progress = null!;
+    private readonly ILauncherProgress _progress = null!;
     private readonly IScreenService _screenService = null!;
     private readonly ITranslationService _translationService = null!;
     private CancellationTokenSource? _refreshCts;
@@ -73,7 +73,7 @@ public partial class CreateInstanceViewModel_Modpack : KonkordObservableObject
     /// <param name="eventService">The service that raises and listens to events.</param>
     /// <param name="modrinthPackageService">The service that imports modpacks and instances.</param>
     /// <param name="dialogService">The service that shows dialogs.</param>
-    public CreateInstanceViewModel_Modpack(IKonkordProgress progress,
+    public CreateInstanceViewModel_Modpack(ILauncherProgress progress,
         IScreenService screenService, ILauncherStore launcherStore,
         ITranslationService translationService, IHttpService httpService, IMetaCacheService metaCacheService,
         IBitmapService bitmapService, IEventService eventService, ModrinthPackageService modrinthPackageService,

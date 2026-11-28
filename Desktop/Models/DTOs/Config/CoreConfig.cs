@@ -1,7 +1,7 @@
 using System;
 using System.Text.Json.Serialization;
 
-namespace Tavstal.KonkordLauncher.Desktop.Models.DTOs.Config;
+namespace Tavstal.SaplingLauncher.Desktop.Models.DTOs.Config;
 
 /// <summary>
 ///     Holds the main launcher settings.

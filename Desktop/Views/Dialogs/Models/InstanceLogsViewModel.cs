@@ -12,13 +12,13 @@ using DynamicData;
 using ReactiveUI.Binding;
 using Tavstal.BeaconSDK.Models.Logging;
 using Tavstal.BeaconSDK.Services.Abstractions;
-using Tavstal.KonkordLauncher.Desktop.Models.Avalonia;
-using Tavstal.KonkordLauncher.Desktop.Services;
-using Tavstal.KonkordLauncher.Desktop.Services.Storage;
+using Tavstal.SaplingLauncher.Desktop.Models.Avalonia;
+using Tavstal.SaplingLauncher.Desktop.Services;
+using Tavstal.SaplingLauncher.Desktop.Services.Storage;
 
-namespace Tavstal.KonkordLauncher.Desktop.Views.Dialogs.Models;
+namespace Tavstal.SaplingLauncher.Desktop.Views.Dialogs.Models;
 
-public partial class InstanceLogsViewModel : KonkordObservableObject
+public partial class InstanceLogsViewModel : LauncherObservableObject
 {
     private readonly IEventService _eventService = null!;
     private readonly IFilePickerService _filePickerService = null!;

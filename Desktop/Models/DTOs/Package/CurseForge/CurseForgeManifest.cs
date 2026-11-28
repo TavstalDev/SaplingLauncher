@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
 
-namespace Tavstal.KonkordLauncher.Desktop.Models.DTOs.Package.CurseForge;
+namespace Tavstal.SaplingLauncher.Desktop.Models.DTOs.Package.CurseForge;
 
 public class CurseForgeManifest
 {

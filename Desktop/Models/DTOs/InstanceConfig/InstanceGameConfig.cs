@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace Tavstal.KonkordLauncher.Desktop.Models.DTOs.InstanceConfig;
+namespace Tavstal.SaplingLauncher.Desktop.Models.DTOs.InstanceConfig;
 
 /// <summary>
 ///     Holds the game settings of an instance.

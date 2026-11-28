@@ -3,7 +3,7 @@
 ## Automatic updates
 
 Updates are provided by [Velopack](https://velopack.io/) from the
-[KonkordLauncher GitHub repository](https://github.com/TavstalDev/KonkordLauncher).
+[Sapling Launcher GitHub repository](https://github.com/TavstalDev/SaplingLauncher).
 
 At startup, the launcher checks for an update when:
 

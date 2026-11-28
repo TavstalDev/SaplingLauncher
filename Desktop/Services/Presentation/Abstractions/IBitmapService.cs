@@ -1,7 +1,7 @@
 using System.Threading.Tasks;
-using Tavstal.KonkordLauncher.Desktop.Models.DTOs;
+using Tavstal.SaplingLauncher.Desktop.Models.DTOs;
 
-namespace Tavstal.KonkordLauncher.Desktop.Services.Presentation.Abstractions;
+namespace Tavstal.SaplingLauncher.Desktop.Services.Presentation.Abstractions;
 
 /// <summary>
 ///     Keeps bitmaps in a cache and releases them when they are no longer used.

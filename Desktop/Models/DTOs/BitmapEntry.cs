@@ -1,7 +1,7 @@
 using Avalonia.Media.Imaging;
-using Tavstal.KonkordLauncher.Desktop.Services.Presentation.Abstractions;
+using Tavstal.SaplingLauncher.Desktop.Services.Presentation.Abstractions;
 
-namespace Tavstal.KonkordLauncher.Desktop.Models.DTOs;
+namespace Tavstal.SaplingLauncher.Desktop.Models.DTOs;
 
 /// <summary>
 ///     Holds a bitmap and the key it is stored under in the bitmap cache.

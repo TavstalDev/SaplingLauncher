@@ -10,25 +10,25 @@ using CommunityToolkit.Mvvm.Input;
 using ReactiveUI.Binding;
 using Tavstal.BeaconSDK.Models;
 using Tavstal.BeaconSDK.Services.Abstractions;
-using Tavstal.KonkordLauncher.Desktop.Models;
-using Tavstal.KonkordLauncher.Desktop.Models.Avalonia;
-using Tavstal.KonkordLauncher.Desktop.Models.Enums;
-using Tavstal.KonkordLauncher.Desktop.Services;
-using Tavstal.KonkordLauncher.Desktop.Services.Content;
-using Tavstal.KonkordLauncher.Desktop.Services.Instances;
-using Tavstal.KonkordLauncher.Desktop.Services.Localization;
-using Tavstal.KonkordLauncher.Desktop.Services.Presentation.Abstractions;
-using Tavstal.KonkordLauncher.Desktop.Services.Storage;
-using Tavstal.KonkordLauncher.Desktop.Views.Dialogs;
-using Tavstal.KonkordLauncher.Desktop.Views.Models.CreateInstance;
+using Tavstal.SaplingLauncher.Desktop.Models;
+using Tavstal.SaplingLauncher.Desktop.Models.Avalonia;
+using Tavstal.SaplingLauncher.Desktop.Models.Enums;
+using Tavstal.SaplingLauncher.Desktop.Services;
+using Tavstal.SaplingLauncher.Desktop.Services.Content;
+using Tavstal.SaplingLauncher.Desktop.Services.Instances;
+using Tavstal.SaplingLauncher.Desktop.Services.Localization;
+using Tavstal.SaplingLauncher.Desktop.Services.Presentation.Abstractions;
+using Tavstal.SaplingLauncher.Desktop.Services.Storage;
+using Tavstal.SaplingLauncher.Desktop.Views.Dialogs;
+using Tavstal.SaplingLauncher.Desktop.Views.Models.CreateInstance;
 
-namespace Tavstal.KonkordLauncher.Desktop.Views.Models;
+namespace Tavstal.SaplingLauncher.Desktop.Views.Models;
 
 /// <summary>
 ///     A view model for the Create Instance window. It holds the Custom, Modpack and Import tabs and shows progress
 ///     while an instance is installed.
 /// </summary>
-public partial class CreateInstanceViewModel : KonkordObservableObject, IKonkordProgress
+public partial class CreateInstanceViewModel : LauncherObservableObject, ILauncherProgress
 {
     private readonly ILauncherStore _launcherStore = null!;
     private readonly IManifestService _manifestService = null!;

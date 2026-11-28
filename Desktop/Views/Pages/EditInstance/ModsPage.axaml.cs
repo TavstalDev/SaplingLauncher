@@ -1,6 +1,6 @@
 using Avalonia.Controls;
 
-namespace Tavstal.KonkordLauncher.Desktop.Views.Pages.EditInstance;
+namespace Tavstal.SaplingLauncher.Desktop.Views.Pages.EditInstance;
 
 public partial class ModsPage : UserControl
 {

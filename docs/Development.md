@@ -14,12 +14,12 @@ BeaconSDK. Debug builds include Avalonia developer tools and the `AvaloniaUI.Dia
 From the repository root:
 
 ```bash
-dotnet restore KonkordLauncher.sln
-dotnet build KonkordLauncher.sln -c Release
+dotnet restore SaplingLauncher.sln
+dotnet build SaplingLauncher.sln -c Release
 dotnet run --project Desktop/Desktop.csproj
 ```
 
-The executable is named `KonkordLauncher`. Running from source uses the current working directory as the
+The executable is named `SaplingLauncher`. Running from source uses the current working directory as the
 [data directory](Installation.md#data-location), so start it from a writable location.
 
 ## Project layout

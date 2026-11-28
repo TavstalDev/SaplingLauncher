@@ -1,8 +1,8 @@
 using System.Threading;
 using System.Threading.Tasks;
-using Tavstal.KonkordLauncher.Desktop.Models;
+using Tavstal.SaplingLauncher.Desktop.Models;
 
-namespace Tavstal.KonkordLauncher.Desktop.Services.Startup;
+namespace Tavstal.SaplingLauncher.Desktop.Services.Startup;
 
 /// <summary>
 ///     Provides validation operations for launcher state and required data files.
@@ -38,9 +38,9 @@ public interface IValidationService
     ///     A task that resolves to <see langword="true" /> if all manifests are valid; otherwise,
     ///     <see langword="false" />.
     /// </returns>
-    Task<bool> ValidateManifests(IKonkordProgress? progressReporter = null,
+    Task<bool> ValidateManifests(ILauncherProgress? progressReporter = null,
         CancellationToken cancellationToken = default);
 
-    Task<bool> ValidateCachesAsync(IKonkordProgress? progressReporter = null,
+    Task<bool> ValidateCachesAsync(ILauncherProgress? progressReporter = null,
         CancellationToken cancellationToken = default);
 }

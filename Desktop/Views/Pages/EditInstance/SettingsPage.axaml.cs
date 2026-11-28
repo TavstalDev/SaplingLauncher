@@ -1,11 +1,11 @@
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Tavstal.BeaconSDK.Models.Accounts;
-using Tavstal.KonkordLauncher.Desktop.Models.DTOs.InstanceConfig;
-using Tavstal.KonkordLauncher.Desktop.Models.Enums;
-using Tavstal.KonkordLauncher.Desktop.Views.Models;
+using Tavstal.SaplingLauncher.Desktop.Models.DTOs.InstanceConfig;
+using Tavstal.SaplingLauncher.Desktop.Models.Enums;
+using Tavstal.SaplingLauncher.Desktop.Views.Models;
 
-namespace Tavstal.KonkordLauncher.Desktop.Views.Pages.EditInstance;
+namespace Tavstal.SaplingLauncher.Desktop.Views.Pages.EditInstance;
 
 public partial class SettingsPage : UserControl
 {

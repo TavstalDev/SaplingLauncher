@@ -4,7 +4,7 @@ using System.Threading.Tasks;
 using ReactiveUI;
 using ReactiveUI.Primitives;
 
-namespace Tavstal.KonkordLauncher.Desktop.Helpers;
+namespace Tavstal.SaplingLauncher.Desktop.Helpers;
 
 /// <summary>
 ///     Helpers for working with observable streams.

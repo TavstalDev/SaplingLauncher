@@ -1,12 +1,12 @@
 <UserControl
-    x:Class="Tavstal.KonkordLauncher.Desktop.Views.Pages.Main.AboutPage"
+    x:Class="Tavstal.SaplingLauncher.Desktop.Views.Pages.Main.AboutPage"
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:domain="clr-namespace:Tavstal.KonkordLauncher.Desktop.Models.Domain"
+    xmlns:domain="clr-namespace:Tavstal.SaplingLauncher.Desktop.Models.Domain"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:vm="clr-namespace:Tavstal.KonkordLauncher.Desktop.Views.Models"
-    xmlns:localization="clr-namespace:Tavstal.KonkordLauncher.Desktop.Localization"
+    xmlns:vm="clr-namespace:Tavstal.SaplingLauncher.Desktop.Views.Models"
+    xmlns:localization="clr-namespace:Tavstal.SaplingLauncher.Desktop.Localization"
     x:Name="Root"
     d:DesignHeight="450"
     d:DesignWidth="800"
@@ -56,7 +56,7 @@
                 <ScrollViewer>
                     <Grid Classes="AboutWrapper" RowDefinitions="Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto">
                         <!--  Logo  -->
-                        <Image Classes="AboutLogo" Source="avares://KonkordLauncher/Assets/Images/logo.png" />
+                        <Image Classes="AboutLogo" Source="avares://SaplingLauncher/Assets/Images/Logos/logo.png" />
                         <!--  Description  -->
                         <TextBlock
                             Grid.Row="1"
@@ -66,18 +66,18 @@
                         <HyperlinkButton
                             Grid.Row="2"
                             HorizontalAlignment="Center"
-                            NavigateUri="https://github.com/TavstalDev/KonkordLauncher">
+                            NavigateUri="https://github.com/TavstalDev/SaplingLauncher">
                             <TextBlock Classes="LinkText">
-                                https://github.com/TavstalDev/KonkordLauncher
+                                https://github.com/TavstalDev/SaplingLauncher
                             </TextBlock>
                         </HyperlinkButton>
                         <!--  Website Link  -->
                         <HyperlinkButton
                             Grid.Row="3"
                             HorizontalAlignment="Center"
-                            NavigateUri="https://tavstaldev.github.io/KonkordLauncher">
+                            NavigateUri="https://tavstal.eu/project/SaplingLauncher">
                             <TextBlock Classes="LinkText">
-                                https://tavstaldev.github.io/KonkordLauncher
+                                https://tavstal.eu/project/SaplingLauncher
                             </TextBlock>
                         </HyperlinkButton>
                         <!--  Line  -->

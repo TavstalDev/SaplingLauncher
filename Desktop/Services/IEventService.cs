@@ -1,6 +1,6 @@
-using Tavstal.KonkordLauncher.Desktop.Models.Enums;
+using Tavstal.SaplingLauncher.Desktop.Models.Enums;
 
-namespace Tavstal.KonkordLauncher.Desktop.Services;
+namespace Tavstal.SaplingLauncher.Desktop.Services;
 
 /// <summary>
 ///     Shares launcher events, such as theme changes and instance updates.

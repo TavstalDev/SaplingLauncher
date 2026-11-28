@@ -10,18 +10,18 @@ using Microsoft.Extensions.DependencyInjection;
 using NbtLib;
 using Tavstal.BeaconSDK.Models.Logging;
 using Tavstal.BeaconSDK.Services.Abstractions;
-using Tavstal.KonkordLauncher.Desktop.Constants;
-using Tavstal.KonkordLauncher.Desktop.Models.Avalonia;
-using Tavstal.KonkordLauncher.Desktop.Models.DTOs;
-using Tavstal.KonkordLauncher.Desktop.Models.Instance;
-using Tavstal.KonkordLauncher.Desktop.Services.Presentation.Abstractions;
+using Tavstal.SaplingLauncher.Desktop.Constants;
+using Tavstal.SaplingLauncher.Desktop.Models.Avalonia;
+using Tavstal.SaplingLauncher.Desktop.Models.DTOs;
+using Tavstal.SaplingLauncher.Desktop.Models.Instance;
+using Tavstal.SaplingLauncher.Desktop.Services.Presentation.Abstractions;
 
-namespace Tavstal.KonkordLauncher.Desktop.Views.Models.EditInstance;
+namespace Tavstal.SaplingLauncher.Desktop.Views.Models.EditInstance;
 
 /// <summary>
 ///     Handles the servers tab of the instance editor.
 /// </summary>
-public partial class EditInstanceViewModel_Servers : KonkordObservableObject
+public partial class EditInstanceViewModel_Servers : LauncherObservableObject
 {
     private readonly IBitmapService _bitmapService = null!;
     private readonly Func<string?> _getGameDirectory = () => null;
@@ -175,7 +175,7 @@ public partial class EditInstanceViewModel_Servers : KonkordObservableObject
                 }, TaskScheduler.FromCurrentSynchronizationContext());
             else
                 model.Image = _bitmapService.GetBitmap(
-                    "avares://KonkordLauncher/Assets/Images/default_world.png", BitmapSizes.DefaultWorldIcon);
+                    "avares://SaplingLauncher/Assets/Images/default_world.png", BitmapSizes.DefaultWorldIcon);
             Servers.Add(model);
         }
 
@@ -202,7 +202,7 @@ public partial class EditInstanceViewModel_Servers : KonkordObservableObject
         var model = new ServerModel(ServerName, ServerIp, 0, 0, null)
         {
             Image = _bitmapService.GetBitmap(
-                "avares://KonkordLauncher/Assets/Images/default_world.png", BitmapSizes.DefaultWorldIcon)
+                "avares://SaplingLauncher/Assets/Images/default_world.png", BitmapSizes.DefaultWorldIcon)
         };
 
         Servers.Add(model);

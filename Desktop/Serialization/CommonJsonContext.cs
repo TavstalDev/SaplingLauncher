@@ -1,11 +1,11 @@
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
-using Tavstal.KonkordLauncher.Desktop.Models.Config;
-using Tavstal.KonkordLauncher.Desktop.Models.DTOs;
-using Tavstal.KonkordLauncher.Desktop.Models.DTOs.Config;
-using Tavstal.KonkordLauncher.Desktop.Models.DTOs.MetaCache;
+using Tavstal.SaplingLauncher.Desktop.Models.Config;
+using Tavstal.SaplingLauncher.Desktop.Models.DTOs;
+using Tavstal.SaplingLauncher.Desktop.Models.DTOs.Config;
+using Tavstal.SaplingLauncher.Desktop.Models.DTOs.MetaCache;
 
-namespace Tavstal.KonkordLauncher.Desktop.Serialization;
+namespace Tavstal.SaplingLauncher.Desktop.Serialization;
 
 /// <summary>
 ///     Source generation context for JSON serialization/deserialization of common models.

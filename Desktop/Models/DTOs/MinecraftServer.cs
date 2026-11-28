@@ -1,7 +1,7 @@
 using System.Text.Json.Serialization;
 using NbtLib;
 
-namespace Tavstal.KonkordLauncher.Desktop.Models.DTOs;
+namespace Tavstal.SaplingLauncher.Desktop.Models.DTOs;
 
 /// <summary>
 ///     Holds the data of a Minecraft server entry.

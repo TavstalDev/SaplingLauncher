@@ -1,8 +1,8 @@
 using Tavstal.BeaconSDK.Models;
 
-namespace Tavstal.KonkordLauncher.Desktop.Models;
+namespace Tavstal.SaplingLauncher.Desktop.Models;
 
-public interface IKonkordProgress : IProgressReporter
+public interface ILauncherProgress : IProgressReporter
 {
     void Report(string key);
 

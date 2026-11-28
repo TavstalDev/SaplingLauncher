@@ -1,10 +1,10 @@
 using System;
 using System.IO;
 using System.Text.Json.Serialization;
-using Tavstal.KonkordLauncher.Desktop.Models.Enums;
-using Tavstal.KonkordLauncher.Desktop.Services.Update;
+using Tavstal.SaplingLauncher.Desktop.Models.Enums;
+using Tavstal.SaplingLauncher.Desktop.Services.Update;
 
-namespace Tavstal.KonkordLauncher.Desktop.Models.DTOs.Config;
+namespace Tavstal.SaplingLauncher.Desktop.Models.DTOs.Config;
 
 /// <summary>
 ///     Holds the launcher settings, such as updates, language, theme, and folder paths.

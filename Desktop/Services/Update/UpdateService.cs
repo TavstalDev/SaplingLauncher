@@ -6,7 +6,7 @@ using Tavstal.BeaconSDK.Services.Abstractions;
 using Velopack;
 using GithubSource = Velopack.Sources.GithubSource;
 
-namespace Tavstal.KonkordLauncher.Desktop.Services.Update;
+namespace Tavstal.SaplingLauncher.Desktop.Services.Update;
 
 /// <inheritdoc />
 public class UpdateService : IUpdateService
@@ -19,7 +19,7 @@ public class UpdateService : IUpdateService
     {
         _logger = logger;
         _updateManager =
-            new UpdateManager(new GithubSource("https://github.com/TavstalDev/KonkordLauncher", null, false));
+            new UpdateManager(new GithubSource("https://github.com/TavstalDev/SaplingLauncher", null, false));
     }
 
     /// <inheritdoc />

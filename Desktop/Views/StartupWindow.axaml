@@ -1,12 +1,12 @@
 <Window
-    x:Class="Tavstal.KonkordLauncher.Desktop.Views.StartupWindow"
+    x:Class="Tavstal.SaplingLauncher.Desktop.Views.StartupWindow"
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:templates="clr-namespace:Tavstal.KonkordLauncher.Desktop.Styles.Templates"
-    xmlns:vm="clr-namespace:Tavstal.KonkordLauncher.Desktop.Views.Models"
-    xmlns:localization="clr-namespace:Tavstal.KonkordLauncher.Desktop.Localization"
+    xmlns:templates="clr-namespace:Tavstal.SaplingLauncher.Desktop.Styles.Templates"
+    xmlns:vm="clr-namespace:Tavstal.SaplingLauncher.Desktop.Views.Models"
+    xmlns:localization="clr-namespace:Tavstal.SaplingLauncher.Desktop.Localization"
     Title="{localization:Translate startup.title}"
     Width="300"
     d:DesignWidth="300"
@@ -42,7 +42,7 @@
                     RowDefinitions="Auto,Auto,Auto"
                     RowSpacing="10">
                     <!--  Logo  -->
-                    <Image Classes="StartupLogo" Source="avares://KonkordLauncher/Assets/Images/logo.png" />
+                    <Image Classes="StartupLogo" Source="avares://SaplingLauncher/Assets/Images/Logos/logo.png" />
                     <!--  Progress bar  -->
                     <ProgressBar
                         Name="ProgressBar"

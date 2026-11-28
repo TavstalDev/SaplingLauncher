@@ -4,7 +4,7 @@ using System.Globalization;
 using System.IO;
 using Avalonia.Data.Converters;
 
-namespace Tavstal.KonkordLauncher.Desktop.Models.Avalonia.Converters;
+namespace Tavstal.SaplingLauncher.Desktop.Models.Avalonia.Converters;
 
 /// <summary>
 ///     Converts file metadata into a FontAwesome-style icon glyph for display in the UI.

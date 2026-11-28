@@ -1,8 +1,8 @@
 using Avalonia;
 using Tavstal.BeaconSDK.Models.Instance;
-using Tavstal.KonkordLauncher.Desktop.Services.Presentation.Abstractions;
+using Tavstal.SaplingLauncher.Desktop.Services.Presentation.Abstractions;
 
-namespace Tavstal.KonkordLauncher.Desktop.Services.Presentation;
+namespace Tavstal.SaplingLauncher.Desktop.Services.Presentation;
 
 /// <inheritdoc />
 public class ScreenService : IScreenService

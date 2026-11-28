@@ -4,7 +4,7 @@ using System.Runtime.InteropServices;
 using Tavstal.BeaconSDK.Enums;
 using Tavstal.BeaconSDK.Helpers.Platform;
 
-namespace Tavstal.KonkordLauncher.Desktop.Helpers;
+namespace Tavstal.SaplingLauncher.Desktop.Helpers;
 
 /// <summary>
 ///     Helpers that free unused memory on different operating systems.

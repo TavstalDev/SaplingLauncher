@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 using Avalonia.Platform;
 using YamlDotNet.RepresentationModel;
 
-namespace Tavstal.KonkordLauncher.Desktop.Services.Localization;
+namespace Tavstal.SaplingLauncher.Desktop.Services.Localization;
 
 public class DesignTimeTranslationService : ITranslationService
 {
@@ -68,12 +68,12 @@ public class DesignTimeTranslationService : ITranslationService
     {
         try
         {
-            return AssetLoader.Open(new Uri("avares://KonkordLauncher/Assets/Lang/en.yml"));
+            return AssetLoader.Open(new Uri("avares://SaplingLauncher/Assets/Lang/en.yml"));
         }
         catch
         {
             return Assembly.GetExecutingAssembly()
-                .GetManifestResourceStream("Tavstal.KonkordLauncher.Assets.Lang.en.yml");
+                .GetManifestResourceStream("Tavstal.SaplingLauncher.Assets.Lang.en.yml");
         }
     }
 

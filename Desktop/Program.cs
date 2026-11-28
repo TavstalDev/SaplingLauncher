@@ -16,29 +16,29 @@ using Tavstal.BeaconSDK.Helpers.IO;
 using Tavstal.BeaconSDK.Helpers.Platform;
 using Tavstal.BeaconSDK.Helpers.Serialization;
 using Tavstal.BeaconSDK.Models.Config;
-using Tavstal.KonkordLauncher.Desktop.Models.Config;
-using Tavstal.KonkordLauncher.Desktop.Serialization;
-using Tavstal.KonkordLauncher.Desktop.Services;
-using Tavstal.KonkordLauncher.Desktop.Services.Accounts;
-using Tavstal.KonkordLauncher.Desktop.Services.Content;
-using Tavstal.KonkordLauncher.Desktop.Services.Instances;
-using Tavstal.KonkordLauncher.Desktop.Services.Localization;
-using Tavstal.KonkordLauncher.Desktop.Services.Presentation;
-using Tavstal.KonkordLauncher.Desktop.Services.Presentation.Abstractions;
-using Tavstal.KonkordLauncher.Desktop.Services.Startup;
-using Tavstal.KonkordLauncher.Desktop.Services.Storage;
-using Tavstal.KonkordLauncher.Desktop.Services.Update;
-using Tavstal.KonkordLauncher.Desktop.Views;
-using Tavstal.KonkordLauncher.Desktop.Views.Dialogs;
-using Tavstal.KonkordLauncher.Desktop.Views.Dialogs.Models;
-using Tavstal.KonkordLauncher.Desktop.Views.Models;
+using Tavstal.SaplingLauncher.Desktop.Models.Config;
+using Tavstal.SaplingLauncher.Desktop.Serialization;
+using Tavstal.SaplingLauncher.Desktop.Services;
+using Tavstal.SaplingLauncher.Desktop.Services.Accounts;
+using Tavstal.SaplingLauncher.Desktop.Services.Content;
+using Tavstal.SaplingLauncher.Desktop.Services.Instances;
+using Tavstal.SaplingLauncher.Desktop.Services.Localization;
+using Tavstal.SaplingLauncher.Desktop.Services.Presentation;
+using Tavstal.SaplingLauncher.Desktop.Services.Presentation.Abstractions;
+using Tavstal.SaplingLauncher.Desktop.Services.Startup;
+using Tavstal.SaplingLauncher.Desktop.Services.Storage;
+using Tavstal.SaplingLauncher.Desktop.Services.Update;
+using Tavstal.SaplingLauncher.Desktop.Views;
+using Tavstal.SaplingLauncher.Desktop.Views.Dialogs;
+using Tavstal.SaplingLauncher.Desktop.Views.Dialogs.Models;
+using Tavstal.SaplingLauncher.Desktop.Views.Models;
 using Velopack;
 
-namespace Tavstal.KonkordLauncher.Desktop;
+namespace Tavstal.SaplingLauncher.Desktop;
 
 internal static class Program
 {
-    private const string MutexName = "Global\\KonkordLauncher_5C0F1C0A-2258-4DD5-B454-0ED8FFF9E5A8";
+    private const string MutexName = "Global\\SaplingLauncher_5C0F1C0A-2258-4DD5-B454-0ED8FFF9E5A8";
     private static Mutex? Mutex { get; set; }
 
     /// <summary>
@@ -114,14 +114,14 @@ internal static class Program
             Auth = new AuthConfiguration { MicrosoftClientId = "496a0c42-aa74-41fe-b7bc-0ad155cdaa26" },
             DataProtection = new DataProtectionConfig
             {
-                ApplicationName = "KonkordLauncher",
-                ProtectorPurpose = "KonkordLauncher.Encryption.v1",
+                ApplicationName = "SaplingLauncher",
+                ProtectorPurpose = "SaplingLauncher.Encryption.v1",
                 KeysDirectory = keysDir,
                 WindowsEntropy = keysData.WindowsEntropy,
                 LinuxKey = keysData.LinuxKey,
                 MacKey = keysData.MacKey
             },
-            Http = new HttpConfig { Agent = "KonkordLauncher/2.0.0 (+https://github.com/TavstalDev/KonkordLauncher)" },
+            Http = new HttpConfig { Agent = "SaplingLauncher/2.0.0 (+https://github.com/TavstalDev/SaplingLauncher)" },
             Logging = new LoggingConfig
             {
                 EnableCustomLogger = true,
@@ -210,17 +210,17 @@ internal static class Program
             case EOperatingSystem.WINDOWS:
             {
                 string appDir = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-                return Path.Combine(appDir, ".konkordLauncher");
+                return Path.Combine(appDir, ".saplingLauncher");
             }
             case EOperatingSystem.LINUX:
             {
                 string homeDir = OSHelper.GetHomeDirectory();
-                return Path.Combine(homeDir, ".local", "share", ".konkordLauncher");
+                return Path.Combine(homeDir, ".local", "share", ".saplingLauncher");
             }
             case EOperatingSystem.MACOS:
             {
                 string homeDir = OSHelper.GetHomeDirectory();
-                return Path.Combine(homeDir, "Library", "Application Support", "konkordLauncher");
+                return Path.Combine(homeDir, "Library", "Application Support", "saplingLauncher");
             }
             case EOperatingSystem.UNKNOWN:
             default:

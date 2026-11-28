@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace Tavstal.KonkordLauncher.Desktop.Models.DTOs.Config;
+namespace Tavstal.SaplingLauncher.Desktop.Models.DTOs.Config;
 
 /// <summary>
 ///     Holds the Minecraft settings, such as the window size and launcher behavior.

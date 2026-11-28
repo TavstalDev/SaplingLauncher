@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using System.Text;
 using System.Threading;
-using Tavstal.KonkordLauncher.Desktop.Models.Enums;
+using Tavstal.SaplingLauncher.Desktop.Models.Enums;
 
-namespace Tavstal.KonkordLauncher.Desktop.Services;
+namespace Tavstal.SaplingLauncher.Desktop.Services;
 
 /// <inheritdoc />
 public class EventService : IEventService

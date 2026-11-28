@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace Tavstal.KonkordLauncher.Desktop.Models.DTOs.InstanceConfig;
+namespace Tavstal.SaplingLauncher.Desktop.Models.DTOs.InstanceConfig;
 
 /// <summary>
 ///     Holds the commands that run at different stages of an instance.

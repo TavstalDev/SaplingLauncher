@@ -1,6 +1,6 @@
 # Mods, resource packs, and shader packs
 
-KonkordLauncher can search Modrinth and install three kinds of content into an instance:
+Sapling Launcher can search Modrinth and install three kinds of content into an instance:
 
 - **Mod** (`.jar`)
 - **Resource pack** (`.zip`)

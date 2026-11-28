@@ -4,7 +4,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 
-namespace Tavstal.KonkordLauncher.Desktop.Views.Pages.Main;
+namespace Tavstal.SaplingLauncher.Desktop.Views.Pages.Main;
 
 public partial class PlayPage : UserControl
 {

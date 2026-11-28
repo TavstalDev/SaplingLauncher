@@ -4,7 +4,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using ReactiveUI.Binding;
 
-namespace Tavstal.KonkordLauncher.Desktop.Views.Dialogs.Models;
+namespace Tavstal.SaplingLauncher.Desktop.Views.Dialogs.Models;
 
 /// <summary>
 ///     Represents the view model for an input dialog in the application.

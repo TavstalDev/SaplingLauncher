@@ -6,10 +6,10 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using ReactiveUI.Binding;
 using Tavstal.BeaconSDK.Services.Abstractions;
-using Tavstal.KonkordLauncher.Desktop.Services.Storage;
-using JavaVersionModel = Tavstal.KonkordLauncher.Desktop.Models.Domain.JavaVersionModel;
+using Tavstal.SaplingLauncher.Desktop.Services.Storage;
+using JavaVersionModel = Tavstal.SaplingLauncher.Desktop.Models.Domain.JavaVersionModel;
 
-namespace Tavstal.KonkordLauncher.Desktop.Views.Dialogs.Models;
+namespace Tavstal.SaplingLauncher.Desktop.Views.Dialogs.Models;
 
 /// <summary>
 ///     ViewModel for selecting a Java version. Provides properties and methods to manage and display Java versions.

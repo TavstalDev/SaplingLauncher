@@ -3,15 +3,15 @@ using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.IO;
 using CommunityToolkit.Mvvm.ComponentModel;
-using Tavstal.KonkordLauncher.Desktop.Models.Avalonia;
-using Tavstal.KonkordLauncher.Desktop.Models.DTOs.Package;
+using Tavstal.SaplingLauncher.Desktop.Models.Avalonia;
+using Tavstal.SaplingLauncher.Desktop.Models.DTOs.Package;
 
-namespace Tavstal.KonkordLauncher.Desktop.Models;
+namespace Tavstal.SaplingLauncher.Desktop.Models;
 
 /// <summary>
 ///     View-model representation of a file or directory node used by the export UI.
 /// </summary>
-public partial class ObservableFileNode : KonkordObservableObject
+public partial class ObservableFileNode : LauncherObservableObject
 {
     /// <summary>
     ///     Initializes a new instance of <see cref="ObservableFileNode" />.

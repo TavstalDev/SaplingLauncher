@@ -8,26 +8,26 @@ using CommunityToolkit.Mvvm.Input;
 using ReactiveUI.Binding;
 using Tavstal.BeaconSDK.Models;
 using Tavstal.BeaconSDK.Services.Abstractions;
-using Tavstal.KonkordLauncher.Desktop.Models;
-using Tavstal.KonkordLauncher.Desktop.Models.Avalonia;
-using Tavstal.KonkordLauncher.Desktop.Models.DTOs;
-using Tavstal.KonkordLauncher.Desktop.Models.Enums;
-using Tavstal.KonkordLauncher.Desktop.Models.Instance;
-using Tavstal.KonkordLauncher.Desktop.Services.Content;
-using Tavstal.KonkordLauncher.Desktop.Services.Localization;
-using Tavstal.KonkordLauncher.Desktop.Services.Presentation.Abstractions;
-using Tavstal.KonkordLauncher.Desktop.Services.Storage;
+using Tavstal.SaplingLauncher.Desktop.Models;
+using Tavstal.SaplingLauncher.Desktop.Models.Avalonia;
+using Tavstal.SaplingLauncher.Desktop.Models.DTOs;
+using Tavstal.SaplingLauncher.Desktop.Models.Enums;
+using Tavstal.SaplingLauncher.Desktop.Models.Instance;
+using Tavstal.SaplingLauncher.Desktop.Services.Content;
+using Tavstal.SaplingLauncher.Desktop.Services.Localization;
+using Tavstal.SaplingLauncher.Desktop.Services.Presentation.Abstractions;
+using Tavstal.SaplingLauncher.Desktop.Services.Storage;
 
-namespace Tavstal.KonkordLauncher.Desktop.Views.Dialogs.Models;
+namespace Tavstal.SaplingLauncher.Desktop.Views.Dialogs.Models;
 
-public partial class ResourceReviewViewModel : KonkordObservableObject
+public partial class ResourceReviewViewModel : LauncherObservableObject
 {
     private readonly IDialogService _dialogService = null!;
     private readonly IHttpService _httpService = null!;
     private readonly Instance _instance = null!;
     private readonly ILauncherStore _launcherStore = null!;
     private readonly IMetaCacheService _metaCacheService = null!;
-    private readonly IKonkordProgress _progressReporter = null!;
+    private readonly ILauncherProgress _progressReporter = null!;
     private readonly EResourceType _resourceType;
     private readonly ITranslationService _translationService = null!;
 
@@ -37,7 +37,7 @@ public partial class ResourceReviewViewModel : KonkordObservableObject
     }
 
     public ResourceReviewViewModel(Instance instance, EResourceType type, List<ResourceDownloadModel> resources,
-        IKonkordProgress progressReporter, IHttpService httpService, ITranslationService translationService,
+        ILauncherProgress progressReporter, IHttpService httpService, ITranslationService translationService,
         ILauncherStore launcherStore, IMetaCacheService metaCacheService, IDialogService dialogService)
     {
         _instance = instance;

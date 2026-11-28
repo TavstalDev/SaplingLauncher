@@ -21,25 +21,25 @@ using Tavstal.BeaconSDK.Models.Logging;
 using Tavstal.BeaconSDK.Models.ModLoaders;
 using Tavstal.BeaconSDK.Models.MojangApi;
 using Tavstal.BeaconSDK.Services.Abstractions;
-using Tavstal.KonkordLauncher.Desktop.Constants;
-using Tavstal.KonkordLauncher.Desktop.Helpers;
-using Tavstal.KonkordLauncher.Desktop.Models.Avalonia;
-using Tavstal.KonkordLauncher.Desktop.Models.DTOs;
-using Tavstal.KonkordLauncher.Desktop.Models.DTOs.Config;
-using Tavstal.KonkordLauncher.Desktop.Models.DTOs.InstanceConfig;
-using Tavstal.KonkordLauncher.Desktop.Models.Enums;
-using Tavstal.KonkordLauncher.Desktop.Services;
-using Tavstal.KonkordLauncher.Desktop.Services.Localization;
-using Tavstal.KonkordLauncher.Desktop.Services.Presentation.Abstractions;
-using Tavstal.KonkordLauncher.Desktop.Services.Storage;
+using Tavstal.SaplingLauncher.Desktop.Constants;
+using Tavstal.SaplingLauncher.Desktop.Helpers;
+using Tavstal.SaplingLauncher.Desktop.Models.Avalonia;
+using Tavstal.SaplingLauncher.Desktop.Models.DTOs;
+using Tavstal.SaplingLauncher.Desktop.Models.DTOs.Config;
+using Tavstal.SaplingLauncher.Desktop.Models.DTOs.InstanceConfig;
+using Tavstal.SaplingLauncher.Desktop.Models.Enums;
+using Tavstal.SaplingLauncher.Desktop.Services;
+using Tavstal.SaplingLauncher.Desktop.Services.Localization;
+using Tavstal.SaplingLauncher.Desktop.Services.Presentation.Abstractions;
+using Tavstal.SaplingLauncher.Desktop.Services.Storage;
 
-namespace Tavstal.KonkordLauncher.Desktop.Views.Models.CreateInstance;
+namespace Tavstal.SaplingLauncher.Desktop.Views.Models.CreateInstance;
 
 /// <summary>
 ///     A view model for the Custom tab of the Create Instance window. It lets the user pick a Minecraft version,
 ///     an optional mod loader and an icon.
 /// </summary>
-public partial class CreateInstanceViewModel_Custom : KonkordObservableObject
+public partial class CreateInstanceViewModel_Custom : LauncherObservableObject
 {
     private readonly IBitmapService _bitmapService = null!;
     private readonly IDialogService _dialogService = null!;
@@ -57,7 +57,7 @@ public partial class CreateInstanceViewModel_Custom : KonkordObservableObject
     {
         MinecraftVersions =
             new ReadOnlyObservableCollection<MinecraftVersion>([]);
-        InstanceIcon = ImageHelper.LoadDesignTime("avares://KonkordLauncher/Assets/Icons/dirt.png");
+        InstanceIcon = ImageHelper.LoadDesignTime("avares://SaplingLauncher/Assets/Icons/dirt.png");
     }
 
     /// <summary>
@@ -80,7 +80,7 @@ public partial class CreateInstanceViewModel_Custom : KonkordObservableObject
             new ReadOnlyObservableCollection<MinecraftVersion>([]);
         if (Design.IsDesignMode)
         {
-            InstanceIcon = ImageHelper.LoadDesignTime("avares://KonkordLauncher/Assets/Icons/dirt.png");
+            InstanceIcon = ImageHelper.LoadDesignTime("avares://SaplingLauncher/Assets/Icons/dirt.png");
             return;
         }
 
@@ -305,7 +305,7 @@ public partial class CreateInstanceViewModel_Custom : KonkordObservableObject
                 innerCache.AddOrUpdate(quiltManifestCache);
         });
 
-        var icon = await _bitmapService.GetBitmapAsync("avares://KonkordLauncher/Assets/Icons/dirt.png",
+        var icon = await _bitmapService.GetBitmapAsync("avares://SaplingLauncher/Assets/Icons/dirt.png",
             BitmapSizes.InstanceModel);
         Dispatcher.UIThread.Post(() =>
         {
@@ -434,7 +434,7 @@ public partial class CreateInstanceViewModel_Custom : KonkordObservableObject
         }
         catch
         {
-            InstanceIcon = await _bitmapService.GetBitmapAsync("avares://KonkordLauncher/Assets/Icons/dirt.png",
+            InstanceIcon = await _bitmapService.GetBitmapAsync("avares://SaplingLauncher/Assets/Icons/dirt.png",
                 BitmapSizes.InstanceModel);
         }
 

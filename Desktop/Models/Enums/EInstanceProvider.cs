@@ -1,7 +1,7 @@
-namespace Tavstal.KonkordLauncher.Desktop.Models.Enums;
+namespace Tavstal.SaplingLauncher.Desktop.Models.Enums;
 
 /// <summary>
-///     Represents the different instance providers supported by the Konkord Launcher.
+///     Represents the different instance providers supported by the Sapling Launcher.
 /// </summary>
 public enum EInstanceProvider
 {

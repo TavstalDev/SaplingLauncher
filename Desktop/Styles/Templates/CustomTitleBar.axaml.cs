@@ -4,10 +4,10 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.VisualTree;
 
-namespace Tavstal.KonkordLauncher.Desktop.Styles.Templates;
+namespace Tavstal.SaplingLauncher.Desktop.Styles.Templates;
 
 /// <summary>
-///     Custom title bar control for templated windows in the Konkord launcher.
+///     Custom title bar control for templated windows in the Sapling launcher.
 ///     Provides window control functionality including minimize, maximize, close, and drag-to-move operations.
 /// </summary>
 public class CustomTitleBar : TemplatedControl

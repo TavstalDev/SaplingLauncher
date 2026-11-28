@@ -2,10 +2,10 @@ using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 using Modrinth.Models;
-using Tavstal.KonkordLauncher.Desktop.Models.DTOs;
+using Tavstal.SaplingLauncher.Desktop.Models.DTOs;
 using Version = Modrinth.Models.Version;
 
-namespace Tavstal.KonkordLauncher.Desktop.Services.Content;
+namespace Tavstal.SaplingLauncher.Desktop.Services.Content;
 
 /// <summary>
 ///     Provides metadata caching for Modrinth API data including projects, versions, images, and search results.

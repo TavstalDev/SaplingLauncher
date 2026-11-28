@@ -1,7 +1,7 @@
 using Tavstal.BeaconSDK.Models.Accounts;
 using Tavstal.BeaconSDK.Services.Abstractions;
 
-namespace Tavstal.KonkordLauncher.Desktop.Models.Domain;
+namespace Tavstal.SaplingLauncher.Desktop.Models.Domain;
 
 /// <summary>
 ///     An account shown in the launcher, with a flag that marks it as selected.

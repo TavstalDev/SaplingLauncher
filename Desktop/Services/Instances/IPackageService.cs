@@ -2,11 +2,11 @@ using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 using Tavstal.BeaconSDK.Models.Instance;
-using Tavstal.KonkordLauncher.Desktop.Models;
-using Tavstal.KonkordLauncher.Desktop.Models.DTOs;
-using Tavstal.KonkordLauncher.Desktop.Models.DTOs.Package;
+using Tavstal.SaplingLauncher.Desktop.Models;
+using Tavstal.SaplingLauncher.Desktop.Models.DTOs;
+using Tavstal.SaplingLauncher.Desktop.Models.DTOs.Package;
 
-namespace Tavstal.KonkordLauncher.Desktop.Services.Instances;
+namespace Tavstal.SaplingLauncher.Desktop.Services.Instances;
 
 /// <summary>
 ///     Imports and exports launcher instances as package files.
@@ -28,7 +28,7 @@ public interface IPackageService
     /// <param name="cancellationToken">A token that cancels the import.</param>
     /// <returns>The new <see cref="Instance" />, or <see langword="null" /> if the import failed.</returns>
     Task<Instance?> ImportAsync(string sourcePath, Resolution resolution, string? customName = null,
-        string? customGroup = null, string? customIconUrl = null, IKonkordProgress? progress = null,
+        string? customGroup = null, string? customIconUrl = null, ILauncherProgress? progress = null,
         CancellationToken cancellationToken = default);
 
     /// <summary>
@@ -43,6 +43,6 @@ public interface IPackageService
     /// <param name="cancellationToken">A token that cancels the export.</param>
     /// <returns><see langword="true" /> if the export succeeded; otherwise <see langword="false" />.</returns>
     Task<bool> ExportAsync(Instance instance, List<FileNode> fileNodes, string targetPath,
-        string exportVersion = "1.0.0", string summary = "", IKonkordProgress? progress = null,
+        string exportVersion = "1.0.0", string summary = "", ILauncherProgress? progress = null,
         CancellationToken cancellationToken = default);
 }

@@ -5,17 +5,17 @@ using System.Threading.Tasks;
 using Avalonia.Controls;
 using ReactiveUI;
 using ReactiveUI.Primitives;
-using Tavstal.KonkordLauncher.Desktop.Models.Avalonia;
-using Tavstal.KonkordLauncher.Desktop.Models.Enums;
-using Tavstal.KonkordLauncher.Desktop.Services.Presentation.Abstractions;
-using Tavstal.KonkordLauncher.Desktop.Views.Models;
+using Tavstal.SaplingLauncher.Desktop.Models.Avalonia;
+using Tavstal.SaplingLauncher.Desktop.Models.Enums;
+using Tavstal.SaplingLauncher.Desktop.Services.Presentation.Abstractions;
+using Tavstal.SaplingLauncher.Desktop.Views.Models;
 
-namespace Tavstal.KonkordLauncher.Desktop.Views;
+namespace Tavstal.SaplingLauncher.Desktop.Views;
 
 /// <summary>
 ///     The window used to create a new game instance.
 /// </summary>
-public partial class CreateInstanceWindow : KonkordWindow<CreateInstanceViewModel>
+public partial class CreateInstanceWindow : LauncherWindow<CreateInstanceViewModel>
 {
     private readonly IDiscordPresenceService _discordPresenceService = null!;
     private Button _selectedTabBtn;

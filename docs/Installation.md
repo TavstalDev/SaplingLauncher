@@ -1,6 +1,6 @@
 # Installation
 
-KonkordLauncher is a graphical desktop application for **Windows, Linux, and macOS**. A desktop session is required;
+Sapling Launcher is a graphical desktop application for **Windows, Linux, and macOS**. A desktop session is required;
 there is no command-line or headless mode.
 
 ## Requirements
@@ -14,7 +14,7 @@ there is no command-line or headless mode.
 
 ## Installing a release
 
-1. Open the [Releases page](https://github.com/TavstalDev/KonkordLauncher/releases) and download the package for your
+1. Open the [Releases page](https://github.com/TavstalDev/SaplingLauncher/releases) and download the package for your
    platform.
 2. Run the installer and follow the platform's normal installation flow.
 
@@ -38,9 +38,9 @@ The data directory depends on how the launcher was installed:
 
 | Platform | Application directory (`<appDir>`) |
 |---|---|
-| Windows | `%LOCALAPPDATA%\.konkordLauncher` |
-| Linux | `~/.local/share/.konkordLauncher` |
-| macOS | `~/Library/Application Support/konkordLauncher` |
+| Windows | `%LOCALAPPDATA%\.saplingLauncher` |
+| Linux | `~/.local/share/.saplingLauncher` |
+| macOS | `~/Library/Application Support/saplingLauncher` |
 
 Inside the data directory (abbreviated `<dataDir>` below):
 

@@ -7,17 +7,17 @@ using Modrinth.Models;
 using Modrinth.Models.Enums.Project;
 using Tavstal.BeaconSDK.Models.Logging;
 using Tavstal.BeaconSDK.Services.Abstractions;
-using ModrinthJsonContext = Tavstal.KonkordLauncher.Desktop.Serialization.ModrinthJsonContext;
+using ModrinthJsonContext = Tavstal.SaplingLauncher.Desktop.Serialization.ModrinthJsonContext;
 using Version = Modrinth.Models.Version;
 
-namespace Tavstal.KonkordLauncher.Desktop.Services.Content;
+namespace Tavstal.SaplingLauncher.Desktop.Services.Content;
 
 /// <inheritdoc />
 public class ModrinthApiClient : IModrinthApiClient
 {
     private readonly ModrinthClient _client = new(new ModrinthClientConfig
     {
-        UserAgent = "KonkordLauncher/2.0.0 (+https://github.com/TavstalDev/KonkordLauncher)",
+        UserAgent = "SaplingLauncher/2.0.0 (+https://github.com/TavstalDev/SaplingLauncher)",
         ModrinthToken = null,
         JsonSerializerContext = ModrinthJsonContext.Default
     });

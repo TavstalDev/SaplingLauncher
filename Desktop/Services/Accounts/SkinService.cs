@@ -13,7 +13,7 @@ using Tavstal.BeaconSDK.Models.Logging;
 using Tavstal.BeaconSDK.Models.MojangApi.User;
 using Tavstal.BeaconSDK.Services.Abstractions;
 
-namespace Tavstal.KonkordLauncher.Desktop.Services.Accounts;
+namespace Tavstal.SaplingLauncher.Desktop.Services.Accounts;
 
 /// <inheritdoc cref="ISkinService" />
 public class SkinService : ISkinService
