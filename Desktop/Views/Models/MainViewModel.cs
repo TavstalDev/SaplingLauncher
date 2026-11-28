@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using Avalonia.Controls;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using DynamicData;
 using ReactiveUI.Binding;
 using Tavstal.BeaconSDK.Enums;
 using Tavstal.BeaconSDK.Helpers.Platform;
@@ -13,7 +14,7 @@ using Tavstal.BeaconSDK.Models.Logging;
 using Tavstal.BeaconSDK.Services.Abstractions;
 using Tavstal.BeaconSDK.Services.Abstractions.Auth;
 using Tavstal.SaplingLauncher.Desktop.Models.Avalonia;
-using Tavstal.SaplingLauncher.Desktop.Models.DTOs;
+using Tavstal.SaplingLauncher.Desktop.Models.DTOs.Patch;
 using Tavstal.SaplingLauncher.Desktop.Models.Enums;
 using Tavstal.SaplingLauncher.Desktop.Services;
 using Tavstal.SaplingLauncher.Desktop.Services.Instances;
@@ -123,7 +124,7 @@ public partial class MainViewModel : LauncherObservableObject
     /// <summary>
     ///     Gets the task that represents the startup work of the view model.
     /// </summary>
-    public Task Initialization { get; } = null!;
+    private Task Initialization { get; } = null!;
 
     /// <summary>
     ///     Gets the view model for the accounts page.
@@ -160,6 +161,10 @@ public partial class MainViewModel : LauncherObservableObject
     /// </summary>
     public ObservableCollection<PatchNote> Patches { get; } = [];
 
+    [ObservableProperty] public partial PatchNote SelectedPatch { get; set; }
+
+    [ObservableProperty] public partial EPatchFilter PatchFilter { get; set; }
+
     /// <summary>
     ///     Gets the screen width in pixels.
     /// </summary>
@@ -175,7 +180,7 @@ public partial class MainViewModel : LauncherObservableObject
     /// </summary>
     /// <param name="cancellationToken">A token that can cancel the operation.</param>
     /// <returns>A task that represents the operation.</returns>
-    public async Task InitAsync(CancellationToken cancellationToken = default)
+    private async Task InitAsync(CancellationToken cancellationToken = default)
     {
         IsLoading = true;
         try
@@ -193,10 +198,11 @@ public partial class MainViewModel : LauncherObservableObject
 
             var patches =
                 await _launcherStore.GetPatchNotesAsync(settings.Launcher.CacheDirectoryPath, cancellationToken);
-            foreach (var patch in patches)
-                Patches.Add(new PatchNote(patch.Title, patch.Content, patch.Url));
+            Patches.AddRange(patches);
 
             HasPatches = Patches.Count > 0;
+            if (HasPatches)
+                SelectedPatch = patches[0];
 
             #endregion
 
@@ -245,6 +251,12 @@ public partial class MainViewModel : LauncherObservableObject
     private async Task HandleSidebarBtn(ESidebarType sidebarType)
     {
         await SwitchSidebarBtnInteraction.Handle(sidebarType);
+    }
+
+    [RelayCommand]
+    private void HandlePatchFilter(EPatchFilter patchFilter)
+    {
+        PatchFilter = patchFilter;
     }
 
     #endregion

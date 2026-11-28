@@ -1,30 +1,30 @@
 <Window
-    x:Class="Tavstal.SaplingLauncher.Desktop.Views.MainWindow"
-    xmlns="https://github.com/avaloniaui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:enums="clr-namespace:Tavstal.SaplingLauncher.Desktop.Models.Enums"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:pages="clr-namespace:Tavstal.SaplingLauncher.Desktop.Views.Pages.Main"
-    xmlns:templates="clr-namespace:Tavstal.SaplingLauncher.Desktop.Styles.Templates"
-    xmlns:vm="clr-namespace:Tavstal.SaplingLauncher.Desktop.Views.Models"
-    xmlns:localization="clr-namespace:Tavstal.SaplingLauncher.Desktop.Localization"
-    Title="{localization:Translate main.title}"
-    Width="950"
-    Height="600"
-    d:DesignHeight="600"
-    d:DesignWidth="950"
-    x:DataType="vm:MainViewModel"
     Background="Transparent"
     CanResize="True"
     CornerRadius="14"
     ExtendClientAreaToDecorationsHint="True"
+    Height="600"
     ShowInTaskbar="True"
+    Title="{localization:Translate main.title}"
     TransparencyLevelHint="Transparent"
     UseLayoutRounding="True"
+    Width="950"
     WindowDecorations="None"
     WindowStartupLocation="CenterScreen"
-    mc:Ignorable="d">
+    d:DesignHeight="600"
+    d:DesignWidth="950"
+    mc:Ignorable="d"
+    x:Class="Tavstal.SaplingLauncher.Desktop.Views.MainWindow"
+    x:DataType="vm:MainViewModel"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:enums="clr-namespace:Tavstal.SaplingLauncher.Desktop.Models.Enums"
+    xmlns:localization="clr-namespace:Tavstal.SaplingLauncher.Desktop.Localization"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:pages="clr-namespace:Tavstal.SaplingLauncher.Desktop.Views.Pages.Main"
+    xmlns:templates="clr-namespace:Tavstal.SaplingLauncher.Desktop.Styles.Templates"
+    xmlns:vm="clr-namespace:Tavstal.SaplingLauncher.Desktop.Views.Models"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <Design.DataContext>
         <vm:MainViewModel />
     </Design.DataContext>
@@ -53,132 +53,131 @@
                             Foreground="{DynamicResource primary}"
                             LetterSpacing="4"
                             Text="SAPLING" />-->
-                        <Image Margin="0,0,0,30"
-                               Source="avares://SaplingLauncher/Assets/Images/Logos/title_480.png" />
+                        <Image Margin="0,0,0,30" Source="avares://SaplingLauncher/Assets/Images/Logos/title_480.png" />
 
                         <!--  Buttons  -->
                         <StackPanel Grid.Row="1">
                             <Button
-                                Name="PlaySideBtn"
                                 Classes="SidebarBtn SideBarActiveBtn"
                                 Command="{Binding HandleSidebarBtnCommand}"
-                                CommandParameter="{x:Static enums:ESidebarType.Play}">
+                                CommandParameter="{x:Static enums:ESidebarType.Play}"
+                                Name="PlaySideBtn">
                                 <Grid Classes="IconBtnWrapper" ColumnDefinitions="Auto, Auto">
                                     <TextBlock
-                                        Grid.Column="0"
-                                        VerticalAlignment="Center"
                                         Classes="FontAwesome"
-                                        Text="&#xf04b;" />
+                                        Grid.Column="0"
+                                        Text="&#xf04b;"
+                                        VerticalAlignment="Center" />
                                     <TextBlock
                                         Grid.Column="1"
-                                        VerticalAlignment="Center"
-                                        Text="{localization:Translate main.sidebar.play}" />
+                                        Text="{localization:Translate main.sidebar.play}"
+                                        VerticalAlignment="Center" />
                                 </Grid>
                             </Button>
                             <Button
-                                Name="NewsSideBtn"
                                 Classes="SidebarBtn"
                                 Command="{Binding HandleSidebarBtnCommand}"
-                                CommandParameter="{x:Static enums:ESidebarType.Patch}">
+                                CommandParameter="{x:Static enums:ESidebarType.Patch}"
+                                Name="NewsSideBtn">
                                 <Grid Classes="IconBtnWrapper" ColumnDefinitions="Auto, Auto">
                                     <TextBlock
-                                        Grid.Column="0"
-                                        VerticalAlignment="Center"
                                         Classes="FontAwesome"
-                                        Text="&#xf15c;" />
+                                        Grid.Column="0"
+                                        Text="&#xf15c;"
+                                        VerticalAlignment="Center" />
                                     <TextBlock
                                         Grid.Column="1"
-                                        VerticalAlignment="Center"
-                                        Text="{localization:Translate main.sidebar.patch}" />
+                                        Text="{localization:Translate main.sidebar.patch}"
+                                        VerticalAlignment="Center" />
                                 </Grid>
                             </Button>
                             <Button
-                                Name="AccountsSideBtn"
                                 Classes="SidebarBtn"
                                 Command="{Binding HandleSidebarBtnCommand}"
-                                CommandParameter="{x:Static enums:ESidebarType.Accounts}">
+                                CommandParameter="{x:Static enums:ESidebarType.Accounts}"
+                                Name="AccountsSideBtn">
                                 <Grid Classes="IconBtnWrapper" ColumnDefinitions="Auto, Auto">
                                     <TextBlock
-                                        Grid.Column="0"
-                                        VerticalAlignment="Center"
                                         Classes="FontAwesome"
-                                        Text="&#xf0c0;" />
+                                        Grid.Column="0"
+                                        Text="&#xf0c0;"
+                                        VerticalAlignment="Center" />
                                     <TextBlock
                                         Grid.Column="1"
-                                        VerticalAlignment="Center"
-                                        Text="{localization:Translate main.sidebar.accounts.label}" />
+                                        Text="{localization:Translate main.sidebar.accounts.label}"
+                                        VerticalAlignment="Center" />
                                 </Grid>
                             </Button>
                             <Button
-                                Name="SkinsSideBtn"
                                 Classes="SidebarBtn"
                                 Command="{Binding HandleSidebarBtnCommand}"
                                 CommandParameter="{x:Static enums:ESidebarType.Skins}"
-                                IsEnabled="{Binding Accounts.IsMojangAccount}">
+                                IsEnabled="{Binding Accounts.IsMojangAccount}"
+                                Name="SkinsSideBtn">
                                 <Grid Classes="IconBtnWrapper" ColumnDefinitions="Auto, Auto">
                                     <TextBlock
-                                        Grid.Column="0"
-                                        VerticalAlignment="Center"
                                         Classes="FontAwesome"
-                                        Text="&#xf553;" />
+                                        Grid.Column="0"
+                                        Text="&#xf553;"
+                                        VerticalAlignment="Center" />
                                     <TextBlock
                                         Grid.Column="1"
-                                        VerticalAlignment="Center"
-                                        Text="{localization:Translate main.sidebar.skins}" />
+                                        Text="{localization:Translate main.sidebar.skins}"
+                                        VerticalAlignment="Center" />
                                 </Grid>
                             </Button>
                             <Button
-                                Name="SettingsSideBtn"
                                 Classes="SidebarBtn"
                                 Command="{Binding HandleSidebarBtnCommand}"
-                                CommandParameter="{x:Static enums:ESidebarType.Settings}">
+                                CommandParameter="{x:Static enums:ESidebarType.Settings}"
+                                Name="SettingsSideBtn">
                                 <Grid Classes="IconBtnWrapper" ColumnDefinitions="Auto, Auto">
                                     <TextBlock
-                                        Grid.Column="0"
-                                        VerticalAlignment="Center"
                                         Classes="FontAwesome"
-                                        Text="&#xf013;" />
+                                        Grid.Column="0"
+                                        Text="&#xf013;"
+                                        VerticalAlignment="Center" />
                                     <TextBlock
                                         Grid.Column="1"
-                                        VerticalAlignment="Center"
-                                        Text="{localization:Translate main.sidebar.settings}" />
+                                        Text="{localization:Translate main.sidebar.settings}"
+                                        VerticalAlignment="Center" />
                                 </Grid>
                             </Button>
                             <Button
-                                Name="AboutSideBtn"
                                 Classes="SidebarBtn"
                                 Command="{Binding HandleSidebarBtnCommand}"
-                                CommandParameter="{x:Static enums:ESidebarType.About}">
+                                CommandParameter="{x:Static enums:ESidebarType.About}"
+                                Name="AboutSideBtn">
                                 <Grid Classes="IconBtnWrapper" ColumnDefinitions="Auto, Auto">
                                     <TextBlock
-                                        Grid.Column="0"
-                                        VerticalAlignment="Center"
                                         Classes="FontAwesome"
-                                        Text="&#xf02d;" />
+                                        Grid.Column="0"
+                                        Text="&#xf02d;"
+                                        VerticalAlignment="Center" />
                                     <TextBlock
                                         Grid.Column="1"
-                                        VerticalAlignment="Center"
-                                        Text="{localization:Translate main.sidebar.about}" />
+                                        Text="{localization:Translate main.sidebar.about}"
+                                        VerticalAlignment="Center" />
                                 </Grid>
                             </Button>
                         </StackPanel>
 
                         <!--  Account Info  -->
                         <Border
-                            Grid.Row="2"
-                            Height="75"
-                            HorizontalAlignment="Stretch"
                             Background="{DynamicResource base-100}"
                             BorderBrush="{DynamicResource border-two}"
                             BorderThickness="1"
-                            CornerRadius="8">
+                            CornerRadius="8"
+                            Grid.Row="2"
+                            Height="75"
+                            HorizontalAlignment="Stretch">
                             <Grid ColumnDefinitions="Auto, *">
                                 <!--  Avatar  -->
                                 <Image
-                                    Margin="10"
                                     HorizontalAlignment="Center"
-                                    VerticalAlignment="Center"
-                                    Source="{Binding Accounts.AccountAvatar.Value}" />
+                                    Margin="10"
+                                    Source="{Binding Accounts.AccountAvatar.Value}"
+                                    VerticalAlignment="Center" />
                                 <StackPanel
                                     Grid.Column="1"
                                     Margin="5"
@@ -203,9 +202,9 @@
 
                 <!--  Main Content  -->
                 <Border
-                    Grid.Column="1"
                     Background="{DynamicResource base-200}"
                     CornerRadius="0, 14, 14, 0"
+                    Grid.Column="1"
                     PointerPressed="DragStart_PointerPressed">
                     <Grid RowDefinitions="Auto, *">
                         <!--  Window Controls  -->
@@ -216,7 +215,7 @@
                             <Carousel SelectedIndex="{Binding CurrentPageIndex}">
                                 <Carousel.PageTransition>
                                     <CompositePageTransition>
-                                        <PageSlide Orientation="Vertical" Duration="0:00:00.200" />
+                                        <PageSlide Duration="0:00:00.200" Orientation="Vertical" />
                                     </CompositePageTransition>
                                 </Carousel.PageTransition>
                                 <Carousel.Items>
