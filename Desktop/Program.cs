@@ -83,7 +83,7 @@ internal static class Program
             FileSystemHelper.CompressFile(newPath, archivePath);
         }
 
-        string fallbackKeys = Path.Combine(keysDir, Guid.NewGuid().ToString());
+        string fallbackKeys = Path.Combine(keysDir, "fallback");
         KeysData keysData;
         if (!File.Exists(fallbackKeys))
         {
