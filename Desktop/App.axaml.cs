@@ -90,8 +90,8 @@ public partial class App : Application
                     return;
                 RequestedThemeVariant = theme switch
                 {
-                    EThemeType.LIGHT => ThemeVariant.Light,
-                    EThemeType.DARK => ThemeVariant.Dark,
+                    EThemeType.Light => ThemeVariant.Light,
+                    EThemeType.Dark => ThemeVariant.Dark,
                     _ => RequestedThemeVariant
                 };
             }

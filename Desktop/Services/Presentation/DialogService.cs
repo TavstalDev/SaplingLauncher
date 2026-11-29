@@ -21,6 +21,11 @@ public class DialogService : IDialogService
     private readonly IBitmapService _bitmapService;
     private Window? _mainWindow;
 
+    /// <summary>
+    ///     Initializes a new instance of the <see cref="DialogService" /> class.
+    /// </summary>
+    /// <param name="windowFactory">Factory used to create the dialog windows.</param>
+    /// <param name="bitmapService">Service used to load images shown in dialogs.</param>
     public DialogService(IWindowFactory windowFactory, IBitmapService bitmapService)
     {
         _windowFactory = windowFactory;

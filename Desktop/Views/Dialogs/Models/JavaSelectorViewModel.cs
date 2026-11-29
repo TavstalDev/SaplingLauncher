@@ -28,6 +28,11 @@ public partial class JavaSelectorViewModel : ObservableObject
         SelectedJavaVersion = null;
     }
 
+    /// <summary>
+    ///     Creates a new Java selector view model with the given services.
+    /// </summary>
+    /// <param name="launcherStore">The store that provides launcher settings.</param>
+    /// <param name="javaService">The service used to find Java installations.</param>
     public JavaSelectorViewModel(ILauncherStore launcherStore, IJavaService javaService)
     {
         Versions = [];

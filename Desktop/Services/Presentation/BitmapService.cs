@@ -23,18 +23,25 @@ public class BitmapService : IHostedService, IBitmapService
     private readonly ConcurrentDictionary<string, SemaphoreSlim> _locks = [];
     private readonly ConcurrentDictionary<string, int> _refCounts = [];
 
+    /// <summary>
+    ///     Initializes a new instance of the <see cref="BitmapService" /> class.
+    /// </summary>
+    /// <param name="logger">Logger used to record image loading diagnostics.</param>
+    /// <param name="httpClientFactory">Factory used to create clients for remote image requests.</param>
     public BitmapService(IBeaconLogger<BitmapService> logger, IHttpClientFactory httpClientFactory)
     {
         _logger = logger;
         _httpClient = httpClientFactory.CreateClient("default");
     }
 
+    /// <inheritdoc />
     public Task StartAsync(CancellationToken cancellationToken)
     {
         _logger.LogDebug("The service has started successfully.");
         return Task.CompletedTask;
     }
 
+    /// <inheritdoc />
     public Task StopAsync(CancellationToken cancellationToken)
     {
         _logger.LogDebug("Stopping the service...");

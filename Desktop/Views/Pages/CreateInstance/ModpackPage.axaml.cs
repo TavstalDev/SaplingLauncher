@@ -6,27 +6,36 @@ using Tavstal.SaplingLauncher.Desktop.Views.Models;
 
 namespace Tavstal.SaplingLauncher.Desktop.Views.Pages.CreateInstance;
 
+/// <summary>
+///     View for the modpack page.
+/// </summary>
 public partial class ModpackPage : UserControl
 {
     private bool _refreshing;
 
+    /// <summary>
+    ///     Creates a new instance of the page.
+    /// </summary>
     public ModpackPage()
     {
         InitializeComponent();
     }
 
+    /// <inheritdoc />
     protected override void OnLoaded(RoutedEventArgs e)
     {
         base.OnLoaded(e);
         ModpackList.AddHandler(ScrollViewer.ScrollChangedEvent, OnListScrolled);
     }
 
+    /// <inheritdoc />
     protected override void OnUnloaded(RoutedEventArgs e)
     {
         base.OnUnloaded(e);
         ModpackList.RemoveHandler(ScrollViewer.ScrollChangedEvent, OnListScrolled);
     }
 
+    /// <inheritdoc />
     protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
     {
         base.OnDetachedFromVisualTree(e);

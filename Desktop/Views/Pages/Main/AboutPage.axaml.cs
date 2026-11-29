@@ -5,10 +5,16 @@ using Tavstal.SaplingLauncher.Desktop.Views.Models;
 
 namespace Tavstal.SaplingLauncher.Desktop.Views.Pages.Main;
 
+/// <summary>
+///     View for the about page.
+/// </summary>
 public partial class AboutPage : UserControl
 {
     private Button _selectedAboutTabButton;
 
+    /// <summary>
+    ///     Creates a new instance of the page.
+    /// </summary>
     public AboutPage()
     {
         InitializeComponent();
@@ -17,17 +23,17 @@ public partial class AboutPage : UserControl
 
     private void AboutInfoBtn_OnClick(object? sender, RoutedEventArgs e)
     {
-        HandleAboutTabChange(EAboutTab.ABOUT);
+        HandleAboutTabChange(EAboutTab.About);
     }
 
     private void CreditsInfoBtn_OnClick(object? sender, RoutedEventArgs e)
     {
-        HandleAboutTabChange(EAboutTab.CREDITS);
+        HandleAboutTabChange(EAboutTab.Credits);
     }
 
     private void LicenseInfoBtn_OnClick(object? sender, RoutedEventArgs e)
     {
-        HandleAboutTabChange(EAboutTab.LICENSE);
+        HandleAboutTabChange(EAboutTab.License);
     }
 
     private void HandleAboutTabChange(EAboutTab tabType)
@@ -42,9 +48,9 @@ public partial class AboutPage : UserControl
         _selectedAboutTabButton.Classes.Remove("SettingsTabBtnActive");
         _selectedAboutTabButton = tabType switch
         {
-            EAboutTab.ABOUT => AboutInfoBtn,
-            EAboutTab.CREDITS => CreditsInfoBtn,
-            EAboutTab.LICENSE => LicenseInfoBtn,
+            EAboutTab.About => AboutInfoBtn,
+            EAboutTab.Credits => CreditsInfoBtn,
+            EAboutTab.License => LicenseInfoBtn,
             _ => _selectedAboutTabButton
         };
         _selectedAboutTabButton.Classes.Add("SettingsTabBtnActive");

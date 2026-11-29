@@ -6,10 +6,16 @@ using Tavstal.SaplingLauncher.Desktop.Views.Models;
 
 namespace Tavstal.SaplingLauncher.Desktop.Views.Pages.Main;
 
+/// <summary>
+///     View for the settings page.
+/// </summary>
 public partial class SettingsPage : UserControl
 {
     private Button _selectedSettingsTabButton;
 
+    /// <summary>
+    ///     Creates a new instance of the page.
+    /// </summary>
     public SettingsPage()
     {
         InitializeComponent();
@@ -29,22 +35,22 @@ public partial class SettingsPage : UserControl
 
     private void LauncherSettingsBtn_OnClick(object? sender, RoutedEventArgs e)
     {
-        HandleSettingsTabChange(ESettingsTab.LAUNCHER);
+        HandleSettingsTabChange(ESettingsTab.Launcher);
     }
 
     private void MinecraftSettingsBtn_OnClick(object? sender, RoutedEventArgs e)
     {
-        HandleSettingsTabChange(ESettingsTab.MINECRAFT);
+        HandleSettingsTabChange(ESettingsTab.Minecraft);
     }
 
     private void JavaSettingsBtn_OnClick(object? sender, RoutedEventArgs e)
     {
-        HandleSettingsTabChange(ESettingsTab.JAVA);
+        HandleSettingsTabChange(ESettingsTab.Java);
     }
 
     private void MiscSettingsBtn_OnClick(object? sender, RoutedEventArgs e)
     {
-        HandleSettingsTabChange(ESettingsTab.MISC);
+        HandleSettingsTabChange(ESettingsTab.Misc);
     }
 
     private void HandleSettingsTabChange(ESettingsTab tabType)
@@ -59,10 +65,10 @@ public partial class SettingsPage : UserControl
         _selectedSettingsTabButton.Classes.Remove("SettingsTabBtnActive");
         _selectedSettingsTabButton = tabType switch
         {
-            ESettingsTab.LAUNCHER => LauncherSettingsBtn,
-            ESettingsTab.MINECRAFT => MinecraftSettingsBtn,
-            ESettingsTab.JAVA => JavaSettingsBtn,
-            ESettingsTab.MISC => MiscSettingsBtn,
+            ESettingsTab.Launcher => LauncherSettingsBtn,
+            ESettingsTab.Minecraft => MinecraftSettingsBtn,
+            ESettingsTab.Java => JavaSettingsBtn,
+            ESettingsTab.Misc => MiscSettingsBtn,
             _ => _selectedSettingsTabButton
         };
         _selectedSettingsTabButton.Classes.Add("SettingsTabBtnActive");

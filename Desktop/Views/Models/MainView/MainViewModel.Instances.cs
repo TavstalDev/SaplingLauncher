@@ -36,10 +36,22 @@ public partial class MainViewModel_Instances : LauncherObservableObject
     private readonly IBeaconLogger _logger = null!;
     private readonly ITranslationService _translationService = null!;
 
+    /// <summary>
+    ///     Creates an empty view model for the XAML designer.
+    /// </summary>
     public MainViewModel_Instances()
     {
     }
 
+    /// <summary>
+    ///     Creates the instances view model with its services.
+    /// </summary>
+    /// <param name="launcherStore">The store that reads and saves launcher data.</param>
+    /// <param name="translationService">The service that translates text.</param>
+    /// <param name="eventService">The service that raises launcher events.</param>
+    /// <param name="instanceModelFactory">The factory that creates instance models.</param>
+    /// <param name="filePickerService">The service that opens file pickers.</param>
+    /// <param name="dialogService">The service that shows dialogs.</param>
     public MainViewModel_Instances(ILauncherStore launcherStore, ITranslationService translationService,
         IEventService eventService, IInstanceModelFactory instanceModelFactory,
         IFilePickerService filePickerService, IDialogService dialogService)
@@ -60,10 +72,14 @@ public partial class MainViewModel_Instances : LauncherObservableObject
         _eventService.OnInstanceRemoved += OnInstanceRemoved;
     }
 
+    /// <summary>
+    ///     Holds the instances grouped by their group name.
+    /// </summary>
     public ObservableCollection<InstanceGroup> InstanceGroups { get; } = [];
 
     [ObservableProperty] public partial bool HasInstances { get; set; }
 
+    /// <inheritdoc />
     protected override void Dispose(bool disposing)
     {
         base.Dispose(disposing);
@@ -103,6 +119,11 @@ public partial class MainViewModel_Instances : LauncherObservableObject
         }, TaskScheduler.Default);
     }
 
+    /// <summary>
+    ///     Loads the instances and groups them by their group name.
+    /// </summary>
+    /// <param name="cancellationToken">A token that can cancel the operation.</param>
+    /// <returns>A task that represents the operation.</returns>
     public async Task InitAsync(CancellationToken cancellationToken = default)
     {
         var instances = await _launcherStore.GetInstancesAsync(cancellationToken);
@@ -389,7 +410,7 @@ public partial class MainViewModel_Instances : LauncherObservableObject
         if (instance == null)
             return;
 
-        await _dialogService.ShowInstanceExportAsync(instance.getInstance(), EInstanceProvider.MODRINTH);
+        await _dialogService.ShowInstanceExportAsync(instance.getInstance(), EInstanceProvider.Modrinth);
     }
 
     [RelayCommand]
@@ -398,7 +419,7 @@ public partial class MainViewModel_Instances : LauncherObservableObject
         if (instance == null)
             return;
 
-        await _dialogService.ShowInstanceExportAsync(instance.getInstance(), EInstanceProvider.CURSE_FORGE);
+        await _dialogService.ShowInstanceExportAsync(instance.getInstance(), EInstanceProvider.CurseForge);
     }
 
     [RelayCommand]

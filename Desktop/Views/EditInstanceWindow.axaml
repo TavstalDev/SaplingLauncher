@@ -1,32 +1,32 @@
 <Window
-    x:Class="Tavstal.SaplingLauncher.Desktop.Views.EditInstanceWindow"
-    xmlns="https://github.com/avaloniaui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:enums="clr-namespace:Tavstal.SaplingLauncher.Desktop.Models.Enums"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:pages="clr-namespace:Tavstal.SaplingLauncher.Desktop.Views.Pages.EditInstance"
-    xmlns:templates="clr-namespace:Tavstal.SaplingLauncher.Desktop.Styles.Templates"
-    xmlns:vm="clr-namespace:Tavstal.SaplingLauncher.Desktop.Views.Models"
-    xmlns:localization="clr-namespace:Tavstal.SaplingLauncher.Desktop.Localization"
-    Title="{localization:Translate instance.edit.window}"
-    Width="900"
-    Height="500"
-    MinWidth="900"
-    MinHeight="500"
-    d:DesignHeight="500"
-    d:DesignWidth="900"
-    x:DataType="vm:EditInstanceViewModel"
     Background="Transparent"
     CanResize="True"
     CornerRadius="14"
     ExtendClientAreaToDecorationsHint="True"
+    Height="500"
+    MinHeight="500"
+    MinWidth="900"
     ShowInTaskbar="False"
+    Title="{localization:Translate instance.edit.window}"
     TransparencyLevelHint="Transparent"
     UseLayoutRounding="True"
+    Width="900"
     WindowDecorations="None"
     WindowStartupLocation="CenterScreen"
-    mc:Ignorable="d">
+    d:DesignHeight="500"
+    d:DesignWidth="900"
+    mc:Ignorable="d"
+    x:Class="Tavstal.SaplingLauncher.Desktop.Views.EditInstanceWindow"
+    x:DataType="vm:EditInstanceViewModel"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:enums="clr-namespace:Tavstal.SaplingLauncher.Desktop.Models.Enums"
+    xmlns:localization="clr-namespace:Tavstal.SaplingLauncher.Desktop.Localization"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:pages="clr-namespace:Tavstal.SaplingLauncher.Desktop.Views.Pages.EditInstance"
+    xmlns:templates="clr-namespace:Tavstal.SaplingLauncher.Desktop.Styles.Templates"
+    xmlns:vm="clr-namespace:Tavstal.SaplingLauncher.Desktop.Views.Models"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <Grid>
         <!--  Main Window Content  -->
         <Border
@@ -43,106 +43,106 @@
                 <Grid Grid.Row="1" RowDefinitions="Auto, *">
                     <!--  Title  -->
                     <WrapPanel
-                        Margin="25,0,25,0"
                         HorizontalAlignment="Left"
-                        ItemSpacing="10">
+                        ItemSpacing="10"
+                        Margin="25,0,25,0">
                         <TextBlock
-                            HorizontalAlignment="Left"
                             Classes="InstanceTitle"
+                            HorizontalAlignment="Left"
                             Text="{localization:Translate instance.edit.title}" />
                         <TextBlock
-                            HorizontalAlignment="Left"
                             Classes="InstanceTitle"
+                            HorizontalAlignment="Left"
                             Text="{Binding InstanceName}" />
                     </WrapPanel>
 
                     <Border
-                        Grid.Row="1"
                         BorderBrush="{DynamicResource border-two}"
-                        BorderThickness="0,1,0,0">
+                        BorderThickness="0,1,0,0"
+                        Grid.Row="1">
                         <Grid ColumnDefinitions="Auto, *">
 
                             <!--  Tab Buttons  -->
                             <Border
-                                Padding="0,10,10,10"
                                 BorderBrush="{DynamicResource border-two}"
-                                BorderThickness="0,0,1,0">
+                                BorderThickness="0,0,1,0"
+                                Padding="0,10,10,10">
                                 <ScrollViewer>
                                     <Grid
                                         Margin="25,0,15,0"
                                         RowDefinitions="Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto"
                                         RowSpacing="0">
                                         <Button
-                                            Name="LogsTabBtn"
-                                            HorizontalAlignment="Stretch"
                                             Classes="SettingsTabBtn SettingsTabBtnActive"
                                             Command="{Binding SwitchTabCommand}"
-                                            CommandParameter="{x:Static enums:EEditInstanceTab.LOGS}">
+                                            CommandParameter="{x:Static enums:EEditInstanceTab.Logs}"
+                                            HorizontalAlignment="Stretch"
+                                            Name="LogsTabBtn">
                                             <TextBlock Text="{localization:Translate instance.edit.tab.logs}" />
                                         </Button>
                                         <Button
-                                            Name="ModsTabBtn"
-                                            Grid.Row="1"
-                                            HorizontalAlignment="Stretch"
                                             Classes="SettingsTabBtn"
                                             Command="{Binding SwitchTabCommand}"
-                                            CommandParameter="{x:Static enums:EEditInstanceTab.MODS}"
-                                            IsVisible="{Binding !IsVanilla}">
+                                            CommandParameter="{x:Static enums:EEditInstanceTab.Mods}"
+                                            Grid.Row="1"
+                                            HorizontalAlignment="Stretch"
+                                            IsVisible="{Binding !IsVanilla}"
+                                            Name="ModsTabBtn">
                                             <TextBlock Text="{localization:Translate instance.edit.tab.mods}" />
                                         </Button>
                                         <Button
-                                            Name="ResourcePacksTabBtn"
-                                            Grid.Row="2"
-                                            HorizontalAlignment="Stretch"
                                             Classes="SettingsTabBtn"
                                             Command="{Binding SwitchTabCommand}"
-                                            CommandParameter="{x:Static enums:EEditInstanceTab.RESOURCE_PACKS}">
+                                            CommandParameter="{x:Static enums:EEditInstanceTab.ResourcePacks}"
+                                            Grid.Row="2"
+                                            HorizontalAlignment="Stretch"
+                                            Name="ResourcePacksTabBtn">
                                             <TextBlock Text="{localization:Translate instance.edit.tab.resourcePacks}" />
                                         </Button>
                                         <Button
-                                            Name="ShaderPacksTabBtn"
-                                            Grid.Row="3"
-                                            HorizontalAlignment="Stretch"
                                             Classes="SettingsTabBtn"
                                             Command="{Binding SwitchTabCommand}"
-                                            CommandParameter="{x:Static enums:EEditInstanceTab.SHADER_PACKS}"
-                                            IsVisible="{Binding !IsVanilla}">
+                                            CommandParameter="{x:Static enums:EEditInstanceTab.ShaderPacks}"
+                                            Grid.Row="3"
+                                            HorizontalAlignment="Stretch"
+                                            IsVisible="{Binding !IsVanilla}"
+                                            Name="ShaderPacksTabBtn">
                                             <TextBlock Text="{localization:Translate instance.edit.tab.shaderPacks}" />
                                         </Button>
                                         <Button
-                                            Name="WorldsTabBtn"
-                                            Grid.Row="4"
-                                            HorizontalAlignment="Stretch"
                                             Classes="SettingsTabBtn"
                                             Command="{Binding SwitchTabCommand}"
-                                            CommandParameter="{x:Static enums:EEditInstanceTab.WORLDS}">
+                                            CommandParameter="{x:Static enums:EEditInstanceTab.Worlds}"
+                                            Grid.Row="4"
+                                            HorizontalAlignment="Stretch"
+                                            Name="WorldsTabBtn">
                                             <TextBlock Text="{localization:Translate instance.edit.tab.worlds}" />
                                         </Button>
                                         <Button
-                                            Name="ServersTabBtn"
-                                            Grid.Row="5"
-                                            HorizontalAlignment="Stretch"
                                             Classes="SettingsTabBtn"
                                             Command="{Binding SwitchTabCommand}"
-                                            CommandParameter="{x:Static enums:EEditInstanceTab.SERVERS}">
+                                            CommandParameter="{x:Static enums:EEditInstanceTab.Servers}"
+                                            Grid.Row="5"
+                                            HorizontalAlignment="Stretch"
+                                            Name="ServersTabBtn">
                                             <TextBlock Text="{localization:Translate instance.edit.tab.servers}" />
                                         </Button>
                                         <Button
-                                            Name="ScreenshotsTabBtn"
-                                            Grid.Row="6"
-                                            HorizontalAlignment="Stretch"
                                             Classes="SettingsTabBtn"
                                             Command="{Binding SwitchTabCommand}"
-                                            CommandParameter="{x:Static enums:EEditInstanceTab.SCREENSHOTS}">
+                                            CommandParameter="{x:Static enums:EEditInstanceTab.Screenshots}"
+                                            Grid.Row="6"
+                                            HorizontalAlignment="Stretch"
+                                            Name="ScreenshotsTabBtn">
                                             <TextBlock Text="{localization:Translate instance.edit.tab.screenshots}" />
                                         </Button>
                                         <Button
-                                            Name="SettingsTabBtn"
-                                            Grid.Row="7"
-                                            HorizontalAlignment="Stretch"
                                             Classes="SettingsTabBtn"
                                             Command="{Binding SwitchTabCommand}"
-                                            CommandParameter="{x:Static enums:EEditInstanceTab.SETTINGS}">
+                                            CommandParameter="{x:Static enums:EEditInstanceTab.Settings}"
+                                            Grid.Row="7"
+                                            HorizontalAlignment="Stretch"
+                                            Name="SettingsTabBtn">
                                             <TextBlock Text="{localization:Translate instance.edit.tab.settings}" />
                                         </Button>
                                     </Grid>
@@ -156,7 +156,7 @@
                                 SelectedIndex="{Binding EditInstanceTab}">
                                 <Carousel.PageTransition>
                                     <CompositePageTransition>
-                                        <PageSlide Orientation="Vertical" Duration="0:00:00.200" />
+                                        <PageSlide Duration="0:00:00.200" Orientation="Vertical" />
                                     </CompositePageTransition>
                                 </Carousel.PageTransition>
                                 <Carousel.Items>

@@ -30,14 +30,27 @@ public partial class ExportViewModel : LauncherObservableObject
     private readonly ModrinthPackageService _modrinthPackageService = null!;
     private readonly ITranslationService _translationService = null!;
 
+    /// <summary>
+    ///     Creates a new export view model for the designer.
+    /// </summary>
     public ExportViewModel()
     {
-        Provider = EInstanceProvider.MODRINTH;
+        Provider = EInstanceProvider.Modrinth;
         InstanceName = "Design Instance";
         InstanceVersion = "1.21.1";
         InstanceSummary = "Design-time instance";
     }
 
+    /// <summary>
+    ///     Creates a new export view model for the given instance.
+    /// </summary>
+    /// <param name="instance">The instance to export, or null in design mode.</param>
+    /// <param name="provider">The provider that defines the export format.</param>
+    /// <param name="translationService">The service used to translate text.</param>
+    /// <param name="modrinthPackageService">The service used to export Modrinth packages.</param>
+    /// <param name="curseForgePackageService">The service used to export CurseForge packages.</param>
+    /// <param name="dialogService">The service used to show alerts.</param>
+    /// <param name="filePickerService">The service used to choose the target folder.</param>
     public ExportViewModel(Instance? instance, EInstanceProvider provider,
         ITranslationService translationService, ModrinthPackageService modrinthPackageService,
         CurseForgePackageService curseForgePackageService, IDialogService dialogService,
@@ -107,10 +120,16 @@ public partial class ExportViewModel : LauncherObservableObject
 
     [ObservableProperty] public partial string InstanceSummary { get; set; } = null!;
 
+    /// <summary>
+    ///     The files and folders that the user can select for export.
+    /// </summary>
     public ObservableCollection<ObservableFileNode> Items { get; } = [];
 
     #region Interactions
 
+    /// <summary>
+    ///     Interaction that asks the view to close the window.
+    /// </summary>
     public Interaction<Unit, Unit> CloseWindowInteraction { get; } = new();
 
     #endregion
@@ -197,7 +216,7 @@ public partial class ExportViewModel : LauncherObservableObject
         string exportPath;
         switch (Provider)
         {
-            case EInstanceProvider.CURSE_FORGE:
+            case EInstanceProvider.CurseForge:
             {
                 exportPath = Path.Combine(directoryResult, $"{InstanceName}-{InstanceVersion}.zip");
                 break;
@@ -222,7 +241,7 @@ public partial class ExportViewModel : LauncherObservableObject
         var selectedFiles = ObservableFileNode.ToFileNodes([.. Items]);
         switch (Provider)
         {
-            case EInstanceProvider.CURSE_FORGE:
+            case EInstanceProvider.CurseForge:
             {
                 if (await _curseForgePackageService.ExportAsync(Instance, selectedFiles, exportPath, InstanceVersion,
                         InstanceSummary))
@@ -237,7 +256,7 @@ public partial class ExportViewModel : LauncherObservableObject
 
                 break;
             }
-            case EInstanceProvider.MODRINTH:
+            case EInstanceProvider.Modrinth:
             {
                 if (await _modrinthPackageService.ExportAsync(Instance, selectedFiles, exportPath, InstanceVersion,
                         InstanceSummary))

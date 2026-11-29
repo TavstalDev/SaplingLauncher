@@ -125,7 +125,7 @@ public partial class CreateInstanceViewModel_Modpack : LauncherObservableObject
     ///     Gets or sets the selected modpack platform.
     /// </summary>
     [ObservableProperty]
-    public partial EPlatformType SelectedPlatform { get; set; } = EPlatformType.MODRINTH;
+    public partial EPlatformType SelectedPlatform { get; set; } = EPlatformType.Modrinth;
 
     /// <summary>
     ///     Gets or sets a value that indicates whether the list can reload when a filter changes.
@@ -197,10 +197,10 @@ public partial class CreateInstanceViewModel_Modpack : LauncherObservableObject
     /// </summary>
     public List<EPlatformType> AvailablePlatforms =>
     [
-        EPlatformType.MODRINTH,
-        EPlatformType.CURSE_FORGE,
-        EPlatformType.TECHNIC,
-        EPlatformType.FTB
+        EPlatformType.Modrinth,
+        EPlatformType.CurseForge,
+        EPlatformType.Technic,
+        EPlatformType.Ftb
     ];
 
     /// <summary>

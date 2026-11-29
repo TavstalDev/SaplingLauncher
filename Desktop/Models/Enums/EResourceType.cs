@@ -9,15 +9,15 @@ public enum EResourceType
     /// <summary>
     ///     A resource pack containing textures, models or other client-side asset overrides.
     /// </summary>
-    RESOURCE_PACK = 0,
+    ResourcePack = 0,
 
     /// <summary>
     ///     A mod that alters game logic, adds features or changes behavior (typically loaded by a mod loader).
     /// </summary>
-    MOD = 1,
+    Mod = 1,
 
     /// <summary>
     ///     A shader pack that modifies the rendering pipeline to change lighting, shadows and visual effects.
     /// </summary>
-    SHADER_PACK = 2
+    ShaderPack = 2
 }

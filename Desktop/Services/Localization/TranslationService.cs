@@ -16,6 +16,10 @@ namespace Tavstal.SaplingLauncher.Desktop.Services.Localization;
 /// <inheritdoc cref="ITranslationService" />
 public class TranslationService : ITranslationService, IHostedService
 {
+    /// <summary>
+    ///     Handles a change of the active language.
+    /// </summary>
+    /// <param name="newLanguage">The code of the new active language.</param>
     public delegate void LanguageChangedHandler(string newLanguage);
 
     private readonly IHttpService _httpService;
@@ -41,6 +45,7 @@ public class TranslationService : ITranslationService, IHostedService
         TranslationHelper.Current = this;
     }
 
+    /// <inheritdoc />
     public Task StartAsync(CancellationToken cancellationToken)
     {
         LoadDefaultTranslations();
@@ -48,6 +53,7 @@ public class TranslationService : ITranslationService, IHostedService
         return Task.CompletedTask;
     }
 
+    /// <inheritdoc />
     public Task StopAsync(CancellationToken cancellationToken)
     {
         _logger.LogDebug("Stopping the service...");
@@ -145,6 +151,9 @@ public class TranslationService : ITranslationService, IHostedService
         }
     }
 
+    /// <summary>
+    ///     Occurs when the active language changes.
+    /// </summary>
     public static event LanguageChangedHandler? LanguageChanged;
 
     private void LoadDefaultTranslations()

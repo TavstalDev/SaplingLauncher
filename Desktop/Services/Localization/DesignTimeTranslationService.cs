@@ -9,20 +9,24 @@ using YamlDotNet.RepresentationModel;
 
 namespace Tavstal.SaplingLauncher.Desktop.Services.Localization;
 
+/// <inheritdoc cref="ITranslationService" />
 public class DesignTimeTranslationService : ITranslationService
 {
     private static readonly Lazy<Dictionary<string, string>> Translations = new(LoadTranslations);
 
+    /// <inheritdoc />
     public Task ChangeLanguageAsync(string language, CancellationToken cancellationToken = default)
     {
         return Task.CompletedTask;
     }
 
+    /// <inheritdoc />
     public string Translate(string key)
     {
         return Translations.Value.GetValueOrDefault(key, key);
     }
 
+    /// <inheritdoc />
     public string Translate(string key, params object[]? args)
     {
         var translation = Translate(key);

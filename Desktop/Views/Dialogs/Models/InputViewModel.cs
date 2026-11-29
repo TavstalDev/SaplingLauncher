@@ -20,11 +20,18 @@ public partial class InputViewModel : ObservableObject
         Title = "Design Time Title";
     }
 
+    /// <summary>
+    ///     Creates a new input view model with the given title.
+    /// </summary>
+    /// <param name="title">The title of the input dialog.</param>
     public InputViewModel(string title)
     {
         Title = title;
     }
 
+    /// <summary>
+    ///     Interaction that asks the view to close the dialog.
+    /// </summary>
     public Interaction<string?, Unit> CloseWindowInteraction { get; } = new();
 
     /// <summary>

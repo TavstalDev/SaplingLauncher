@@ -8,10 +8,10 @@ public enum EThemeType
     /// <summary>
     ///     Represents the light theme.
     /// </summary>
-    LIGHT = 0,
+    Light = 0,
 
     /// <summary>
     ///     Represents the dark theme.
     /// </summary>
-    DARK = 1
+    Dark = 1
 }

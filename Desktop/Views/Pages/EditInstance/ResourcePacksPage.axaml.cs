@@ -4,8 +4,14 @@ using Tavstal.SaplingLauncher.Desktop.Views.Models;
 
 namespace Tavstal.SaplingLauncher.Desktop.Views.Pages.EditInstance;
 
+/// <summary>
+///     View for the instance resource packs page.
+/// </summary>
 public partial class ResourcePacksPage : UserControl
 {
+    /// <summary>
+    ///     Creates a new instance of the page.
+    /// </summary>
     public ResourcePacksPage()
     {
         InitializeComponent();

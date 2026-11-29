@@ -6,15 +6,22 @@ using Tavstal.SaplingLauncher.Desktop.Views.Models;
 
 namespace Tavstal.SaplingLauncher.Desktop.Views.Pages.EditInstance;
 
+/// <summary>
+///     View for the instance screenshots page.
+/// </summary>
 public partial class ScreenshotsPage : UserControl
 {
     private EditInstanceViewModel? _subscribedVm;
 
+    /// <summary>
+    ///     Creates a new instance of the page.
+    /// </summary>
     public ScreenshotsPage()
     {
         InitializeComponent();
     }
 
+    /// <inheritdoc />
     protected override void OnDataContextChanged(EventArgs e)
     {
         base.OnDataContextChanged(e);

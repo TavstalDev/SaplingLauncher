@@ -30,6 +30,9 @@ using Tavstal.SaplingLauncher.Desktop.Views.Models;
 
 namespace Tavstal.SaplingLauncher.Desktop.Views;
 
+/// <summary>
+///     Window shown when the app starts.
+/// </summary>
 public partial class StartupWindow : LauncherWindow<StartupViewModel>, ILauncherProgress
 {
     private readonly IEventService _eventService = null!;
@@ -43,11 +46,30 @@ public partial class StartupWindow : LauncherWindow<StartupViewModel>, ILauncher
     private readonly IValidationService _validationService = null!;
     private readonly IWindowFactory _windowFactory = null!;
 
+    /// <summary>
+    ///     Creates a new instance of the <see cref="StartupWindow" /> class for the designer.
+    /// </summary>
     public StartupWindow()
     {
         InitializeComponent();
     }
 
+    /// <summary>
+    ///     Creates a new instance of the <see cref="StartupWindow" /> class with the given services.
+    /// </summary>
+    /// <param name="viewModel">The view model that controls the window.</param>
+    /// <param name="logger">The logger used to report startup errors.</param>
+    /// <param name="translationService">The service used to translate status text.</param>
+    /// <param name="launcherStore">The store that provides launcher settings.</param>
+    /// <param name="validationService">The service used to check launcher data.</param>
+    /// <param name="javaService">The service used to find Java installations.</param>
+    /// <param name="eventService">The service used to raise theme changes.</param>
+    /// <param name="screenService">The service that tracks the screen size.</param>
+    /// <param name="windowFactory">The factory used to create the main window.</param>
+    /// <param name="updateService">The service used to check and apply updates.</param>
+    /// <param name="topLevelProvider">The provider that tracks the active top-level window.</param>
+    /// <param name="dialogService">The service used to show dialogs.</param>
+    /// <param name="bitmapService">The service used to load bitmaps.</param>
     [RequiresUnreferencedCode("May be affected by trimming due to use of reflection for service resolution.")]
     public StartupWindow(StartupViewModel viewModel, IBeaconLogger<StartupWindow> logger,
         ITranslationService translationService,

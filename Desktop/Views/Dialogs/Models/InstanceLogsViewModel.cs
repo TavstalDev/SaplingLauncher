@@ -26,12 +26,23 @@ public partial class InstanceLogsViewModel : LauncherObservableObject
     private readonly ILauncherStore _launcherStore = null!;
     private readonly IBeaconLogger _logger = null!;
 
+    /// <summary>
+    ///     Creates a new instance logs view model for the designer.
+    /// </summary>
     public InstanceLogsViewModel()
     {
         _instanceId = string.Empty;
         InstanceName = "Design Instance";
     }
 
+    /// <summary>
+    ///     Creates a new instance logs view model for the given instance.
+    /// </summary>
+    /// <param name="instanceId">The ID of the instance whose logs are shown.</param>
+    /// <param name="logger">The logger used to report errors.</param>
+    /// <param name="launcherStore">The store that provides instance data.</param>
+    /// <param name="eventService">The service that provides log messages.</param>
+    /// <param name="filePickerService">The service used to copy logs to the clipboard.</param>
     public InstanceLogsViewModel(string instanceId, IBeaconLogger<InstanceLogsViewModel> logger,
         ILauncherStore launcherStore, IEventService eventService, IFilePickerService filePickerService)
     {
@@ -84,6 +95,7 @@ public partial class InstanceLogsViewModel : LauncherObservableObject
         Dispatcher.UIThread.Invoke(async () => await LogsScrollToEnd.Handle(Unit.Default));
     }
 
+    /// <inheritdoc />
     protected override void Dispose(bool disposing)
     {
         base.Dispose(disposing);
@@ -122,7 +134,13 @@ public partial class InstanceLogsViewModel : LauncherObservableObject
 
     #region Interactions
 
+    /// <summary>
+    ///     Interaction that asks the view to close the window.
+    /// </summary>
     public Interaction<Unit, Unit> CloseWindowInteraction { get; } = new();
+    /// <summary>
+    ///     Interaction that asks the view to scroll the logs to the end.
+    /// </summary>
     public Interaction<Unit, Unit> LogsScrollToEnd { get; } = new();
 
     #endregion
@@ -133,6 +151,9 @@ public partial class InstanceLogsViewModel : LauncherObservableObject
 
     [ObservableProperty] public partial string? GameDirectory { get; set; }
 
+    /// <summary>
+    ///     The log lines shown in the window.
+    /// </summary>
     public ObservableCollection<string> Logs { get; set; } = [];
 
     #endregion

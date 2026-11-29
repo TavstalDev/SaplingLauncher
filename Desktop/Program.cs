@@ -36,6 +36,9 @@ using Velopack;
 
 namespace Tavstal.SaplingLauncher.Desktop;
 
+/// <summary>
+///     Starts the app and sets up its services.
+/// </summary>
 internal static class Program
 {
     private const string MutexName = "Global\\SaplingLauncher_5C0F1C0A-2258-4DD5-B454-0ED8FFF9E5A8";
@@ -203,6 +206,10 @@ internal static class Program
         }
     }
 
+    /// <summary>
+    ///     Gets the folder where the app keeps its files.
+    /// </summary>
+    /// <returns>The path of the application folder.</returns>
     public static string GetApplicationDir()
     {
         switch (OSHelper.GetOperatingSystem())

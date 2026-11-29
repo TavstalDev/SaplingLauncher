@@ -8,10 +8,10 @@ public enum EInstanceProvider
     /// <summary>
     ///     The Modrinth instance provider.
     /// </summary>
-    MODRINTH = 0,
+    Modrinth = 0,
 
     /// <summary>
     ///     The CurseForge instance provider.
     /// </summary>
-    CURSE_FORGE = 1
+    CurseForge = 1
 }

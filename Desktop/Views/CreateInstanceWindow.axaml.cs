@@ -79,17 +79,17 @@ public partial class CreateInstanceWindow : LauncherWindow<CreateInstanceViewMod
         _selectedTabBtn.Classes.Remove("SettingsTabBtnActive");
         switch (tab)
         {
-            case ECreateInstanceTab.CUSTOM:
+            case ECreateInstanceTab.Custom:
             {
                 _selectedTabBtn = CustomTabBtn;
                 break;
             }
-            case ECreateInstanceTab.MODPACK:
+            case ECreateInstanceTab.Modpack:
             {
                 _selectedTabBtn = ModpackTabBtn;
                 break;
             }
-            case ECreateInstanceTab.IMPORT:
+            case ECreateInstanceTab.Import:
             {
                 _selectedTabBtn = ImportTabBtn;
                 break;

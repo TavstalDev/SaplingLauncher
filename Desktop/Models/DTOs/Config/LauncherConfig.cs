@@ -19,7 +19,7 @@ public class LauncherConfig
         UpdateInterval = 24; // Default to 24 hours
         NextUpdateCheck = DateTime.MinValue; // Default to never checked
         Language = "en"; // Default language
-        Theme = EThemeType.DARK; // Default theme type
+        Theme = EThemeType.Dark; // Default theme type
         var workingDir = Directory.GetCurrentDirectory();
         AssetsDirectoryPath = Path.Combine(workingDir, "assets");
         CacheDirectoryPath = Path.Combine(workingDir, "cache");
@@ -42,7 +42,7 @@ public class LauncherConfig
         UpdateInterval = 24; // Default to 24 hours
         NextUpdateCheck = DateTime.MinValue; // Default to never checked
         Language = "en"; // Default language
-        Theme = EThemeType.DARK; // Default theme type
+        Theme = EThemeType.Dark; // Default theme type
         AssetsDirectoryPath = Path.Combine(workingDir, "assets");
         CacheDirectoryPath = Path.Combine(workingDir, "cache");
         IconsDirectoryPath = Path.Combine(workingDir, "icons");

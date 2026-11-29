@@ -29,11 +29,22 @@ public partial class IconSelectorViewModel : LauncherObservableObject
     private readonly IBeaconLogger _logger = null!;
     private readonly ITranslationService _translationService = null!;
 
+    /// <summary>
+    ///     Creates a new icon selector view model for the designer.
+    /// </summary>
     public IconSelectorViewModel()
     {
         SelectedIcon = null;
     }
 
+    /// <summary>
+    ///     Creates a new icon selector view model with the given services.
+    /// </summary>
+    /// <param name="logger">The logger used to report errors.</param>
+    /// <param name="translationService">The service used to translate text.</param>
+    /// <param name="launcherStore">The store that provides launcher settings.</param>
+    /// <param name="bitmapService">The service used to load icons.</param>
+    /// <param name="filePickerService">The service used to choose icon files.</param>
     public IconSelectorViewModel(IBeaconLogger<IconSelectorViewModel> logger, ITranslationService translationService,
         ILauncherStore launcherStore, IBitmapService bitmapService, IFilePickerService filePickerService)
     {
@@ -51,10 +62,14 @@ public partial class IconSelectorViewModel : LauncherObservableObject
 
     #region Interaction
 
+    /// <summary>
+    ///     Interaction that asks the view to close the window and returns the selected icon path.
+    /// </summary>
     public Interaction<string?, Unit> CloseWindowInteraction { get; } = new();
 
     #endregion
 
+    /// <inheritdoc />
     protected override void Dispose(bool disposing)
     {
         base.Dispose(disposing);
@@ -88,8 +103,14 @@ public partial class IconSelectorViewModel : LauncherObservableObject
     [NotifyPropertyChangedFor(nameof(HasSelectedIcon))]
     public partial IconDataModel? SelectedIcon { get; set; }
 
+    /// <summary>
+    ///     The icons that the user can choose from.
+    /// </summary>
     public ObservableCollection<IconDataModel> Icons { get; } = [];
 
+    /// <summary>
+    ///     Gets a value indicating whether an icon is selected.
+    /// </summary>
     public bool HasSelectedIcon => SelectedIcon != null;
 
     #endregion

@@ -104,7 +104,7 @@ public partial class CreateInstanceViewModel : LauncherObservableObject, ILaunch
     /// <summary>
     ///     Gets or sets the selected tab.
     /// </summary>
-    [ObservableProperty] public partial ECreateInstanceTab SelectedTab { get; set; } = ECreateInstanceTab.CUSTOM;
+    [ObservableProperty] public partial ECreateInstanceTab SelectedTab { get; set; } = ECreateInstanceTab.Custom;
 
     /// <inheritdoc />
     protected override void Dispose(bool disposing)

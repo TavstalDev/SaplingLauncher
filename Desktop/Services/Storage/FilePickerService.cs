@@ -14,6 +14,10 @@ public class FilePickerService : IFilePickerService
 {
     private readonly ITopLevelProvider _topLevelProvider;
 
+    /// <summary>
+    ///     Initializes a new instance of the <see cref="FilePickerService" /> class.
+    /// </summary>
+    /// <param name="topLevelProvider">Provider used to reach the active window and its services.</param>
     public FilePickerService(ITopLevelProvider topLevelProvider)
     {
         _topLevelProvider = topLevelProvider;

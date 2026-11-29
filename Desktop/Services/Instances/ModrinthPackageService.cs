@@ -233,11 +233,11 @@ public class ModrinthPackageService : IPackageService
                     var fileName = Path.GetFileName(finalPath);
                     var directory = Path.GetDirectoryName(finalPath);
 
-                    var resourceType = EResourceType.RESOURCE_PACK;
+                    var resourceType = EResourceType.ResourcePack;
                     if (path.StartsWith("mods"))
-                        resourceType = EResourceType.MOD;
+                        resourceType = EResourceType.Mod;
                     else if (path.StartsWith("shader"))
-                        resourceType = EResourceType.SHADER_PACK;
+                        resourceType = EResourceType.ShaderPack;
 
                     resources.Add(new InstanceResource
                     {
@@ -247,7 +247,7 @@ public class ModrinthPackageService : IPackageService
                         Path = path,
                         Url = url,
                         Type = resourceType,
-                        Platform = EPlatformType.MODRINTH,
+                        Platform = EPlatformType.Modrinth,
                         FileSize = long.Parse(jsonNode["fileSize"]?.ToString() ?? "0"),
                         Sha1 = jsonNode["hashes"]?["sha1"]?.ToString() ?? string.Empty,
                         Sha512 = jsonNode["hashes"]?["sha512"]?.ToString() ?? string.Empty,
@@ -342,7 +342,7 @@ public class ModrinthPackageService : IPackageService
 
             foreach (var resource in resources)
             {
-                if (resource.Platform != EPlatformType.MODRINTH)
+                if (resource.Platform != EPlatformType.Modrinth)
                     continue;
 
                 // Remove the resource file node from localNodes to avoid copying it to overrides

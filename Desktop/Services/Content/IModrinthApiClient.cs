@@ -101,5 +101,13 @@ public interface IModrinthApiClient
     /// </returns>
     Task<Version[]> GetVersionsAsync(List<string> ids, CancellationToken cancellationToken = default);
 
+    /// <summary>
+    ///     Gets a Modrinth version by its identifier.
+    /// </summary>
+    /// <param name="id">The version identifier.</param>
+    /// <param name="cancellationToken">Cancellation token observed during the request.</param>
+    /// <returns>
+    ///     A task that resolves to the version if found; otherwise, <see langword="null" />.
+    /// </returns>
     Task<Version?> GetVersionAsync(string id, CancellationToken cancellationToken = default);
 }

@@ -5,15 +5,22 @@ using Tavstal.SaplingLauncher.Desktop.Views.Models;
 
 namespace Tavstal.SaplingLauncher.Desktop.Views.Pages.EditInstance;
 
+/// <summary>
+///     View for the instance logs page.
+/// </summary>
 public partial class LogsPage : UserControl
 {
     private EditInstanceViewModel? _subscribedVm;
 
+    /// <summary>
+    ///     Creates a new instance of the page.
+    /// </summary>
     public LogsPage()
     {
         InitializeComponent();
     }
 
+    /// <inheritdoc />
     protected override void OnDataContextChanged(EventArgs e)
     {
         base.OnDataContextChanged(e);

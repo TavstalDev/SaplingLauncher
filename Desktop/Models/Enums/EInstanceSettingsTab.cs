@@ -8,25 +8,25 @@ public enum EInstanceSettingsTab
     /// <summary>
     ///     Java-related settings (memory, JVM args, Java path, permaGen, etc.).
     /// </summary>
-    JAVA = 0,
+    Java = 0,
 
     /// <summary>
     ///     Game-specific settings (window size, start maximized, close behavior, game options).
     /// </summary>
-    GAME = 1,
+    Game = 1,
 
     /// <summary>
     ///     Custom command settings (pre-launch, wrapper, post-exit commands).
     /// </summary>
-    CUSTOM_COMMAND = 2,
+    CustomCommand = 2,
 
     /// <summary>
     ///     Environment variables and related configuration for the instance.
     /// </summary>
-    ENVIRONMENT = 3,
+    Environment = 3,
 
     /// <summary>
     ///     Miscellaneous settings (native libraries, performance toggles, preferences).
     /// </summary>
-    MISC = 4
+    Misc = 4
 }

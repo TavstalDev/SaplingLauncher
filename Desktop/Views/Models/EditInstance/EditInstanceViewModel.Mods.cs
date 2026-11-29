@@ -217,7 +217,7 @@ public partial class EditInstanceViewModel_Mods : LauncherObservableObject
                         .Replace(".jar", "");
                     var size = new FileInfo(mod).Length;
 
-                    var instanceResource = instanceResources.FirstOrDefault(x => x.Type == EResourceType.MOD &&
+                    var instanceResource = instanceResources.FirstOrDefault(x => x.Type == EResourceType.Mod &&
                         x.Path.EndsWith(fileName, StringComparison.OrdinalIgnoreCase));
 
                     var icon = new BitmapEntry(null, null);
@@ -239,7 +239,7 @@ public partial class EditInstanceViewModel_Mods : LauncherObservableObject
                         FileSize = size,
                         FilePath = mod,
                         IsInstalled = true,
-                        Type = instanceResource?.Type ?? EResourceType.MOD,
+                        Type = instanceResource?.Type ?? EResourceType.Mod,
                         Platform = instanceResource?.Platform,
                         ProjectId = instanceResource?.ProjectId,
                         SelectedVersionId = instanceResource?.VersionId
@@ -277,7 +277,7 @@ public partial class EditInstanceViewModel_Mods : LauncherObservableObject
         var instance = _instance.getInstance();
         var resources = await instance.GetInstanceResourcesAsync();
         var targetResource =
-            resources?.FirstOrDefault(x => x.Name == mod.Name && x.Type == EResourceType.MOD);
+            resources?.FirstOrDefault(x => x.Name == mod.Name && x.Type == EResourceType.Mod);
         if (targetResource != null && resources != null)
         {
             resources.Remove(targetResource);
@@ -290,11 +290,11 @@ public partial class EditInstanceViewModel_Mods : LauncherObservableObject
     [RelayCommand]
     private async Task Download()
     {
-        var result = await _dialogService.ShowResourceDownloaderAsync(_instance.getInstance(), EResourceType.MOD);
+        var result = await _dialogService.ShowResourceDownloaderAsync(_instance.getInstance(), EResourceType.Mod);
         if (result == null)
             return;
         if (result.Value)
-            OnResourcesUpdated?.Invoke(this, EResourceType.MOD);
+            OnResourcesUpdated?.Invoke(this, EResourceType.Mod);
     }
 
     [RelayCommand]

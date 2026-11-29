@@ -1,32 +1,32 @@
 <Window
-    x:Class="Tavstal.SaplingLauncher.Desktop.Views.CreateInstanceWindow"
-    xmlns="https://github.com/avaloniaui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:enums="clr-namespace:Tavstal.SaplingLauncher.Desktop.Models.Enums"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:pages="clr-namespace:Tavstal.SaplingLauncher.Desktop.Views.Pages.CreateInstance"
-    xmlns:templates="clr-namespace:Tavstal.SaplingLauncher.Desktop.Styles.Templates"
-    xmlns:vm="clr-namespace:Tavstal.SaplingLauncher.Desktop.Views.Models"
-    xmlns:localization="clr-namespace:Tavstal.SaplingLauncher.Desktop.Localization"
-    Title="{localization:Translate instance.create.title}"
-    Width="900"
-    Height="550"
-    MinWidth="900"
-    MinHeight="550"
-    d:DesignHeight="550"
-    d:DesignWidth="900"
-    x:DataType="vm:CreateInstanceViewModel"
     Background="Transparent"
     CanResize="True"
     CornerRadius="14"
     ExtendClientAreaToDecorationsHint="True"
+    Height="550"
+    MinHeight="550"
+    MinWidth="900"
     ShowInTaskbar="False"
+    Title="{localization:Translate instance.create.title}"
     TransparencyLevelHint="Transparent"
     UseLayoutRounding="True"
+    Width="900"
     WindowDecorations="None"
     WindowStartupLocation="CenterScreen"
-    mc:Ignorable="d">
+    d:DesignHeight="550"
+    d:DesignWidth="900"
+    mc:Ignorable="d"
+    x:Class="Tavstal.SaplingLauncher.Desktop.Views.CreateInstanceWindow"
+    x:DataType="vm:CreateInstanceViewModel"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:enums="clr-namespace:Tavstal.SaplingLauncher.Desktop.Models.Enums"
+    xmlns:localization="clr-namespace:Tavstal.SaplingLauncher.Desktop.Localization"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:pages="clr-namespace:Tavstal.SaplingLauncher.Desktop.Views.Pages.CreateInstance"
+    xmlns:templates="clr-namespace:Tavstal.SaplingLauncher.Desktop.Styles.Templates"
+    xmlns:vm="clr-namespace:Tavstal.SaplingLauncher.Desktop.Views.Models"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <Grid>
         <!--  Main window body  -->
@@ -44,29 +44,29 @@
                 <Grid Grid.Row="1" RowDefinitions="Auto, *">
                     <!--  Tab Buttons  -->
                     <Border
+                        Classes="SettingsTabBorder"
                         Grid.Row="0"
-                        Margin="25,0,25,0"
-                        Classes="SettingsTabBorder">
+                        Margin="25,0,25,0">
                         <WrapPanel Classes="SettingsTabWrapper">
                             <Button
-                                Name="CustomTabBtn"
                                 Classes="SettingsTabBtn SettingsTabBtnActive"
                                 Command="{Binding HandleTabBtnCommand}"
-                                CommandParameter="{x:Static enums:ECreateInstanceTab.CUSTOM}">
+                                CommandParameter="{x:Static enums:ECreateInstanceTab.Custom}"
+                                Name="CustomTabBtn">
                                 <TextBlock Text="{localization:Translate instance.create.tab.custom}" />
                             </Button>
                             <Button
-                                Name="ModpackTabBtn"
                                 Classes="SettingsTabBtn"
                                 Command="{Binding HandleTabBtnCommand}"
-                                CommandParameter="{x:Static enums:ECreateInstanceTab.MODPACK}">
+                                CommandParameter="{x:Static enums:ECreateInstanceTab.Modpack}"
+                                Name="ModpackTabBtn">
                                 <TextBlock Text="{localization:Translate instance.create.tab.modpacks}" />
                             </Button>
                             <Button
-                                Name="ImportTabBtn"
                                 Classes="SettingsTabBtn"
                                 Command="{Binding HandleTabBtnCommand}"
-                                CommandParameter="{x:Static enums:ECreateInstanceTab.IMPORT}">
+                                CommandParameter="{x:Static enums:ECreateInstanceTab.Import}"
+                                Name="ImportTabBtn">
                                 <TextBlock Text="{localization:Translate instance.create.tab.import}" />
                             </Button>
                         </WrapPanel>
@@ -79,7 +79,7 @@
                         SelectedIndex="{Binding SelectedTab}">
                         <Carousel.PageTransition>
                             <CompositePageTransition>
-                                <PageSlide Orientation="Vertical" Duration="0:00:00.200" />
+                                <PageSlide Duration="0:00:00.200" Orientation="Vertical" />
                             </CompositePageTransition>
                         </Carousel.PageTransition>
                         <Carousel.Items>

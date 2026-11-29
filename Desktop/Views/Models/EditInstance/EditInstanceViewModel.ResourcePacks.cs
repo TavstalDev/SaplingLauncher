@@ -247,7 +247,7 @@ public partial class EditInstanceViewModel_ResourcePacks : LauncherObservableObj
 
 
                     var instanceResource = instanceResources.FirstOrDefault(x =>
-                        x.Type == EResourceType.RESOURCE_PACK &&
+                        x.Type == EResourceType.ResourcePack &&
                         x.Path.EndsWith(fileName, StringComparison.OrdinalIgnoreCase));
                     var newResourcePack = new ResourceBaseModel
                     {
@@ -257,7 +257,7 @@ public partial class EditInstanceViewModel_ResourcePacks : LauncherObservableObj
                         FileSize = size,
                         FilePath = resource,
                         IsInstalled = true,
-                        Type = instanceResource?.Type ?? EResourceType.RESOURCE_PACK,
+                        Type = instanceResource?.Type ?? EResourceType.ResourcePack,
                         Platform = instanceResource?.Platform,
                         ProjectId = instanceResource?.ProjectId,
                         SelectedVersionId = instanceResource?.VersionId
@@ -298,7 +298,7 @@ public partial class EditInstanceViewModel_ResourcePacks : LauncherObservableObj
         var instance = _instance.getInstance();
         var resources = await instance.GetInstanceResourcesAsync();
         var targetResource =
-            resources?.FirstOrDefault(x => x.Name == resourcePack.Name && x.Type == EResourceType.RESOURCE_PACK);
+            resources?.FirstOrDefault(x => x.Name == resourcePack.Name && x.Type == EResourceType.ResourcePack);
         if (targetResource != null && resources != null)
         {
             resources.Remove(targetResource);
@@ -312,11 +312,11 @@ public partial class EditInstanceViewModel_ResourcePacks : LauncherObservableObj
     private async Task Download()
     {
         var result =
-            await _dialogService.ShowResourceDownloaderAsync(_instance.getInstance(), EResourceType.RESOURCE_PACK);
+            await _dialogService.ShowResourceDownloaderAsync(_instance.getInstance(), EResourceType.ResourcePack);
         if (result == null)
             return;
         if (result.Value)
-            OnResourcesUpdated?.Invoke(this, EResourceType.RESOURCE_PACK);
+            OnResourcesUpdated?.Invoke(this, EResourceType.ResourcePack);
     }
 
     [RelayCommand]

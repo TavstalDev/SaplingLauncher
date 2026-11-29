@@ -64,6 +64,14 @@ public interface IMetaCacheService
     /// </returns>
     Task<Version[]> GetVersionsAsync(List<string> ids, CancellationToken cancellationToken = default);
 
+    /// <summary>
+    ///     Gets a cached Modrinth version by ID, fetching from the API if not cached or expired.
+    /// </summary>
+    /// <param name="id">The Modrinth version ID.</param>
+    /// <param name="cancellationToken">Cancellation token observed during the request.</param>
+    /// <returns>
+    ///     A task that resolves to the <see cref="Version" /> if found; otherwise, <see langword="null" />.
+    /// </returns>
     Task<Version?> GetVersionAsync(string id, CancellationToken cancellationToken = default);
 
     /// <summary>

@@ -217,7 +217,7 @@ public partial class EditInstanceViewModel_ShaderPacks : LauncherObservableObjec
                         .Replace(".zip", "");
                     var size = new FileInfo(pack).Length;
 
-                    var instanceResource = instanceResources.FirstOrDefault(x => x.Type == EResourceType.SHADER_PACK &&
+                    var instanceResource = instanceResources.FirstOrDefault(x => x.Type == EResourceType.ShaderPack &&
                         x.Path.EndsWith(fileName, StringComparison.OrdinalIgnoreCase));
 
                     var icon = new BitmapEntry(null, null);
@@ -243,7 +243,7 @@ public partial class EditInstanceViewModel_ShaderPacks : LauncherObservableObjec
                         FileSize = size,
                         FilePath = pack,
                         IsInstalled = true,
-                        Type = instanceResource?.Type ?? EResourceType.SHADER_PACK,
+                        Type = instanceResource?.Type ?? EResourceType.ShaderPack,
                         Platform = instanceResource?.Platform,
                         ProjectId = instanceResource?.ProjectId,
                         SelectedVersionId = instanceResource?.VersionId
@@ -281,7 +281,7 @@ public partial class EditInstanceViewModel_ShaderPacks : LauncherObservableObjec
         var instance = _instance.getInstance();
         var resources = await instance.GetInstanceResourcesAsync();
         var targetResource =
-            resources?.FirstOrDefault(x => x.Name == shader.Name && x.Type == EResourceType.SHADER_PACK);
+            resources?.FirstOrDefault(x => x.Name == shader.Name && x.Type == EResourceType.ShaderPack);
         if (targetResource != null && resources != null)
         {
             resources.Remove(targetResource);
@@ -295,11 +295,11 @@ public partial class EditInstanceViewModel_ShaderPacks : LauncherObservableObjec
     private async Task Download()
     {
         var result =
-            await _dialogService.ShowResourceDownloaderAsync(_instance.getInstance(), EResourceType.SHADER_PACK);
+            await _dialogService.ShowResourceDownloaderAsync(_instance.getInstance(), EResourceType.ShaderPack);
         if (result == null)
             return;
         if (result.Value)
-            OnResourcesUpdated?.Invoke(this, EResourceType.SHADER_PACK);
+            OnResourcesUpdated?.Invoke(this, EResourceType.ShaderPack);
     }
 
     [RelayCommand]

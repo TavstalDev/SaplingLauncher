@@ -64,6 +64,7 @@ public class MetaCacheService : IMetaCacheService, IHostedService
         _metaCachePath = Path.Combine(updateService.IsPortable() ? Directory.GetCurrentDirectory() : Program.GetApplicationDir(), "meta.json");
     }
 
+    /// <inheritdoc />
     public async Task StartAsync(CancellationToken cancellationToken)
     {
         try
@@ -94,6 +95,7 @@ public class MetaCacheService : IMetaCacheService, IHostedService
         }
     }
 
+    /// <inheritdoc />
     public Task StopAsync(CancellationToken cancellationToken)
     {
         _logger.LogDebug("Stopping the service...");
@@ -385,6 +387,7 @@ public class MetaCacheService : IMetaCacheService, IHostedService
         }
     }
 
+    /// <inheritdoc />
     public async Task<Version?> GetVersionAsync(string id, CancellationToken cancellationToken = default)
     {
         try

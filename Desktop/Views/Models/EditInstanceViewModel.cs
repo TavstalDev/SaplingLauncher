@@ -45,8 +45,19 @@ public partial class EditInstanceViewModel : LauncherObservableObject
     private readonly IBeaconLogger _logger = null!;
     private readonly IScreenService _screenService = null!;
 
+    /// <summary>
+    ///     Occurs when the logs view should scroll to the newest line.
+    /// </summary>
     public event EventHandler? OnScrollLogsToEndRequested;
+
+    /// <summary>
+    ///     Occurs when the user asks to rename a screenshot.
+    /// </summary>
     public event EventHandler? OnScreenshotRenameRequested;
+
+    /// <summary>
+    ///     Occurs when the user asks to rename a world.
+    /// </summary>
     public event EventHandler? OnWorldRenameRequested;
 
     /// <summary>
@@ -116,19 +127,62 @@ public partial class EditInstanceViewModel : LauncherObservableObject
         });
     }
 
+    /// <summary>
+    ///     Manages the mods of the instance.
+    /// </summary>
     public EditInstanceViewModel_Mods Mods { get; }
+
+    /// <summary>
+    ///     Manages the resource packs of the instance.
+    /// </summary>
     public EditInstanceViewModel_ResourcePacks ResourcePacks { get; }
+
+    /// <summary>
+    ///     Manages the screenshots of the instance.
+    /// </summary>
     public EditInstanceViewModel_Screenshots Screenshots { get; }
+
+    /// <summary>
+    ///     Manages the servers of the instance.
+    /// </summary>
     public EditInstanceViewModel_Servers Servers { get; }
+
+    /// <summary>
+    ///     Manages the settings of the instance.
+    /// </summary>
     public EditInstanceViewModel_Settings Settings { get; }
+
+    /// <summary>
+    ///     Manages the shader packs of the instance.
+    /// </summary>
     public EditInstanceViewModel_ShaderPacks ShaderPacks { get; }
+
+    /// <summary>
+    ///     Manages the worlds of the instance.
+    /// </summary>
     public EditInstanceViewModel_Worlds Worlds { get; }
 
+    /// <summary>
+    ///     Gets a value that indicates whether the launcher runs on Linux.
+    /// </summary>
     public bool IsLinux => OSHelper.GetOperatingSystem() == EOperatingSystem.LINUX;
+
+    /// <summary>
+    ///     Gets the width of the screen.
+    /// </summary>
     public int ScreenWidth => Design.IsDesignMode ? 950 : _screenService.ScreenSize.Width;
+
+    /// <summary>
+    ///     Gets the height of the screen.
+    /// </summary>
     public int ScreenHeight => Design.IsDesignMode ? 600 : _screenService.ScreenSize.Height;
+
+    /// <summary>
+    ///     Holds the accounts that can play this instance.
+    /// </summary>
     public List<AccountModel> Accounts { get; private set; } = null!;
 
+    /// <inheritdoc />
     protected override void Dispose(bool disposing)
     {
         base.Dispose(disposing);
@@ -211,17 +265,17 @@ public partial class EditInstanceViewModel : LauncherObservableObject
         {
             switch (type)
             {
-                case EResourceType.RESOURCE_PACK:
+                case EResourceType.ResourcePack:
                 {
                     await ResourcePacks.RefreshResourcePacksAsync();
                     break;
                 }
-                case EResourceType.MOD:
+                case EResourceType.Mod:
                 {
                     await Mods.RefreshModsAsync();
                     break;
                 }
-                case EResourceType.SHADER_PACK:
+                case EResourceType.ShaderPack:
                 {
                     await ShaderPacks.RefreshShaderPacksAsync();
                     break;
@@ -232,7 +286,14 @@ public partial class EditInstanceViewModel : LauncherObservableObject
 
     #region Interactions
 
+    /// <summary>
+    ///     Asks the view to close the window.
+    /// </summary>
     public Interaction<Unit, Unit> CloseWindowInteraction { get; } = new();
+
+    /// <summary>
+    ///     Asks the view to switch to another tab.
+    /// </summary>
     public Interaction<EEditInstanceTab, Unit> TabSwitchInteraction { get; } = new();
 
     #endregion
@@ -249,6 +310,9 @@ public partial class EditInstanceViewModel : LauncherObservableObject
 
     [ObservableProperty] public partial bool IsVanilla { get; set; }
 
+    /// <summary>
+    ///     Holds the log lines for this instance.
+    /// </summary>
     public ObservableCollection<string> Logs { get; set; } = [];
 
     #endregion

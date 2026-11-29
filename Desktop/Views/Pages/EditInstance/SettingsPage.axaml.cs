@@ -7,10 +7,16 @@ using Tavstal.SaplingLauncher.Desktop.Views.Models;
 
 namespace Tavstal.SaplingLauncher.Desktop.Views.Pages.EditInstance;
 
+/// <summary>
+///     View for the instance settings page.
+/// </summary>
 public partial class SettingsPage : UserControl
 {
     private Button _selectedSettingsTab;
 
+    /// <summary>
+    ///     Creates a new instance of the page.
+    /// </summary>
     public SettingsPage()
     {
         InitializeComponent();
@@ -68,27 +74,27 @@ public partial class SettingsPage : UserControl
 
     private void JavaSettingsBtn_OnClick(object? sender, RoutedEventArgs e)
     {
-        HandleSettingsTabSwitch(EInstanceSettingsTab.JAVA);
+        HandleSettingsTabSwitch(EInstanceSettingsTab.Java);
     }
 
     private void GameSettingsBtn_OnClick(object? sender, RoutedEventArgs e)
     {
-        HandleSettingsTabSwitch(EInstanceSettingsTab.GAME);
+        HandleSettingsTabSwitch(EInstanceSettingsTab.Game);
     }
 
     private void CustomCommandSettingsBtn_OnClick(object? sender, RoutedEventArgs e)
     {
-        HandleSettingsTabSwitch(EInstanceSettingsTab.CUSTOM_COMMAND);
+        HandleSettingsTabSwitch(EInstanceSettingsTab.CustomCommand);
     }
 
     private void EnvironmentSettingsBtn_OnClick(object? sender, RoutedEventArgs e)
     {
-        HandleSettingsTabSwitch(EInstanceSettingsTab.ENVIRONMENT);
+        HandleSettingsTabSwitch(EInstanceSettingsTab.Environment);
     }
 
     private void MiscSettingsBtn_OnClick(object? sender, RoutedEventArgs e)
     {
-        HandleSettingsTabSwitch(EInstanceSettingsTab.MISC);
+        HandleSettingsTabSwitch(EInstanceSettingsTab.Misc);
     }
 
     private void HandleSettingsTabSwitch(EInstanceSettingsTab tab)
@@ -104,11 +110,11 @@ public partial class SettingsPage : UserControl
 
         _selectedSettingsTab = tab switch
         {
-            EInstanceSettingsTab.JAVA => JavaSettingsBtn,
-            EInstanceSettingsTab.GAME => GameSettingsBtn,
-            EInstanceSettingsTab.CUSTOM_COMMAND => CustomCommandSettingsBtn,
-            EInstanceSettingsTab.ENVIRONMENT => EnvironmentSettingsBtn,
-            EInstanceSettingsTab.MISC => MiscSettingsBtn,
+            EInstanceSettingsTab.Java => JavaSettingsBtn,
+            EInstanceSettingsTab.Game => GameSettingsBtn,
+            EInstanceSettingsTab.CustomCommand => CustomCommandSettingsBtn,
+            EInstanceSettingsTab.Environment => EnvironmentSettingsBtn,
+            EInstanceSettingsTab.Misc => MiscSettingsBtn,
             _ => _selectedSettingsTab
         };
 

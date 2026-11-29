@@ -32,6 +32,18 @@ public class ValidationService : IValidationService
     private readonly IScreenService _screenService;
     private readonly ISkinService _skinService;
 
+    /// <summary>
+    ///     Initializes a new instance of the <see cref="ValidationService" /> class.
+    /// </summary>
+    /// <param name="logger">Logger used to record validation failures.</param>
+    /// <param name="encryptionService">Service used to read encrypted account tokens.</param>
+    /// <param name="launcherStore">Store used to read and save launcher data.</param>
+    /// <param name="manifestService">Service used to check and download manifests.</param>
+    /// <param name="microsoftAuthService">Service used to refresh Microsoft logins.</param>
+    /// <param name="skinService">Service used to refresh cached skins and capes.</param>
+    /// <param name="screenService">Service used to read the current screen resolution.</param>
+    /// <param name="httpClientFactory">Factory used to fetch cache data from the web.</param>
+    /// <param name="beaconConfiguration">Configuration with limits for parallel downloads.</param>
     public ValidationService(IBeaconLogger<ValidationService> logger, IEncryptionService encryptionService,
         ILauncherStore launcherStore,
         IManifestService manifestService, IMicrosoftAuthService microsoftAuthService, ISkinService skinService,

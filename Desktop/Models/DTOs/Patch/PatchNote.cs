@@ -70,12 +70,21 @@ public class PatchNote
         set => Url = value;
     }
 
+    /// <summary>
+    ///     Gets or sets the author of the patch note.
+    /// </summary>
     [JsonPropertyName("author")]
     public PatchAuthor Author { get; set; }
 
+    /// <summary>
+    ///     Gets or sets whether this patch note is for a pre-release.
+    /// </summary>
     [JsonPropertyName("prerelease")]
     public bool Prerelease { get; set; }
 
+    /// <summary>
+    ///     Gets or sets when the patch note was created.
+    /// </summary>
     [JsonPropertyName("created_at")]
     public DateTime CreatedAt { get; set; }
 }

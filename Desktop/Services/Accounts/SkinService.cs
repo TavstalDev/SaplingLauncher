@@ -22,6 +22,11 @@ public class SkinService : ISkinService
     private readonly IHttpClientFactory _httpClientFactory;
     private readonly IBeaconLogger<SkinService> _logger;
 
+    /// <summary>
+    ///     Initializes a new instance of the <see cref="SkinService" /> class.
+    /// </summary>
+    /// <param name="logger">Logger used to record skin and cape download failures.</param>
+    /// <param name="httpClientFactory">Factory used to create clients for skin and cape requests.</param>
     public SkinService(IBeaconLogger<SkinService> logger, IHttpClientFactory httpClientFactory)
     {
         _logger = logger;

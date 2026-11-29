@@ -215,6 +215,11 @@ public partial class InstanceModel : ObservableObject, ILauncherProgress, IDispo
         _watcher.Created += OnLogFileChanged;
     }
 
+    /// <summary>
+    ///     Starts the game and follows its log file.
+    /// </summary>
+    /// <param name="serverAddress">The server to join after the game starts, if any.</param>
+    /// <returns>A task that finishes when the launch steps are done.</returns>
     public async Task LaunchAsync(string? serverAddress = null)
     {
         _lastReadPosition = 0;
@@ -596,36 +601,42 @@ public partial class InstanceModel : ObservableObject, ILauncherProgress, IDispo
     private CancellationTokenSource _cancellationTokenSource = new();
     private ProgressWindow? _installWindow;
 
+    /// <inheritdoc />
     public void Report(double progress)
     {
         EnsureWindowExists();
         _installWindow?.Report(progress);
     }
 
+    /// <inheritdoc />
     public void Report(double progress, string fileName, bool downloading = true)
     {
         EnsureWindowExists();
         _installWindow?.Report(progress, fileName, downloading);
     }
 
+    /// <inheritdoc />
     public void Report(EProgressKind kind, double progress)
     {
         EnsureWindowExists();
         _installWindow?.Report(kind, progress);
     }
 
+    /// <inheritdoc />
     public void ReportExpectedTask(int? count)
     {
         EnsureWindowExists();
         _installWindow?.ReportExpectedTask(count);
     }
 
+    /// <inheritdoc />
     public void ReportTaskCompleted()
     {
         EnsureWindowExists();
         _installWindow?.ReportTaskCompleted();
     }
 
+    /// <inheritdoc />
     public void Report(string key)
     {
         Dispatcher.UIThread.Post(() =>
@@ -635,17 +646,20 @@ public partial class InstanceModel : ObservableObject, ILauncherProgress, IDispo
         });
     }
 
+    /// <inheritdoc />
     public void Report(double progress, string key, params object[]? args)
     {
         EnsureWindowExists();
         _installWindow?.Report(progress, key, args);
     }
 
+    /// <inheritdoc />
     public void OpenReporter()
     {
         EnsureWindowExists();
     }
 
+    /// <inheritdoc />
     public void CloseReporter()
     {
         _installWindow?.Close();

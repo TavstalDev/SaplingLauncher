@@ -6,8 +6,14 @@ using Avalonia.Interactivity;
 
 namespace Tavstal.SaplingLauncher.Desktop.Views.Pages.Main;
 
+/// <summary>
+///     View for the play page.
+/// </summary>
 public partial class PlayPage : UserControl
 {
+    /// <summary>
+    ///     Creates a new instance of the page.
+    /// </summary>
     public PlayPage()
     {
         InitializeComponent();

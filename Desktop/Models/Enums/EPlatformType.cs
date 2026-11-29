@@ -8,20 +8,20 @@ public enum EPlatformType
     /// <summary>
     ///     Represents the Modrinth platform.
     /// </summary>
-    MODRINTH = 0,
+    Modrinth = 0,
 
     /// <summary>
     ///     Represents the CurseForge platform.
     /// </summary>
-    CURSE_FORGE = 1,
+    CurseForge = 1,
 
     /// <summary>
     ///     Represents the Technic platform.
     /// </summary>
-    TECHNIC = 2,
+    Technic = 2,
 
     /// <summary>
     ///     Represents the FTB (Feed The Beast) platform.
     /// </summary>
-    FTB = 3
+    Ftb = 3
 }

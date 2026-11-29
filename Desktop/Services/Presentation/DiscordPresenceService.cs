@@ -13,6 +13,10 @@ public class DiscordPresenceService : IDiscordPresenceService
     private readonly IBeaconLogger<DiscordPresenceService> _logger;
     private readonly DiscordRpcClient? _rpcClient;
 
+    /// <summary>
+    ///     Initializes a new instance of the <see cref="DiscordPresenceService" /> class.
+    /// </summary>
+    /// <param name="logger">Logger used to record Discord presence errors.</param>
     public DiscordPresenceService(IBeaconLogger<DiscordPresenceService> logger)
     {
         _logger = logger;

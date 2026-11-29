@@ -94,12 +94,12 @@ public partial class MainViewModel : LauncherObservableObject
     /// <summary>
     ///     Gets or sets the selected tab on the "About" page.
     /// </summary>
-    [ObservableProperty] public partial EAboutTab CurrentAboutTab { get; set; } = EAboutTab.ABOUT;
+    [ObservableProperty] public partial EAboutTab CurrentAboutTab { get; set; } = EAboutTab.About;
 
     /// <summary>
     ///     Gets or sets the selected tab on the settings page.
     /// </summary>
-    [ObservableProperty] public partial ESettingsTab CurrentSettingsTab { get; set; } = ESettingsTab.LAUNCHER;
+    [ObservableProperty] public partial ESettingsTab CurrentSettingsTab { get; set; } = ESettingsTab.Launcher;
 
     /// <summary>
     ///     Gets or sets a value that indicates whether patch notes are available.

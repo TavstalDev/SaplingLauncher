@@ -242,7 +242,7 @@ public class CurseForgePackageService : IPackageService
             List<string> modList = [];
             foreach (var resource in resources)
             {
-                if (resource.Platform != EPlatformType.CURSE_FORGE)
+                if (resource.Platform != EPlatformType.CurseForge)
                     continue;
 
                 // Remove the resource file node from localNodes to avoid copying it to overrides

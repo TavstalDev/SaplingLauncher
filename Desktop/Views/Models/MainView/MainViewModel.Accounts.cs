@@ -46,6 +46,9 @@ public partial class MainViewModel_Accounts : LauncherObservableObject
     private readonly IMojangSkinService _mojangSkinService = null!;
     private readonly ITranslationService _translationService = null!;
 
+    /// <summary>
+    ///     Creates a view model for the XAML designer.
+    /// </summary>
     public MainViewModel_Accounts()
     {
         if (!Design.IsDesignMode)
@@ -54,6 +57,18 @@ public partial class MainViewModel_Accounts : LauncherObservableObject
             ImageHelper.LoadDesignTime("avares://SaplingLauncher/Assets/Images/Placeholders/steve_head.png");
     }
 
+    /// <summary>
+    ///     Creates the accounts view model with its services.
+    /// </summary>
+    /// <param name="launcherStore">The store that reads and saves launcher data.</param>
+    /// <param name="translationService">The service that translates text.</param>
+    /// <param name="microsoftAuthService">The Microsoft sign-in service.</param>
+    /// <param name="mojangSkinService">The service that fetches skins and capes.</param>
+    /// <param name="bitmapService">The service that loads and releases images.</param>
+    /// <param name="eventService">The service that raises launcher events.</param>
+    /// <param name="encryptionService">The service that encrypts and decrypts data.</param>
+    /// <param name="dialogService">The service that shows dialogs.</param>
+    /// <param name="filePickerService">The service that opens file pickers.</param>
     public MainViewModel_Accounts(ILauncherStore launcherStore, ITranslationService translationService,
         IMicrosoftAuthService microsoftAuthService, IMojangSkinService mojangSkinService, IBitmapService bitmapService,
         IEventService eventService, IEncryptionService encryptionService, IDialogService dialogService,
@@ -98,17 +113,31 @@ public partial class MainViewModel_Accounts : LauncherObservableObject
     [NotifyPropertyChangedFor(nameof(IsMojangAccount))]
     public partial AccountModel? SelectedAccount { get; set; }
 
+    /// <summary>
+    ///     Holds the skins of the selected account.
+    /// </summary>
     public ObservableCollection<SkinDataModel> Skins { get; } = [];
+
+    /// <summary>
+    ///     Holds the capes of the selected account.
+    /// </summary>
     public ObservableCollection<CapeDataModel> Capes { get; } = [];
 
+    /// <summary>
+    ///     Gets the name shown for the selected account, or a guest name.
+    /// </summary>
     public string AccountName => SelectedAccount != null
         ? SelectedAccount.DisplayName
         : Design.IsDesignMode
             ? "Guest"
             : _translationService.Translate("main.sidebar.accounts.guest");
 
+    /// <summary>
+    ///     Gets a value that indicates whether the selected account has a Microsoft profile.
+    /// </summary>
     public bool IsMojangAccount => SelectedAccount is { Type: EAccountType.MICROSOFT };
 
+    /// <inheritdoc />
     protected override void Dispose(bool disposing)
     {
         base.Dispose(disposing);
@@ -123,6 +152,11 @@ public partial class MainViewModel_Accounts : LauncherObservableObject
         Capes.Clear();
     }
 
+    /// <summary>
+    ///     Loads the account data and shows the selected account.
+    /// </summary>
+    /// <param name="accountData">The account data to load.</param>
+    /// <returns>A task that represents the operation.</returns>
     public Task InitAsync(AccountData accountData)
     {
         AccountData = new AccountDataModel(accountData, _encryptionService);

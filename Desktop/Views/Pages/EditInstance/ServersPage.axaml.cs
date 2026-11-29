@@ -4,8 +4,14 @@ using Tavstal.SaplingLauncher.Desktop.Views.Models;
 
 namespace Tavstal.SaplingLauncher.Desktop.Views.Pages.EditInstance;
 
+/// <summary>
+///     View for the instance servers page.
+/// </summary>
 public partial class ServersPage : UserControl
 {
+    /// <summary>
+    ///     Creates a new instance of the page.
+    /// </summary>
     public ServersPage()
     {
         InitializeComponent();

@@ -108,14 +108,14 @@ public partial class EditInstanceWindow : LauncherWindow<EditInstanceViewModel>
 
         _selectedInstanceTab = tab switch
         {
-            EEditInstanceTab.LOGS => LogsTabBtn,
-            EEditInstanceTab.MODS => ModsTabBtn,
-            EEditInstanceTab.RESOURCE_PACKS => ResourcePacksTabBtn,
-            EEditInstanceTab.SHADER_PACKS => ShaderPacksTabBtn,
-            EEditInstanceTab.WORLDS => WorldsTabBtn,
-            EEditInstanceTab.SERVERS => ServersTabBtn,
-            EEditInstanceTab.SCREENSHOTS => ScreenshotsTabBtn,
-            EEditInstanceTab.SETTINGS => SettingsTabBtn,
+            EEditInstanceTab.Logs => LogsTabBtn,
+            EEditInstanceTab.Mods => ModsTabBtn,
+            EEditInstanceTab.ResourcePacks => ResourcePacksTabBtn,
+            EEditInstanceTab.ShaderPacks => ShaderPacksTabBtn,
+            EEditInstanceTab.Worlds => WorldsTabBtn,
+            EEditInstanceTab.Servers => ServersTabBtn,
+            EEditInstanceTab.Screenshots => ScreenshotsTabBtn,
+            EEditInstanceTab.Settings => SettingsTabBtn,
             _ => _selectedInstanceTab
         };
 

@@ -20,8 +20,7 @@ public abstract class LauncherWindow<TViewModel> : ReactiveWindow<TViewModel> wh
     private readonly IBitmapService? _bitmapService;
 
     /// <summary>
-    ///     Initializes a new instance of the <see cref="LauncherWindow{TViewModel}" /> class and subscribes to the
-    ///     <see cref="Window.Closed" /> event.
+    ///     Creates the window and sets its default icon.
     /// </summary>
     protected LauncherWindow()
     {
@@ -29,9 +28,9 @@ public abstract class LauncherWindow<TViewModel> : ReactiveWindow<TViewModel> wh
     }
 
     /// <summary>
-    ///     Initializes a new instance of the <see cref="LauncherWindow{TViewModel}" /> class and subscribes to the
-    ///     <see cref="Window.Closed" /> event.
+    ///     Creates the window with image support and cleans up when it closes.
     /// </summary>
+    /// <param name="bitmapService">The service that loads window images.</param>
     protected LauncherWindow(IBitmapService bitmapService)
     {
         _bitmapService = bitmapService;

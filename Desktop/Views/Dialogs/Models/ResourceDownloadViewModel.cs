@@ -54,7 +54,7 @@ public partial class ResourceDownloadViewModel : LauncherObservableObject
     public ResourceDownloadViewModel()
     {
         _instance = null;
-        _resourceType = EResourceType.MOD;
+        _resourceType = EResourceType.Mod;
         IsMod = false;
         ModLoader = EMinecraftKind.FABRIC;
         ModLoaderIndex = (int)ModLoader;
@@ -87,7 +87,7 @@ public partial class ResourceDownloadViewModel : LauncherObservableObject
         _metaCacheService = metaCacheService;
         _bitmapService = bitmapService;
         _dialogService = dialogService;
-        IsMod = resourceType == EResourceType.MOD;
+        IsMod = resourceType == EResourceType.Mod;
         ModLoader = _instance?.Kind ?? EMinecraftKind.FABRIC;
         ModLoaderIndex = (int)ModLoader;
 
@@ -168,10 +168,10 @@ public partial class ResourceDownloadViewModel : LauncherObservableObject
     /// </summary>
     public List<EPlatformType> AvailablePlatforms =>
     [
-        EPlatformType.MODRINTH,
-        EPlatformType.CURSE_FORGE,
-        EPlatformType.TECHNIC,
-        EPlatformType.FTB
+        EPlatformType.Modrinth,
+        EPlatformType.CurseForge,
+        EPlatformType.Technic,
+        EPlatformType.Ftb
     ];
 
     /// <summary>
@@ -278,19 +278,19 @@ public partial class ResourceDownloadViewModel : LauncherObservableObject
             SearchResponse? response = null;
             switch (_resourceType)
             {
-                case EResourceType.RESOURCE_PACK:
+                case EResourceType.ResourcePack:
                 {
                     response = await _metaCacheService.SearchResourcePacksAsync(SearchQuery, version, categories,
                         resetSearch ? 0 : Resources.Count, cancellationToken);
                     break;
                 }
-                case EResourceType.MOD:
+                case EResourceType.Mod:
                 {
                     response = await _metaCacheService.SearchModsAsync(SearchQuery, version, categories,
                         resetSearch ? 0 : Resources.Count, cancellationToken);
                     break;
                 }
-                case EResourceType.SHADER_PACK:
+                case EResourceType.ShaderPack:
                 {
                     response = await _metaCacheService.SearchShaderPacksAsync(SearchQuery, version, categories,
                         resetSearch ? 0 : Resources.Count, cancellationToken);
@@ -448,7 +448,7 @@ public partial class ResourceDownloadViewModel : LauncherObservableObject
     /// <summary>
     ///     Gets or sets the platform used for downloads.
     /// </summary>
-    [ObservableProperty] public partial EPlatformType SelectedPlatform { get; set; } = EPlatformType.MODRINTH;
+    [ObservableProperty] public partial EPlatformType SelectedPlatform { get; set; } = EPlatformType.Modrinth;
 
     /// <summary>
     ///     Gets or sets the resource selected in the list.

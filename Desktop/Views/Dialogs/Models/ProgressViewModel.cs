@@ -15,11 +15,18 @@ public partial class ProgressViewModel : ObservableObject
 {
     private readonly CancellationTokenSource? _cancellationTokenSource;
 
+    /// <summary>
+    ///     Creates a new progress view model for the designer.
+    /// </summary>
     public ProgressViewModel()
     {
         _cancellationTokenSource = null;
     }
 
+    /// <summary>
+    ///     Creates a new progress view model with an optional cancellation source.
+    /// </summary>
+    /// <param name="cancellationTokenSource">The source used to cancel the operation, if cancellation is allowed.</param>
     public ProgressViewModel(CancellationTokenSource? cancellationTokenSource = null)
     {
         _cancellationTokenSource = cancellationTokenSource;

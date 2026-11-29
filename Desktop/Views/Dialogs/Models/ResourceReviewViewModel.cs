@@ -31,11 +31,26 @@ public partial class ResourceReviewViewModel : LauncherObservableObject
     private readonly EResourceType _resourceType;
     private readonly ITranslationService _translationService = null!;
 
+    /// <summary>
+    ///     Creates a new resource review view model for the designer.
+    /// </summary>
     public ResourceReviewViewModel()
     {
         Resources = [];
     }
 
+    /// <summary>
+    ///     Creates a new resource review view model for the given instance.
+    /// </summary>
+    /// <param name="instance">The instance that receives the resources.</param>
+    /// <param name="type">The type of resources to review.</param>
+    /// <param name="resources">The resources shown for review.</param>
+    /// <param name="progressReporter">The reporter used to show download progress.</param>
+    /// <param name="httpService">The service used to download resources.</param>
+    /// <param name="translationService">The service used to translate text.</param>
+    /// <param name="launcherStore">The store that saves instance resources.</param>
+    /// <param name="metaCacheService">The cache that provides resource icons.</param>
+    /// <param name="dialogService">The service used to show alerts.</param>
     public ResourceReviewViewModel(Instance instance, EResourceType type, List<ResourceDownloadModel> resources,
         ILauncherProgress progressReporter, IHttpService httpService, ITranslationService translationService,
         ILauncherStore launcherStore, IMetaCacheService metaCacheService, IDialogService dialogService)
@@ -63,7 +78,7 @@ public partial class ResourceReviewViewModel : LauncherObservableObject
                     ProjectId = "",
                     Sha1 = "",
                     Sha512 = "",
-                    Platform = EPlatformType.MODRINTH,
+                    Platform = EPlatformType.Modrinth,
                     ShouldDownload = true
                 },
                 new ResourceDownloadModel
@@ -76,7 +91,7 @@ public partial class ResourceReviewViewModel : LauncherObservableObject
                     ProjectId = "",
                     Sha1 = "",
                     Sha512 = "",
-                    Platform = EPlatformType.MODRINTH,
+                    Platform = EPlatformType.Modrinth,
                     ShouldDownload = true
                 },
                 new ResourceDownloadModel
@@ -89,7 +104,7 @@ public partial class ResourceReviewViewModel : LauncherObservableObject
                     VersionId = "",
                     Sha1 = "",
                     Sha512 = "",
-                    Platform = EPlatformType.MODRINTH,
+                    Platform = EPlatformType.Modrinth,
                     ShouldDownload = true
                 }
             ];
@@ -99,10 +114,16 @@ public partial class ResourceReviewViewModel : LauncherObservableObject
         Resources = new ObservableCollection<ResourceDownloadModel>(resources);
     }
 
+    /// <summary>
+    ///     The resources shown for review.
+    /// </summary>
     public ObservableCollection<ResourceDownloadModel> Resources { get; set; }
 
     #region Interactions
 
+    /// <summary>
+    ///     Interaction that asks the view to close the window and reports whether resources were installed.
+    /// </summary>
     public Interaction<bool, Unit> CloseWindowInteraction { get; } = new();
 
     #endregion
@@ -121,19 +142,19 @@ public partial class ResourceReviewViewModel : LauncherObservableObject
         var dirName = string.Empty;
         switch (_resourceType)
         {
-            case EResourceType.RESOURCE_PACK:
+            case EResourceType.ResourcePack:
             {
                 dirName = "resourcepacks";
                 targetDir = Path.Combine(gameDir, dirName);
                 break;
             }
-            case EResourceType.MOD:
+            case EResourceType.Mod:
             {
                 dirName = "mods";
                 targetDir = Path.Combine(gameDir, dirName);
                 break;
             }
-            case EResourceType.SHADER_PACK:
+            case EResourceType.ShaderPack:
             {
                 dirName = "shaderpacks";
                 targetDir = Path.Combine(gameDir, dirName);

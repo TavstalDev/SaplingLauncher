@@ -19,40 +19,51 @@ using Tavstal.SaplingLauncher.Desktop.Views.Models;
 
 namespace Tavstal.SaplingLauncher.Desktop.Services.Presentation;
 
+/// <inheritdoc cref="IWindowFactory" />
 public class WindowFactory : IWindowFactory
 {
     private readonly IServiceProvider _services;
 
+    /// <summary>
+    ///     Initializes a new instance of the <see cref="WindowFactory" /> class.
+    /// </summary>
+    /// <param name="services">Service provider used to resolve windows and view models.</param>
     public WindowFactory(IServiceProvider services)
     {
         _services = services;
     }
 
+    /// <inheritdoc />
     public MainWindow CreateMainWindow()
     {
         return _services.GetRequiredService<MainWindow>();
     }
 
+    /// <inheritdoc />
     public CreateInstanceWindow CreateCreateInstanceWindow()
     {
         return _services.GetRequiredService<CreateInstanceWindow>();
     }
 
+    /// <inheritdoc />
     public AccountsWindow CreateAccountsWindow()
     {
         return _services.GetRequiredService<AccountsWindow>();
     }
 
+    /// <inheritdoc />
     public JavaSelectorWindow CreateJavaSelectorWindow()
     {
         return _services.GetRequiredService<JavaSelectorWindow>();
     }
 
+    /// <inheritdoc />
     public IconSelectorWindow CreateIconSelectorWindow()
     {
         return _services.GetRequiredService<IconSelectorWindow>();
     }
 
+    /// <inheritdoc />
     public ProgressWindow CreateProgressWindow(CancellationTokenSource? cancellationTokenSource = null)
     {
         return new ProgressWindow(_services.GetRequiredService<ITranslationService>(),
@@ -60,6 +71,7 @@ public class WindowFactory : IWindowFactory
             cancellationTokenSource);
     }
 
+    /// <inheritdoc />
     public EditInstanceWindow CreateEditInstanceWindow(InstanceModel instance)
     {
         var viewModel = new EditInstanceViewModel(instance,
@@ -79,6 +91,7 @@ public class WindowFactory : IWindowFactory
             _services.GetRequiredService<IBitmapService>());
     }
 
+    /// <inheritdoc />
     public InstanceLogsWindow CreateInstanceLogsWindow(string instanceId)
     {
         var viewModel = new InstanceLogsViewModel(instanceId,
@@ -90,6 +103,7 @@ public class WindowFactory : IWindowFactory
         return new InstanceLogsWindow(viewModel, _services.GetRequiredService<IBitmapService>());
     }
 
+    /// <inheritdoc />
     public ExportWindow CreateExportWindow(Instance instance, EInstanceProvider provider)
     {
         var viewModel = new ExportViewModel(instance, provider,
@@ -102,6 +116,7 @@ public class WindowFactory : IWindowFactory
         return new ExportWindow(viewModel, _services.GetRequiredService<IBitmapService>());
     }
 
+    /// <inheritdoc />
     public InstanceVersionSelectorWindow CreateInstanceVersionSelectorWindow(Instance instance)
     {
         var viewModel = new InstanceVersionSelectorViewModel(instance,
@@ -113,6 +128,7 @@ public class WindowFactory : IWindowFactory
         return new InstanceVersionSelectorWindow(viewModel, _services.GetRequiredService<IBitmapService>());
     }
 
+    /// <inheritdoc />
     public ResourceDownloadWindow CreateResourceDownloadWindow(Instance instance, EResourceType resourceType)
     {
         var viewModel = new ResourceDownloadViewModel(instance, resourceType,
@@ -127,6 +143,7 @@ public class WindowFactory : IWindowFactory
         return new ResourceDownloadWindow(viewModel, _services.GetRequiredService<IBitmapService>());
     }
 
+    /// <inheritdoc />
     public ResourceReviewWindow CreateResourceReviewWindow(Instance instance, EResourceType resourceType,
         List<ResourceDownloadModel> resources)
     {

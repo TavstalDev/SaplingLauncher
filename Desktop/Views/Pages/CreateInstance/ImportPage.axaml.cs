@@ -4,10 +4,16 @@ using Tavstal.SaplingLauncher.Desktop.Views.Models;
 
 namespace Tavstal.SaplingLauncher.Desktop.Views.Pages.CreateInstance;
 
+/// <summary>
+///     View for the import instance page.
+/// </summary>
 public partial class ImportPage : UserControl
 {
     private Button _selectedImportTypeBtn;
 
+    /// <summary>
+    ///     Creates a new instance of the page.
+    /// </summary>
     public ImportPage()
     {
         InitializeComponent();

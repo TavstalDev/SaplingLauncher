@@ -5,8 +5,14 @@ using Tavstal.SaplingLauncher.Desktop.Services.Localization;
 
 namespace Tavstal.SaplingLauncher.Desktop.Localization;
 
+/// <summary>
+///     Gives easy access to translated text from anywhere in the app.
+/// </summary>
 public static class TranslationHelper
 {
+    /// <summary>
+    ///     Gets or sets the active translation service.
+    /// </summary>
     public static ITranslationService? Current
     {
         get
@@ -18,16 +24,32 @@ public static class TranslationHelper
         set;
     }
 
+    /// <summary>
+    ///     Translates a key into the current language.
+    /// </summary>
+    /// <param name="key">The translation key.</param>
+    /// <returns>The translated text, or the key if no service is set.</returns>
     public static string Translate(string key)
     {
         return Current?.Translate(key) ?? key;
     }
 
+    /// <summary>
+    ///     Translates a key and fills in its placeholders.
+    /// </summary>
+    /// <param name="key">The translation key.</param>
+    /// <param name="args">The values to insert into the translated text.</param>
+    /// <returns>The translated text, or the key if no service is set.</returns>
     public static string Translate(string key, params object[]? args)
     {
         return Current?.Translate(key, args) ?? key;
     }
 
+    /// <summary>
+    ///     Gets the translation key for a progress step.
+    /// </summary>
+    /// <param name="progressKind">The progress step to look up.</param>
+    /// <returns>The translation key for that step.</returns>
     public static string GetProgressKey(EProgressKind progressKind)
     {
         return progressKind switch

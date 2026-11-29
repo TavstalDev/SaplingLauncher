@@ -5,15 +5,22 @@ using Tavstal.SaplingLauncher.Desktop.Views.Models;
 
 namespace Tavstal.SaplingLauncher.Desktop.Views.Pages.EditInstance;
 
+/// <summary>
+///     View for the instance worlds page.
+/// </summary>
 public partial class WorldsPage : UserControl
 {
     private EditInstanceViewModel? _subscribedVm;
 
+    /// <summary>
+    ///     Creates a new instance of the page.
+    /// </summary>
     public WorldsPage()
     {
         InitializeComponent();
     }
 
+    /// <inheritdoc />
     protected override void OnDataContextChanged(EventArgs e)
     {
         base.OnDataContextChanged(e);

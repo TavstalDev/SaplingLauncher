@@ -15,6 +15,10 @@ public class UpdateService : IUpdateService
     private readonly UpdateManager _updateManager;
     private UpdateInfo? _updateInfo;
 
+    /// <summary>
+    ///     Initializes a new instance of the <see cref="UpdateService" /> class.
+    /// </summary>
+    /// <param name="logger">Logger used to record update errors.</param>
     public UpdateService(IBeaconLogger<UpdateService> logger)
     {
         _logger = logger;

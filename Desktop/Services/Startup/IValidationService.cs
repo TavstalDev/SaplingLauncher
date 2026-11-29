@@ -41,6 +41,15 @@ public interface IValidationService
     Task<bool> ValidateManifests(ILauncherProgress? progressReporter = null,
         CancellationToken cancellationToken = default);
 
+    /// <summary>
+    ///     Validates and refreshes the cached launcher data.
+    /// </summary>
+    /// <param name="progressReporter">Optional progress reporter used to report validation progress.</param>
+    /// <param name="cancellationToken">Cancellation token observed during validation.</param>
+    /// <returns>
+    ///     A task that resolves to <see langword="true" /> if the cache was refreshed; otherwise,
+    ///     <see langword="false" />.
+    /// </returns>
     Task<bool> ValidateCachesAsync(ILauncherProgress? progressReporter = null,
         CancellationToken cancellationToken = default);
 }

@@ -124,6 +124,7 @@ public partial class ResourceBaseModel : ObservableObject
     /// </summary>
     /// <param name="project">The Modrinth project to import.</param>
     /// <param name="versions">The list of versions associated with the project.</param>
+    /// <param name="metaCacheService">The service that reads cached images.</param>
     /// <returns>A new <see cref="ResourceBaseModel" /> populated with the project data.</returns>
     public static async Task<ResourceBaseModel> FromModrinthProjectAsync(Project project, List<Version> versions,
         IMetaCacheService metaCacheService)
@@ -135,9 +136,9 @@ public partial class ResourceBaseModel : ObservableObject
 
         var type = project.ProjectType switch
         {
-            ProjectType.Mod => EResourceType.MOD,
-            ProjectType.Resourcepack => EResourceType.RESOURCE_PACK,
-            ProjectType.Shader => EResourceType.SHADER_PACK,
+            ProjectType.Mod => EResourceType.Mod,
+            ProjectType.Resourcepack => EResourceType.ResourcePack,
+            ProjectType.Shader => EResourceType.ShaderPack,
             _ => throw new ArgumentOutOfRangeException()
         };
 
@@ -153,7 +154,7 @@ public partial class ResourceBaseModel : ObservableObject
             Tags = [.. project.Categories],
             IsEnabled = true,
             Type = type,
-            Platform = EPlatformType.MODRINTH,
+            Platform = EPlatformType.Modrinth,
             FilePath = null
         };
     }

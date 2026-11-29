@@ -28,6 +28,11 @@ public class LauncherStore : ILauncherStore
     private readonly string _tempDir = Path.Combine(Path.GetTempPath(), $"kl-{Guid.NewGuid()}");
     private readonly ConcurrentDictionary<string, (DateTime lastWritten, object data)> _cache = [];
 
+    /// <summary>
+    ///     Initializes a new instance of the <see cref="LauncherStore" /> class.
+    /// </summary>
+    /// <param name="logger">Logger used to record storage errors.</param>
+    /// <param name="updateService">Service used to decide where launcher data is stored.</param>
     public LauncherStore(IBeaconLogger<LauncherStore> logger, IUpdateService updateService)
     {
         _logger = logger;

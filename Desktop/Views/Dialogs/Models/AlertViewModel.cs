@@ -27,6 +27,12 @@ public partial class AlertViewModel : LauncherObservableObject
         GetIconColor = string.Empty;
     }
 
+    /// <summary>
+    ///     Creates a new alert view model with the given title, message, and type.
+    /// </summary>
+    /// <param name="title">The title of the alert.</param>
+    /// <param name="message">The message shown in the alert.</param>
+    /// <param name="type">The alert type, which sets its look and behavior.</param>
     public AlertViewModel(string title, string message, EAlertType type)
     {
         Title = title;
@@ -74,7 +80,13 @@ public partial class AlertViewModel : LauncherObservableObject
 
     #region Interactions
 
+    /// <summary>
+    ///     Interaction that asks the view to close the window.
+    /// </summary>
     public Interaction<Unit, Unit> CloseWindowInteraction { get; } = new();
+    /// <summary>
+    ///     Interaction that asks the view to close the window after confirmation.
+    /// </summary>
     public Interaction<Unit, Unit> ClickYesInteraction { get; } = new();
 
     #endregion

@@ -8,15 +8,15 @@ public enum EAboutTab
     /// <summary>
     ///     The main "About" tab which typically contains application description, version and build information.
     /// </summary>
-    ABOUT = 0,
+    About = 0,
 
     /// <summary>
     ///     The "Credits" tab which lists project maintainers, contributors, translators and testers.
     /// </summary>
-    CREDITS = 1,
+    Credits = 1,
 
     /// <summary>
     ///     The "License" tab which displays licensing information for the project and third-party components.
     /// </summary>
-    LICENSE = 2
+    License = 2
 }
