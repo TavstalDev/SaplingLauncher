@@ -93,6 +93,27 @@
         <Setter Property="Foreground" Value="{DynamicResource default-content}" />
     </Style>
 
+    <!--  Title Button  -->
+    <Style Selector="Button.TitleBtn">
+        <Setter Property="Margin" Value="0" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource base-content}" />
+    </Style>
+    <!--  Title Button Hover  -->
+    <Style Selector="Button.TitleBtn:pointerover /template/ ContentPresenter">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource base-content}" />
+        <Setter Property="Opacity" Value="0.9" />
+    </Style>
+    <!--  Title Button Active  -->
+    <Style Selector="Button.TitleBtn:pressed /template/ ContentPresenter">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource base-content}" />
+        <Setter Property="Opacity" Value="1.0" />
+    </Style>
+
     <!--  SideBar Button  -->
     <Style Selector="Button.SidebarBtn">
         <Setter Property="Height" Value="40" />
@@ -101,41 +122,53 @@
         <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="HorizontalContentAlignment" Value="Left" />
         <Setter Property="Padding" Value="4" />
-        <Setter Property="Margin" Value="0, 0, 0, 10" />
+        <Setter Property="Margin" Value="0" />
         <Setter Property="Opacity" Value="0.6" />
         <Setter Property="CornerRadius" Value="8" />
-        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="BorderThickness" Value="0" />
         <Setter Property="Cursor" Value="Hand" />
-        <Setter Property="Background" Value="{DynamicResource base-100}" />
+        <Setter Property="Background" Value="Transparent" />
         <Setter Property="Foreground" Value="{DynamicResource base-content}" />
     </Style>
     <!--  SideBar Button Hover  -->
     <Style Selector="Button.SidebarBtn:pointerover /template/ ContentPresenter">
-        <Setter Property="Background" Value="{DynamicResource base-100}" />
+        <Setter Property="Background" Value="Transparent" />
         <Setter Property="Foreground" Value="{DynamicResource base-content}" />
         <Setter Property="Opacity" Value="0.9" />
     </Style>
     <!--  SideBar Button Active  -->
     <Style Selector="Button.SidebarBtn:pressed /template/ ContentPresenter">
-        <Setter Property="Background" Value="{DynamicResource base-100}" />
+        <Setter Property="Background" Value="Transparent" />
         <Setter Property="Foreground" Value="{DynamicResource base-content}" />
         <Setter Property="Opacity" Value="1.0" />
+    </Style>
+    <!--  SideBar Button Disabled  -->
+    <Style Selector="Button.SidebarBtn:disabled /template/ ContentPresenter">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource base-content}" />
+        <Setter Property="Opacity" Value="0.25" />
     </Style>
 
     <!--  SideBarActive Button  -->
     <Style Selector="Button.SideBarActiveBtn">
         <Setter Property="Background" Value="{DynamicResource primary}" />
         <Setter Property="Foreground" Value="{DynamicResource primary-content}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource success}" />
+        <Setter Property="BorderThickness" Value="4, 0, 0, 0" />
     </Style>
     <!--  SideBarActive Button Hover  -->
     <Style Selector="Button.SideBarActiveBtn:pointerover /template/ ContentPresenter">
         <Setter Property="Background" Value="{DynamicResource primary}" />
         <Setter Property="Foreground" Value="{DynamicResource primary-content}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource success}" />
+        <Setter Property="BorderThickness" Value="4, 0, 0, 0" />
     </Style>
     <!--  SideBarActive Button Active  -->
     <Style Selector="Button.SideBarActiveBtn:pressed /template/ ContentPresenter">
         <Setter Property="Background" Value="{DynamicResource primary}" />
         <Setter Property="Foreground" Value="{DynamicResource primary-content}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource success}" />
+        <Setter Property="BorderThickness" Value="4, 0, 0, 0" />
     </Style>
 
     <!--  Primary Button  -->

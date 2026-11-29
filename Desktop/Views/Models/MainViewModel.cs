@@ -91,6 +91,9 @@ public partial class MainViewModel : LauncherObservableObject
         }, TaskScheduler.Default);
     }
 
+    [ObservableProperty]
+    public partial bool IsSideBarOpened { get; set; }
+
     /// <summary>
     ///     Gets or sets the selected tab on the "About" page.
     /// </summary>

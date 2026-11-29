@@ -3,6 +3,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Reactive;
 using System.Threading.Tasks;
 using Avalonia.Controls;
+using Avalonia.Interactivity;
 using ReactiveUI;
 using ReactiveUI.Primitives;
 using Tavstal.SaplingLauncher.Desktop.Models.Avalonia;
@@ -22,15 +23,12 @@ public partial class MainWindow : LauncherWindow<MainViewModel>
     private readonly IDiscordPresenceService _discordPresenceService = null!;
     private readonly ITopLevelProvider _topLevelProvider = null!;
 
-    private Button _selectedSideBarButton;
-
     /// <summary>
     ///     Initializes a new instance of the <see cref="MainWindow" /> class.
     /// </summary>
     public MainWindow()
     {
         InitializeComponent();
-        _selectedSideBarButton = PlaySideBtn;
     }
 
     /// <summary>
@@ -49,7 +47,6 @@ public partial class MainWindow : LauncherWindow<MainViewModel>
         IDialogService dialogService, IBitmapService bitmapService) : base(bitmapService)
     {
         InitializeComponent();
-        _selectedSideBarButton = PlaySideBtn;
 
         if (Design.IsDesignMode)
             return;
@@ -85,20 +82,6 @@ public partial class MainWindow : LauncherWindow<MainViewModel>
             return;
 
         viewModel.CurrentPageIndex = sidebarType;
-        _selectedSideBarButton.Classes.Remove("SideBarActiveBtn");
-
-        _selectedSideBarButton = sidebarType switch
-        {
-            ESidebarType.Play => PlaySideBtn,
-            ESidebarType.Patch => NewsSideBtn,
-            ESidebarType.Accounts => AccountsSideBtn,
-            ESidebarType.Settings => SettingsSideBtn,
-            ESidebarType.About => AboutSideBtn,
-            ESidebarType.Skins => SkinsSideBtn,
-            _ => _selectedSideBarButton
-        };
-
-        _selectedSideBarButton.Classes.Add("SideBarActiveBtn");
     }
 
     #region Events
@@ -123,5 +106,11 @@ public partial class MainWindow : LauncherWindow<MainViewModel>
         _topLevelProvider.ClearIfMatches(this);
     }
 
+    private void SideBarToggle_OnClick(object? sender, RoutedEventArgs e)
+    {
+        if (Design.IsDesignMode || DataContext == null)
+            return;
+        DataContext.IsSideBarOpened = !DataContext.IsSideBarOpened;
+    }
     #endregion
 }

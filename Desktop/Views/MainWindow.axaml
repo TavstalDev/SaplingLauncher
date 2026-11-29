@@ -36,7 +36,7 @@
             BorderBrush="{DynamicResource border-one}"
             BorderThickness="1"
             CornerRadius="14">
-            <Grid ColumnDefinitions="250, *">
+            <Grid ColumnDefinitions="Auto, *">
                 <!--  Sidebar  -->
                 <Border
                     Background="{DynamicResource base-300}"
@@ -44,160 +44,338 @@
                     BorderThickness="0,0,1,0"
                     CornerRadius="14, 0, 0, 14"
                     PointerPressed="DragStart_PointerPressed">
-                    <Grid Margin="20,40,20,30" RowDefinitions="Auto, *, Auto">
-                        <!--  Title  -->
-                        <!--<TextBlock
-                            Margin="10,0,0,40"
-                            FontSize="20"
-                            FontWeight="Black"
-                            Foreground="{DynamicResource primary}"
-                            LetterSpacing="4"
-                            Text="SAPLING" />-->
-                        <Image Margin="0,0,0,30" Source="avares://SaplingLauncher/Assets/Images/Logos/title_480.png" />
 
-                        <!--  Buttons  -->
-                        <StackPanel Grid.Row="1">
-                            <Button
-                                Classes="SidebarBtn SideBarActiveBtn"
-                                Command="{Binding HandleSidebarBtnCommand}"
-                                CommandParameter="{x:Static enums:ESidebarType.Play}"
-                                Name="PlaySideBtn">
-                                <Grid Classes="IconBtnWrapper" ColumnDefinitions="Auto, Auto">
-                                    <TextBlock
-                                        Classes="FontAwesome"
-                                        Grid.Column="0"
-                                        Text="&#xf04b;"
-                                        VerticalAlignment="Center" />
-                                    <TextBlock
-                                        Grid.Column="1"
-                                        Text="{localization:Translate main.sidebar.play}"
-                                        VerticalAlignment="Center" />
-                                </Grid>
-                            </Button>
-                            <Button
-                                Classes="SidebarBtn"
-                                Command="{Binding HandleSidebarBtnCommand}"
-                                CommandParameter="{x:Static enums:ESidebarType.Patch}"
-                                Name="NewsSideBtn">
-                                <Grid Classes="IconBtnWrapper" ColumnDefinitions="Auto, Auto">
-                                    <TextBlock
-                                        Classes="FontAwesome"
-                                        Grid.Column="0"
-                                        Text="&#xf15c;"
-                                        VerticalAlignment="Center" />
-                                    <TextBlock
-                                        Grid.Column="1"
-                                        Text="{localization:Translate main.sidebar.patch}"
-                                        VerticalAlignment="Center" />
-                                </Grid>
-                            </Button>
-                            <Button
-                                Classes="SidebarBtn"
-                                Command="{Binding HandleSidebarBtnCommand}"
-                                CommandParameter="{x:Static enums:ESidebarType.Accounts}"
-                                Name="AccountsSideBtn">
-                                <Grid Classes="IconBtnWrapper" ColumnDefinitions="Auto, Auto">
-                                    <TextBlock
-                                        Classes="FontAwesome"
-                                        Grid.Column="0"
-                                        Text="&#xf0c0;"
-                                        VerticalAlignment="Center" />
-                                    <TextBlock
-                                        Grid.Column="1"
-                                        Text="{localization:Translate main.sidebar.accounts.label}"
-                                        VerticalAlignment="Center" />
-                                </Grid>
-                            </Button>
-                            <Button
-                                Classes="SidebarBtn"
-                                Command="{Binding HandleSidebarBtnCommand}"
-                                CommandParameter="{x:Static enums:ESidebarType.Skins}"
-                                IsEnabled="{Binding Accounts.IsMojangAccount}"
-                                Name="SkinsSideBtn">
-                                <Grid Classes="IconBtnWrapper" ColumnDefinitions="Auto, Auto">
-                                    <TextBlock
-                                        Classes="FontAwesome"
-                                        Grid.Column="0"
-                                        Text="&#xf553;"
-                                        VerticalAlignment="Center" />
-                                    <TextBlock
-                                        Grid.Column="1"
-                                        Text="{localization:Translate main.sidebar.skins}"
-                                        VerticalAlignment="Center" />
-                                </Grid>
-                            </Button>
-                            <Button
-                                Classes="SidebarBtn"
-                                Command="{Binding HandleSidebarBtnCommand}"
-                                CommandParameter="{x:Static enums:ESidebarType.Settings}"
-                                Name="SettingsSideBtn">
-                                <Grid Classes="IconBtnWrapper" ColumnDefinitions="Auto, Auto">
-                                    <TextBlock
-                                        Classes="FontAwesome"
-                                        Grid.Column="0"
-                                        Text="&#xf013;"
-                                        VerticalAlignment="Center" />
-                                    <TextBlock
-                                        Grid.Column="1"
-                                        Text="{localization:Translate main.sidebar.settings}"
-                                        VerticalAlignment="Center" />
-                                </Grid>
-                            </Button>
-                            <Button
-                                Classes="SidebarBtn"
-                                Command="{Binding HandleSidebarBtnCommand}"
-                                CommandParameter="{x:Static enums:ESidebarType.About}"
-                                Name="AboutSideBtn">
-                                <Grid Classes="IconBtnWrapper" ColumnDefinitions="Auto, Auto">
-                                    <TextBlock
-                                        Classes="FontAwesome"
-                                        Grid.Column="0"
-                                        Text="&#xf02d;"
-                                        VerticalAlignment="Center" />
-                                    <TextBlock
-                                        Grid.Column="1"
-                                        Text="{localization:Translate main.sidebar.about}"
-                                        VerticalAlignment="Center" />
-                                </Grid>
-                            </Button>
-                        </StackPanel>
+                    <Carousel SelectedIndex="{Binding IsSideBarOpened}">
+                        <Carousel.PageTransition>
+                            <PageSlide Duration="0:00:00.200" Orientation="Horizontal" />
+                        </Carousel.PageTransition>
+                        <Carousel.Items>
+                            <!--  Opened  -->
+                            <Grid
+                                Margin="20,40,20,30"
+                                MinWidth="225"
+                                RowDefinitions="Auto, *, Auto"
+                                RowSpacing="20">
+                                <!--  Title  -->
+                                <Button Classes="TitleBtn" Click="SideBarToggle_OnClick">
+                                    <Grid ColumnDefinitions="Auto, Auto" ColumnSpacing="10">
+                                        <Image Source="avares://SaplingLauncher/Assets/Images/Logos/logo.png" Width="50" />
 
-                        <!--  Account Info  -->
-                        <Border
-                            Background="{DynamicResource base-100}"
-                            BorderBrush="{DynamicResource border-two}"
-                            BorderThickness="1"
-                            CornerRadius="8"
-                            Grid.Row="2"
-                            Height="75"
-                            HorizontalAlignment="Stretch">
-                            <Grid ColumnDefinitions="Auto, *">
-                                <!--  Avatar  -->
-                                <Image
-                                    HorizontalAlignment="Center"
-                                    Margin="10"
-                                    Source="{Binding Accounts.AccountAvatar.Value}"
-                                    VerticalAlignment="Center" />
-                                <StackPanel
-                                    Grid.Column="1"
-                                    Margin="5"
-                                    VerticalAlignment="Center">
-                                    <!--  Logged in text  -->
-                                    <TextBlock
-                                        FontSize="10"
-                                        FontWeight="SemiLight"
-                                        Foreground="{DynamicResource text-faded}"
-                                        Text="{localization:Translate main.sidebar.accounts.loggedin}" />
-                                    <!--  Username  -->
-                                    <TextBlock
-                                        FontSize="12"
-                                        FontWeight="SemiBold"
-                                        Foreground="{DynamicResource base-content}"
-                                        Text="{Binding Accounts.AccountName}" />
-                                </StackPanel>
+                                        <TextBlock
+                                            FontSize="20"
+                                            FontWeight="Black"
+                                            Foreground="{DynamicResource primary}"
+                                            Grid.Column="1"
+                                            LetterSpacing="4"
+                                            Text="SAPLING"
+                                            VerticalAlignment="Center" />
+                                    </Grid>
+                                </Button>
+
+                                <!--  Buttons  -->
+                                <ScrollViewer Grid.Row="1">
+                                    <Grid RowDefinitions="Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto" RowSpacing="5">
+                                        <!--  Play  -->
+                                        <Button
+                                            Classes="SidebarBtn"
+                                            Classes.SideBarActiveBtn="{Binding CurrentPageIndex, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static enums:ESidebarType.Play}}"
+                                            Command="{Binding HandleSidebarBtnCommand}"
+                                            CommandParameter="{x:Static enums:ESidebarType.Play}">
+                                            <Grid Classes="IconBtnWrapper" ColumnDefinitions="Auto, Auto">
+                                                <TextBlock
+                                                    Classes="FontAwesome"
+                                                    Grid.Column="0"
+                                                    Text="&#xf04b;"
+                                                    VerticalAlignment="Center" />
+                                                <TextBlock
+                                                    Grid.Column="1"
+                                                    Text="{localization:Translate main.sidebar.play}"
+                                                    VerticalAlignment="Center" />
+                                            </Grid>
+                                        </Button>
+                                        <!--  Patch Notes  -->
+                                        <Button
+                                            Classes="SidebarBtn"
+                                            Classes.SideBarActiveBtn="{Binding CurrentPageIndex, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static enums:ESidebarType.Patch}}"
+                                            Command="{Binding HandleSidebarBtnCommand}"
+                                            CommandParameter="{x:Static enums:ESidebarType.Patch}"
+                                            Grid.Row="1">
+                                            <Grid Classes="IconBtnWrapper" ColumnDefinitions="Auto, Auto">
+                                                <TextBlock
+                                                    Classes="FontAwesome"
+                                                    Grid.Column="0"
+                                                    Text="&#xf15c;"
+                                                    VerticalAlignment="Center" />
+                                                <TextBlock
+                                                    Grid.Column="1"
+                                                    Text="{localization:Translate main.sidebar.patch}"
+                                                    VerticalAlignment="Center" />
+                                            </Grid>
+                                        </Button>
+                                        <!--  Divider  -->
+                                        <Border
+                                            Background="{DynamicResource border-two}"
+                                            CornerRadius="8"
+                                            Grid.Row="2"
+                                            Height="2"
+                                            Margin="0,0" />
+                                        <!--  Accounts  -->
+                                        <Button
+                                            Classes="SidebarBtn"
+                                            Classes.SideBarActiveBtn="{Binding CurrentPageIndex, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static enums:ESidebarType.Accounts}}"
+                                            Command="{Binding HandleSidebarBtnCommand}"
+                                            CommandParameter="{x:Static enums:ESidebarType.Accounts}"
+                                            Grid.Row="3">
+                                            <Grid Classes="IconBtnWrapper" ColumnDefinitions="Auto, Auto">
+                                                <TextBlock
+                                                    Classes="FontAwesome"
+                                                    Grid.Column="0"
+                                                    Text="&#xf0c0;"
+                                                    VerticalAlignment="Center" />
+                                                <TextBlock
+                                                    Grid.Column="1"
+                                                    Text="{localization:Translate main.sidebar.accounts.label}"
+                                                    VerticalAlignment="Center" />
+                                            </Grid>
+                                        </Button>
+                                        <!--  Skins  -->
+                                        <Button
+                                            Classes="SidebarBtn"
+                                            Classes.SideBarActiveBtn="{Binding CurrentPageIndex, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static enums:ESidebarType.Skins}}"
+                                            Command="{Binding HandleSidebarBtnCommand}"
+                                            CommandParameter="{x:Static enums:ESidebarType.Skins}"
+                                            Grid.Row="4"
+                                            IsEnabled="{Binding Accounts.IsMojangAccount}">
+                                            <Grid Classes="IconBtnWrapper" ColumnDefinitions="Auto, Auto">
+                                                <TextBlock
+                                                    Classes="FontAwesome"
+                                                    Grid.Column="0"
+                                                    Text="&#xf553;"
+                                                    VerticalAlignment="Center" />
+                                                <TextBlock
+                                                    Grid.Column="1"
+                                                    Text="{localization:Translate main.sidebar.skins}"
+                                                    VerticalAlignment="Center" />
+                                            </Grid>
+                                        </Button>
+                                        <!--  Divider  -->
+                                        <Border
+                                            Background="{DynamicResource border-two}"
+                                            CornerRadius="8"
+                                            Grid.Row="5"
+                                            Height="2"
+                                            Margin="0,0" />
+                                        <!--  Settings  -->
+                                        <Button
+                                            Classes="SidebarBtn"
+                                            Classes.SideBarActiveBtn="{Binding CurrentPageIndex, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static enums:ESidebarType.Settings}}"
+                                            Command="{Binding HandleSidebarBtnCommand}"
+                                            CommandParameter="{x:Static enums:ESidebarType.Settings}"
+                                            Grid.Row="6">
+                                            <Grid Classes="IconBtnWrapper" ColumnDefinitions="Auto, Auto">
+                                                <TextBlock
+                                                    Classes="FontAwesome"
+                                                    Grid.Column="0"
+                                                    Text="&#xf013;"
+                                                    VerticalAlignment="Center" />
+                                                <TextBlock
+                                                    Grid.Column="1"
+                                                    Text="{localization:Translate main.sidebar.settings}"
+                                                    VerticalAlignment="Center" />
+                                            </Grid>
+                                        </Button>
+                                        <!--  About  -->
+                                        <Button
+                                            Classes="SidebarBtn"
+                                            Classes.SideBarActiveBtn="{Binding CurrentPageIndex, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static enums:ESidebarType.About}}"
+                                            Command="{Binding HandleSidebarBtnCommand}"
+                                            CommandParameter="{x:Static enums:ESidebarType.About}"
+                                            Grid.Row="7">
+                                            <Grid Classes="IconBtnWrapper" ColumnDefinitions="Auto, Auto">
+                                                <TextBlock
+                                                    Classes="FontAwesome"
+                                                    Grid.Column="0"
+                                                    Text="&#xf02d;"
+                                                    VerticalAlignment="Center" />
+                                                <TextBlock
+                                                    Grid.Column="1"
+                                                    Text="{localization:Translate main.sidebar.about}"
+                                                    VerticalAlignment="Center" />
+                                            </Grid>
+                                        </Button>
+                                    </Grid>
+                                </ScrollViewer>
+
+                                <!--  Account Info  -->
+                                <Border
+                                    Background="{DynamicResource base-100}"
+                                    BorderBrush="{DynamicResource border-two}"
+                                    BorderThickness="1"
+                                    CornerRadius="8"
+                                    Grid.Row="2"
+                                    Height="75"
+                                    HorizontalAlignment="Stretch">
+                                    <Grid ColumnDefinitions="Auto, *">
+                                        <!--  Avatar  -->
+                                        <Image
+                                            HorizontalAlignment="Center"
+                                            Margin="10"
+                                            Source="{Binding Accounts.AccountAvatar.Value}"
+                                            VerticalAlignment="Center" />
+                                        <StackPanel
+                                            Grid.Column="1"
+                                            Margin="5"
+                                            VerticalAlignment="Center">
+                                            <!--  Logged in text  -->
+                                            <TextBlock
+                                                FontSize="10"
+                                                FontWeight="SemiLight"
+                                                Foreground="{DynamicResource text-faded}"
+                                                Text="{localization:Translate main.sidebar.accounts.loggedin}" />
+                                            <!--  Username  -->
+                                            <TextBlock
+                                                FontSize="12"
+                                                FontWeight="SemiBold"
+                                                Foreground="{DynamicResource base-content}"
+                                                Text="{Binding Accounts.AccountName}" />
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
                             </Grid>
-                        </Border>
-                    </Grid>
+
+                            <!--  Closed  -->
+                            <Grid
+                                Margin="20,40,20,30"
+                                RowDefinitions="Auto, *, Auto"
+                                RowSpacing="20">
+                                <!--  Title  -->
+                                <Button Classes="TitleBtn" Click="SideBarToggle_OnClick">
+                                    <Image
+                                        HorizontalAlignment="Center"
+                                        Source="avares://SaplingLauncher/Assets/Images/Logos/logo.png"
+                                        Width="50" />
+                                </Button>
+
+                                <!--  Buttons  -->
+                                <ScrollViewer Grid.Row="1">
+                                    <Grid RowDefinitions="Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto" RowSpacing="5">
+                                        <!--  Play  -->
+                                        <Button
+                                            Classes="SidebarBtn"
+                                            Classes.SideBarActiveBtn="{Binding CurrentPageIndex, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static enums:ESidebarType.Play}}"
+                                            Command="{Binding HandleSidebarBtnCommand}"
+                                            CommandParameter="{x:Static enums:ESidebarType.Play}"
+                                            HorizontalContentAlignment="Center">
+                                            <Grid Classes="IconBtnWrapper" ColumnDefinitions="*">
+                                                <TextBlock
+                                                    Classes="FontAwesome"
+                                                    Text="&#xf04b;"
+                                                    VerticalAlignment="Center" />
+                                            </Grid>
+                                        </Button>
+                                        <!--  Patch Notes  -->
+                                        <Button
+                                            Classes="SidebarBtn"
+                                            Classes.SideBarActiveBtn="{Binding CurrentPageIndex, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static enums:ESidebarType.Patch}}"
+                                            Command="{Binding HandleSidebarBtnCommand}"
+                                            CommandParameter="{x:Static enums:ESidebarType.Patch}"
+                                            Grid.Row="1"
+                                            HorizontalContentAlignment="Center">
+                                            <Grid Classes="IconBtnWrapper" ColumnDefinitions="Auto">
+                                                <TextBlock
+                                                    Classes="FontAwesome"
+                                                    Text="&#xf15c;"
+                                                    VerticalAlignment="Center" />
+                                            </Grid>
+                                        </Button>
+                                        <!--  Divider  -->
+                                        <Border
+                                            Background="{DynamicResource border-two}"
+                                            CornerRadius="8"
+                                            Grid.Row="2"
+                                            Height="2"
+                                            Margin="0,0" />
+                                        <!--  Accounts  -->
+                                        <Button
+                                            Classes="SidebarBtn"
+                                            Classes.SideBarActiveBtn="{Binding CurrentPageIndex, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static enums:ESidebarType.Accounts}}"
+                                            Command="{Binding HandleSidebarBtnCommand}"
+                                            CommandParameter="{x:Static enums:ESidebarType.Accounts}"
+                                            Grid.Row="3"
+                                            HorizontalContentAlignment="Center">
+                                            <Grid Classes="IconBtnWrapper" ColumnDefinitions="Auto">
+                                                <TextBlock
+                                                    Classes="FontAwesome"
+                                                    Text="&#xf0c0;"
+                                                    VerticalAlignment="Center" />
+                                            </Grid>
+                                        </Button>
+                                        <!--  Skins  -->
+                                        <Button
+                                            Classes="SidebarBtn"
+                                            Classes.SideBarActiveBtn="{Binding CurrentPageIndex, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static enums:ESidebarType.Skins}}"
+                                            Command="{Binding HandleSidebarBtnCommand}"
+                                            CommandParameter="{x:Static enums:ESidebarType.Skins}"
+                                            Grid.Row="4"
+                                            HorizontalContentAlignment="Center"
+                                            IsEnabled="{Binding Accounts.IsMojangAccount}">
+                                            <Grid Classes="IconBtnWrapper" ColumnDefinitions="Auto">
+                                                <TextBlock
+                                                    Classes="FontAwesome"
+                                                    Text="&#xf553;"
+                                                    VerticalAlignment="Center" />
+                                            </Grid>
+                                        </Button>
+                                        <!--  Divider  -->
+                                        <Border
+                                            Background="{DynamicResource border-two}"
+                                            CornerRadius="8"
+                                            Grid.Row="5"
+                                            Height="2"
+                                            Margin="0,0" />
+                                        <!--  Settings  -->
+                                        <Button
+                                            Classes="SidebarBtn"
+                                            Classes.SideBarActiveBtn="{Binding CurrentPageIndex, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static enums:ESidebarType.Settings}}"
+                                            Command="{Binding HandleSidebarBtnCommand}"
+                                            CommandParameter="{x:Static enums:ESidebarType.Settings}"
+                                            Grid.Row="6"
+                                            HorizontalContentAlignment="Center">
+                                            <Grid Classes="IconBtnWrapper" ColumnDefinitions="Auto">
+                                                <TextBlock
+                                                    Classes="FontAwesome"
+                                                    Text="&#xf013;"
+                                                    VerticalAlignment="Center" />
+                                            </Grid>
+                                        </Button>
+                                        <!--  About  -->
+                                        <Button
+                                            Classes="SidebarBtn"
+                                            Classes.SideBarActiveBtn="{Binding CurrentPageIndex, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static enums:ESidebarType.About}}"
+                                            Command="{Binding HandleSidebarBtnCommand}"
+                                            CommandParameter="{x:Static enums:ESidebarType.About}"
+                                            Grid.Row="7"
+                                            HorizontalContentAlignment="Center">
+                                            <Grid Classes="IconBtnWrapper" ColumnDefinitions="Auto">
+                                                <TextBlock
+                                                    Classes="FontAwesome"
+                                                    Text="&#xf02d;"
+                                                    VerticalAlignment="Center" />
+                                            </Grid>
+                                        </Button>
+                                    </Grid>
+                                </ScrollViewer>
+
+                                <!--  Account Info  -->
+                                <Image
+                                    Grid.Row="2"
+                                    HorizontalAlignment="Center"
+                                    Source="{Binding Accounts.AccountAvatar.Value}"
+                                    VerticalAlignment="Center"
+                                    Width="50" />
+                            </Grid>
+                        </Carousel.Items>
+                    </Carousel>
                 </Border>
 
                 <!--  Main Content  -->
