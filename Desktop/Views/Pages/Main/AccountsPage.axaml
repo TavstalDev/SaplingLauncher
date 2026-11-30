@@ -20,7 +20,7 @@
                     <!--  Avatar  -->
                     <Image
                         HorizontalAlignment="Center"
-                        Source="{Binding Avatar.Value, FallbackValue={Binding #Root.((vm:MainViewModel)DataContext).Accounts.FallbackAvatar.Value}}"
+                        Source="{Binding Avatar.Value}"
                         VerticalAlignment="Center"
                         Width="40" />
 
@@ -126,7 +126,7 @@
                     <!--  Avatar  -->
                     <Image
                         HorizontalAlignment="Center"
-                        Source="{Binding Accounts.SelectedAccount.Avatar.Value, FallbackValue={Binding Accounts.FallbackAvatar.Value}}"
+                        Source="{Binding Accounts.SelectedAccount.Avatar.Value}"
                         VerticalAlignment="Center"
                         Width="40" />
 

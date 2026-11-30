@@ -33,6 +33,9 @@ using ImageHelper = Tavstal.SaplingLauncher.Desktop.Helpers.ImageHelper;
 
 namespace Tavstal.SaplingLauncher.Desktop.Views.Models.MainView;
 
+/// <summary>
+///     The view model of the accounts page.
+/// </summary>
 public partial class MainViewModelAccounts : LauncherObservableObject
 {
     private readonly IMicrosoftAuthService _authService = null!;
@@ -53,7 +56,7 @@ public partial class MainViewModelAccounts : LauncherObservableObject
     {
         if (!Design.IsDesignMode)
             return;
-        FallbackAvatar =
+        AccountAvatar =
             ImageHelper.LoadDesignTime("avares://SaplingLauncher/Assets/Images/Placeholders/steve_head.png");
     }
 
@@ -76,7 +79,7 @@ public partial class MainViewModelAccounts : LauncherObservableObject
     {
         if (Design.IsDesignMode)
         {
-            FallbackAvatar =
+            AccountAvatar =
                 ImageHelper.LoadDesignTime("avares://SaplingLauncher/Assets/Images/Placeholders/steve_head.png");
             return;
         }
@@ -92,24 +95,40 @@ public partial class MainViewModelAccounts : LauncherObservableObject
         _dialogService = dialogService;
         _filePickerService = filePickerService;
 
-        FallbackAvatar = _bitmapService.GetBitmap("avares://SaplingLauncher/Assets/Images/Placeholders/steve_head.png",
-            BitmapSizes.AccountAvatar);
+        AccountAvatar = bitmapService.GetBitmap("avares://SaplingLauncher/Assets/Images/Placeholders/steve_head.png", BitmapSizes.AccountAvatar);
     }
 
-    [ObservableProperty] public partial BitmapEntry FallbackAvatar { get; set; }
-
+    /// <summary>
+    ///     Gets or sets the skin preview of the selected account.
+    /// </summary>
     [ObservableProperty] public partial BitmapEntry AccountSkinPreview { get; set; } = null!;
 
+    /// <summary>
+    ///     Gets or sets a value that indicates whether the account uses the wide skin model.
+    /// </summary>
     [ObservableProperty] public partial bool IsAccountHasWideModel { get; set; }
 
+    /// <summary>
+    ///     Gets or sets a value that indicates whether a skin is being processed.
+    /// </summary>
     [ObservableProperty] public partial bool IsAccountSkinProcessing { get; set; }
 
+    /// <summary>
+    ///     Gets or sets the skin selected by the user.
+    /// </summary>
     [ObservableProperty] public partial AccountSkin SelectedSkin { get; set; } = null!;
 
+    /// <summary>
+    ///     Gets or sets the accounts and the selected account ID.
+    /// </summary>
     [ObservableProperty] public partial AccountDataModel AccountData { get; set; } = null!;
 
+    /// <summary>
+    ///     Gets or sets the account selected by the user.
+    /// </summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(AccountName))]
+    [NotifyPropertyChangedFor(nameof(AccountAvatar))]
     [NotifyPropertyChangedFor(nameof(IsMojangAccount))]
     public partial AccountModel? SelectedAccount { get; set; }
 
@@ -131,6 +150,8 @@ public partial class MainViewModelAccounts : LauncherObservableObject
         : Design.IsDesignMode
             ? "Guest"
             : _translationService.Translate("main.sidebar.accounts.guest");
+
+    public BitmapEntry AccountAvatar => SelectedAccount?.Avatar.Value != null ? SelectedAccount.Avatar : field;
 
     /// <summary>
     ///     Gets a value that indicates whether the selected account has a Microsoft profile.
