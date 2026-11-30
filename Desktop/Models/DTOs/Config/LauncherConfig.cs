@@ -97,6 +97,9 @@ public class LauncherConfig
         VersionsDirectoryPath = versionsDirectoryPath;
     }
 
+    /// <summary>
+    ///     Gets or sets a value that indicates whether Discord Rich Presence is enabled.
+    /// </summary>
     [JsonPropertyName("enableDiscordRpc")]
     public bool EnableDiscordRpc { get; set; }
 

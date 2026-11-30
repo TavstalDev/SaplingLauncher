@@ -77,6 +77,9 @@ public partial class MainViewModelInstances : LauncherObservableObject
     /// </summary>
     public ObservableCollection<InstanceGroup> InstanceGroups { get; } = [];
 
+    /// <summary>
+    ///     Gets or sets a value that indicates whether there are any instances.
+    /// </summary>
     [ObservableProperty] public partial bool HasInstances { get; set; }
 
     /// <inheritdoc />

@@ -247,7 +247,7 @@ public partial class MainViewModelConfig : LauncherObservableObject
 
         var oldSettings = _launcherStore.GetSettings();
         if (newValue.Launcher.EnableDiscordRpc != oldSettings!.Launcher.EnableDiscordRpc)
-            _eventService.RaiseRPCToggle(newValue.Launcher.EnableDiscordRpc);
+            _eventService.RaiseRpcToggle(newValue.Launcher.EnableDiscordRpc);
 
         var settings = new CoreConfig
         {

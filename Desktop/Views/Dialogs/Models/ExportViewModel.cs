@@ -110,14 +110,29 @@ public partial class ExportViewModel : LauncherObservableObject
     private Instance Instance { get; } = null!;
     private EInstanceProvider Provider { get; }
 
+    /// <summary>
+    ///     Gets or sets a value that indicates whether the export view is ready.
+    /// </summary>
     [ObservableProperty] public partial bool IsInitialized { get; set; }
 
+    /// <summary>
+    ///     Gets or sets a value that indicates whether an export is running.
+    /// </summary>
     [ObservableProperty] public partial bool IsExporting { get; set; }
 
+    /// <summary>
+    ///     Gets or sets the name of the instance.
+    /// </summary>
     [ObservableProperty] public partial string InstanceName { get; set; } = null!;
 
+    /// <summary>
+    ///     Gets or sets the version of the instance.
+    /// </summary>
     [ObservableProperty] public partial string InstanceVersion { get; set; } = null!;
 
+    /// <summary>
+    ///     Gets or sets the summary of the instance.
+    /// </summary>
     [ObservableProperty] public partial string InstanceSummary { get; set; } = null!;
 
     /// <summary>

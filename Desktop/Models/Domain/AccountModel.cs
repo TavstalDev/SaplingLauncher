@@ -20,6 +20,8 @@ public class AccountModel : Account
     /// <param name="account">The account to copy.</param>
     /// <param name="isSelected">Whether the account is selected.</param>
     /// <param name="encryptionService">The service used to read the protected tokens.</param>
+    /// <param name="launcherStore">The store that provides the launcher paths.</param>
+    /// <param name="bitmapService">The service used to load the avatar image.</param>
     public AccountModel(Account account, bool isSelected, IEncryptionService encryptionService,
         ILauncherStore launcherStore, IBitmapService bitmapService)
     {
@@ -37,7 +39,8 @@ public class AccountModel : Account
         var settings = launcherStore.GetSettings()!;
         var skinsDir = Path.Combine(settings.Launcher.CacheDirectoryPath, "skins");
         var path = Path.Combine(skinsDir, account.Id, "head.png");
-        Avatar = File.Exists(path) ? bitmapService.GetBitmap(path, BitmapSizes.AccountAvatar) : new BitmapEntry(null, null);
+        Avatar = File.Exists(path) ? bitmapService.GetBitmap(path, BitmapSizes.AccountAvatar)
+            : bitmapService.GetBitmap("avares://SaplingLauncher/Assets/Images/Placeholders/steve_head.png", BitmapSizes.AccountAvatar);
     }
 
     /// <summary>
@@ -45,8 +48,15 @@ public class AccountModel : Account
     /// </summary>
     public bool IsSelected { get; set; }
 
+    /// <summary>
+    ///     Gets or sets the avatar image of the account.
+    /// </summary>
     public BitmapEntry Avatar { get; set; }
 
+    /// <summary>
+    ///     Releases the avatar image.
+    /// </summary>
+    /// <param name="bitmapService">The service used to release the image.</param>
     public void Dispose(IBitmapService bitmapService)
     {
         Avatar.Dispose(bitmapService);

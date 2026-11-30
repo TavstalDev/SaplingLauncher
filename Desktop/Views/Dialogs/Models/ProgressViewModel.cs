@@ -53,12 +53,24 @@ public partial class ProgressViewModel : ObservableObject
     [ObservableProperty]
     public partial double ProgressValue { get; set; }
 
+    /// <summary>
+    ///     Gets or sets the number of finished tasks.
+    /// </summary>
     [ObservableProperty] public partial int? CompletedTasks { get; set; }
 
+    /// <summary>
+    ///     Gets or sets the total number of tasks.
+    /// </summary>
     [ObservableProperty] public partial int? TotalTasks { get; set; }
 
+    /// <summary>
+    ///     Gets or sets the number of bytes downloaded so far.
+    /// </summary>
     [ObservableProperty] public partial long? CompletedBytes { get; set; }
 
+    /// <summary>
+    ///     Gets or sets the total number of bytes to download.
+    /// </summary>
     [ObservableProperty] public partial long? TotalBytes { get; set; }
 
     /// <summary>

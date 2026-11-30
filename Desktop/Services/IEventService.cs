@@ -30,11 +30,22 @@ public interface IEventService
 
     #region RPC Toggle Event
 
-    public delegate void RPCToggleEventHandler(bool newValue);
+    /// <summary>
+    ///     Handles a change of the Discord Rich Presence setting.
+    /// </summary>
+    /// <param name="newValue">The new setting value.</param>
+    public delegate void RpcToggleEventHandler(bool newValue);
 
-    public event RPCToggleEventHandler? OnRPCToggle;
+    /// <summary>
+    ///     Raised after the Discord Rich Presence setting changes.
+    /// </summary>
+    public event RpcToggleEventHandler? OnRpcToggle;
 
-    void RaiseRPCToggle(bool newValue);
+    /// <summary>
+    ///     Raises the <see cref="OnRpcToggle" /> event.
+    /// </summary>
+    /// <param name="newValue">The new setting value.</param>
+    void RaiseRpcToggle(bool newValue);
 
     #endregion
 

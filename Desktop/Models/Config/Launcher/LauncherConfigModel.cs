@@ -52,6 +52,9 @@ public partial class LauncherConfigModel : ObservableObject
         VersionsDirectoryPath = versionsDirectoryPath;
     }
 
+    /// <summary>
+    ///     Gets or sets a value that indicates whether Discord Rich Presence is enabled.
+    /// </summary>
     [ObservableProperty]
     public partial bool EnableDiscordRpc { get; set; }
 

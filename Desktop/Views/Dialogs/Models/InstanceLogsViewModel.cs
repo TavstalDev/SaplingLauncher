@@ -18,6 +18,9 @@ using Tavstal.SaplingLauncher.Desktop.Services.Storage;
 
 namespace Tavstal.SaplingLauncher.Desktop.Views.Dialogs.Models;
 
+/// <summary>
+///     The view model of the window that shows instance logs.
+/// </summary>
 public partial class InstanceLogsViewModel : LauncherObservableObject
 {
     private readonly IEventService _eventService = null!;
@@ -147,8 +150,14 @@ public partial class InstanceLogsViewModel : LauncherObservableObject
 
     #region Observable Properties
 
+    /// <summary>
+    ///     Gets or sets the name of the instance.
+    /// </summary>
     [ObservableProperty] public partial string InstanceName { get; set; } = null!;
 
+    /// <summary>
+    ///     Gets or sets the game directory of the instance.
+    /// </summary>
     [ObservableProperty] public partial string? GameDirectory { get; set; }
 
     /// <summary>

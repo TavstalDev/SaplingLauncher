@@ -44,7 +44,7 @@ public class DiscordPresenceService : IDiscordPresenceService
 
         _rpcClient = new DiscordRpcClient("1178002101561995416");
         _rpcClient.Initialize();
-        _eventService.OnRPCToggle += OnRPCToggle;
+        _eventService.OnRpcToggle += OnRPCToggle;
         Update(_state, Timestamps.Now);
     }
 

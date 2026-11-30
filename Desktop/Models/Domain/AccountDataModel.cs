@@ -32,6 +32,8 @@ public partial class AccountDataModel : ObservableObject
     /// </summary>
     /// <param name="data">The account data to copy.</param>
     /// <param name="encryptionService">The service used to read the protected tokens.</param>
+    /// <param name="launcherStore">The store that provides the launcher paths.</param>
+    /// <param name="bitmapService">The service used to load the avatar images.</param>
     public AccountDataModel(AccountData data, IEncryptionService encryptionService, ILauncherStore launcherStore, IBitmapService bitmapService)
     {
         SelectedAccountId = data.SelectedAccountId;
@@ -60,6 +62,9 @@ public partial class AccountDataModel : ObservableObject
         }
     }
 
+    /// <summary>
+    ///     Gets the accounts that are not selected.
+    /// </summary>
     public IEnumerable<AccountModel> NotSelectedAccounts => Accounts.Where(x => !x.IsSelected);
 
     /// <summary>

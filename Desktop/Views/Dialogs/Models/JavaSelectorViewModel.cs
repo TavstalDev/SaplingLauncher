@@ -47,10 +47,16 @@ public partial class JavaSelectorViewModel : ObservableObject
         _ = InitAsync();
     }
 
+    /// <summary>
+    ///     Gets or sets the Java version selected by the user.
+    /// </summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasSelectedJavaVersion))]
     public partial JavaVersionModel? SelectedJavaVersion { get; set; }
 
+    /// <summary>
+    ///     Gets or sets the Java versions that the user can choose from.
+    /// </summary>
     [ObservableProperty] public partial ObservableCollection<JavaVersionModel> Versions { get; set; }
 
     /// <summary>

@@ -20,6 +20,9 @@ using Tavstal.SaplingLauncher.Desktop.Services.Storage;
 
 namespace Tavstal.SaplingLauncher.Desktop.Views.Dialogs.Models;
 
+/// <summary>
+///     The view model of the window that reviews resources before installation.
+/// </summary>
 public partial class ResourceReviewViewModel : LauncherObservableObject
 {
     private readonly IDialogService _dialogService = null!;

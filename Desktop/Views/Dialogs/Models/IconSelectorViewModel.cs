@@ -21,6 +21,9 @@ using IconDataModel = Tavstal.SaplingLauncher.Desktop.Models.Domain.IconDataMode
 
 namespace Tavstal.SaplingLauncher.Desktop.Views.Dialogs.Models;
 
+/// <summary>
+///     The view model of the icon selector dialog.
+/// </summary>
 public partial class IconSelectorViewModel : LauncherObservableObject
 {
     private readonly IBitmapService _bitmapService = null!;
@@ -99,6 +102,9 @@ public partial class IconSelectorViewModel : LauncherObservableObject
 
     #region Observable Properties
 
+    /// <summary>
+    ///     Gets or sets the icon selected by the user.
+    /// </summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasSelectedIcon))]
     public partial IconDataModel? SelectedIcon { get; set; }

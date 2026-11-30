@@ -25,12 +25,12 @@ public class EventService : IEventService
     }
 
     /// <inheritdoc />
-    public event IEventService.RPCToggleEventHandler? OnRPCToggle;
+    public event IEventService.RpcToggleEventHandler? OnRpcToggle;
 
     /// <inheritdoc />
-    public void RaiseRPCToggle(bool newValue)
+    public void RaiseRpcToggle(bool newValue)
     {
-        OnRPCToggle?.Invoke(newValue);
+        OnRpcToggle?.Invoke(newValue);
     }
 
     /// <inheritdoc />

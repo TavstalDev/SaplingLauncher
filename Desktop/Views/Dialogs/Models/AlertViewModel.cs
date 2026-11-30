@@ -68,14 +68,29 @@ public partial class AlertViewModel : LauncherObservableObject
         }
     }
 
+    /// <summary>
+    ///     Gets or sets the title of the alert.
+    /// </summary>
     [ObservableProperty] public partial string Title { get; set; }
 
+    /// <summary>
+    ///     Gets or sets the message shown in the alert.
+    /// </summary>
     [ObservableProperty] public partial string Message { get; set; }
 
+    /// <summary>
+    ///     Gets or sets the type of the alert.
+    /// </summary>
     [ObservableProperty] public partial EAlertType AlertType { get; set; }
 
+    /// <summary>
+    ///     Gets or sets the icon shown in the alert.
+    /// </summary>
     [ObservableProperty] public partial string GetIcon { get; set; }
 
+    /// <summary>
+    ///     Gets or sets a value that indicates whether the alert has a cancel button.
+    /// </summary>
     [ObservableProperty] public partial bool HasCancelButton { get; set; }
 
     #region Interactions

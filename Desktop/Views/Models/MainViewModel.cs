@@ -91,6 +91,9 @@ public partial class MainViewModel : LauncherObservableObject
         }, TaskScheduler.Default);
     }
 
+    /// <summary>
+    ///     Gets or sets a value that indicates whether the sidebar is open.
+    /// </summary>
     [ObservableProperty]
     public partial bool IsSideBarOpened { get; set; }
 
@@ -164,8 +167,14 @@ public partial class MainViewModel : LauncherObservableObject
     /// </summary>
     public ObservableCollection<PatchNote> Patches { get; } = [];
 
+    /// <summary>
+    ///     Gets or sets the patch note selected by the user.
+    /// </summary>
     [ObservableProperty] public partial PatchNote SelectedPatch { get; set; }
 
+    /// <summary>
+    ///     Gets or sets the filter used for patch notes.
+    /// </summary>
     [ObservableProperty] public partial EPatchFilter PatchFilter { get; set; }
 
     /// <summary>
