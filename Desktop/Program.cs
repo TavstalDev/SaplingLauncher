@@ -148,7 +148,6 @@ internal static class Program
                 services.AddBeaconServices(beaconConfig);
                 services.AddSingleton<IEventService, EventService>();
                 services.AddSingleton<IUpdateService, UpdateService>();
-                services.AddSingleton<IDiscordPresenceService, DiscordPresenceService>();
                 services.AddSingleton<ITopLevelProvider, TopLevelProvider>();
                 services.AddSingleton<IWindowFactory, WindowFactory>();
                 services.AddSingleton<IDialogService, DialogService>();
@@ -161,6 +160,8 @@ internal static class Program
 
                 services.AddSingleton<ITranslationService, TranslationService>();
                 services.AddHostedService(sp => (TranslationService)sp.GetRequiredService<ITranslationService>());
+
+                services.AddSingleton<IDiscordPresenceService, DiscordPresenceService>();
 
                 services.AddSingleton<IValidationService, ValidationService>();
                 services.AddSingleton<IModrinthApiClient, ModrinthApiClient>();
