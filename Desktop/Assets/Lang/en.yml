@@ -475,6 +475,7 @@
     "environment": "Environment"
     "misc": "Misc"
   "launcher":
+    "discordRPC": "Enable Discord RPC"
     "autoUpdate": "Enable automatic updates"
     "updateInterval": "Update interval (hours)"
     "language": "Language"
@@ -684,3 +685,13 @@
 "install":
   "title": "SaplingLauncher - Progress"
   "progress": "Progress"
+
+# ---------------------------------------------------------------------
+# Region: Discord
+# ---------------------------------------------------------------------
+"discord":
+  "rpc":
+    "starting": "Starting..."
+    "browsing": "Browsing..."
+    "creating": "Creating..."
+    "editing": "Editing..."
