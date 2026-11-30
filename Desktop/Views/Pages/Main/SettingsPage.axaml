@@ -1,47 +1,47 @@
 <UserControl
-    x:Class="Tavstal.SaplingLauncher.Desktop.Views.Pages.Main.SettingsPage"
-    xmlns="https://github.com/avaloniaui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:domain="clr-namespace:Tavstal.SaplingLauncher.Desktop.Models.Domain"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:vm="clr-namespace:Tavstal.SaplingLauncher.Desktop.Views.Models"
-    xmlns:localization="clr-namespace:Tavstal.SaplingLauncher.Desktop.Localization"
-    x:Name="Root"
     d:DesignHeight="450"
     d:DesignWidth="800"
+    mc:Ignorable="d"
+    x:Class="Tavstal.SaplingLauncher.Desktop.Views.Pages.Main.SettingsPage"
     x:DataType="vm:MainViewModel"
-    mc:Ignorable="d">
+    x:Name="Root"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:domain="clr-namespace:Tavstal.SaplingLauncher.Desktop.Models.Domain"
+    xmlns:localization="clr-namespace:Tavstal.SaplingLauncher.Desktop.Localization"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:vm="clr-namespace:Tavstal.SaplingLauncher.Desktop.Views.Models"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <UserControl.DataTemplates>
-        <DataTemplate x:DataType="domain:InstanceModel" DataType="domain:InstanceModel" />
+        <DataTemplate DataType="domain:InstanceModel" x:DataType="domain:InstanceModel" />
     </UserControl.DataTemplates>
 
     <Grid Classes="MainContentArea" RowDefinitions="Auto, *">
         <!--  Settings Buttons  -->
-        <Border Grid.Row="0" Classes="SettingsTabBorder">
+        <Border Classes="SettingsTabBorder" Grid.Row="0">
             <WrapPanel Classes="SettingsTabWrapper">
                 <Button
-                    Name="LauncherSettingsBtn"
                     Classes="SettingsTabBtn SettingsTabBtnActive"
-                    Click="LauncherSettingsBtn_OnClick">
+                    Click="LauncherSettingsBtn_OnClick"
+                    Name="LauncherSettingsBtn">
                     <TextBlock Text="{localization:Translate settings.tab.launcher}" />
                 </Button>
                 <Button
-                    Name="MinecraftSettingsBtn"
                     Classes="SettingsTabBtn"
-                    Click="MinecraftSettingsBtn_OnClick">
+                    Click="MinecraftSettingsBtn_OnClick"
+                    Name="MinecraftSettingsBtn">
                     <TextBlock Text="{localization:Translate settings.tab.minecraft}" />
                 </Button>
                 <Button
-                    Name="JavaSettingsBtn"
                     Classes="SettingsTabBtn"
-                    Click="JavaSettingsBtn_OnClick">
+                    Click="JavaSettingsBtn_OnClick"
+                    Name="JavaSettingsBtn">
                     <TextBlock Text="{localization:Translate settings.tab.java}" />
                 </Button>
                 <Button
-                    Name="MiscSettingsBtn"
                     Classes="SettingsTabBtn"
-                    Click="MiscSettingsBtn_OnClick">
+                    Click="MiscSettingsBtn_OnClick"
+                    Name="MiscSettingsBtn">
                     <TextBlock Text="{localization:Translate settings.tab.misc}" />
                 </Button>
             </WrapPanel>
@@ -54,24 +54,33 @@
             SelectedIndex="{Binding CurrentSettingsTab}">
             <Carousel.PageTransition>
                 <CompositePageTransition>
-                    <PageSlide Orientation="Vertical" Duration="0:00:00.200" />
+                    <PageSlide Duration="0:00:00.200" Orientation="Vertical" />
                 </CompositePageTransition>
             </Carousel.PageTransition>
             <Carousel.Items>
                 <!--  Launcher  -->
-                <ListBox Padding="0,0,15,0" Classes="SettingsPageContainer">
+                <ListBox Classes="SettingsPageContainer" Padding="0,0,15,0">
                     <!--  General Category  -->
                     <Border Classes="SettingsCategoryBorder">
                         <StackPanel>
                             <!--  Category Title  -->
                             <TextBlock Classes="SettingsCategoryText" Text="{localization:Translate settings.launcher.subtitle.general}" />
 
+                            <!--  Enable RPC  -->
+                            <Grid Classes="SettingsContentGrid" ColumnDefinitions="*, 150">
+                                <TextBlock Classes="SettingsName" Text="{localization:Translate settings.launcher.discordRPC}" />
+                                <ToggleSwitch
+                                    Classes="SettingsSwitch"
+                                    Grid.Column="1"
+                                    IsChecked="{Binding Config.CoreConfig.Launcher.EnableDiscordRpc, Mode=TwoWay}" />
+                            </Grid>
+
                             <!--  Enable Launcher Updates  -->
                             <Grid Classes="SettingsContentGrid" ColumnDefinitions="*, 150">
                                 <TextBlock Classes="SettingsName" Text="{localization:Translate settings.launcher.autoUpdate}" />
                                 <ToggleSwitch
-                                    Grid.Column="1"
                                     Classes="SettingsSwitch"
+                                    Grid.Column="1"
                                     IsChecked="{Binding Config.CoreConfig.Launcher.EnableAutomaticUpdates, Mode=TwoWay}" />
                             </Grid>
 
@@ -79,9 +88,9 @@
                             <Grid Classes="SettingsContentGrid" ColumnDefinitions="*, 150">
                                 <TextBlock Classes="SettingsName" Text="{localization:Translate settings.launcher.updateInterval}" />
                                 <NumericUpDown
-                                    Grid.Column="1"
                                     Classes="NumericInput"
                                     FormatString="0\h"
+                                    Grid.Column="1"
                                     Increment="1"
                                     IsEnabled="{Binding Config.CoreConfig.Launcher.EnableAutomaticUpdates}"
                                     Maximum="8760"
@@ -93,8 +102,8 @@
                             <Grid Classes="SettingsContentGrid" ColumnDefinitions="*, 150">
                                 <TextBlock Classes="SettingsName" Text="{localization:Translate settings.launcher.language}" />
                                 <ComboBox
-                                    Grid.Column="1"
                                     Classes="TextDropdown"
+                                    Grid.Column="1"
                                     ItemsSource="{Binding Config.CoreConfig.AvailableLanguages}"
                                     SelectedIndex="0"
                                     SelectionChanged="Language_OnSelected">
@@ -112,8 +121,8 @@
                             <Grid Classes="SettingsContentGrid" ColumnDefinitions="*, 150">
                                 <TextBlock Classes="SettingsName" Text="{localization:Translate settings.launcher.theme}" />
                                 <ComboBox
-                                    Grid.Column="1"
                                     Classes="TextDropdown"
+                                    Grid.Column="1"
                                     SelectedIndex="{Binding Config.CoreConfig.Launcher.Theme, Mode=TwoWay}">
                                     <ComboBoxItem Content="Light" />
                                     <ComboBoxItem Content="Dark" />
@@ -132,15 +141,15 @@
                             <Grid Classes="SettingsContentGrid" ColumnDefinitions="*, 400, Auto">
                                 <TextBlock Classes="SettingsName" Text="{localization:Translate settings.launcher.dir.assets}" />
                                 <TextBox
-                                    Grid.Column="1"
                                     Classes="TextInput"
+                                    Grid.Column="1"
                                     PlaceholderText="{localization:Translate common.select.directory}"
                                     Text="{Binding Config.CoreConfig.Launcher.AssetsDirectoryPath, Mode=TwoWay}" />
                                 <Button
-                                    Grid.Column="2"
                                     Classes="IconBtn"
                                     Command="{Binding Config.ConfigDirSelectCommand}"
-                                    CommandParameter="0">
+                                    CommandParameter="0"
+                                    Grid.Column="2">
                                     <TextBlock Classes="FontAwesome" Text="&#xf07c;" />
                                 </Button>
                             </Grid>
@@ -149,15 +158,15 @@
                             <Grid Classes="SettingsContentGrid" ColumnDefinitions="*, 400, Auto">
                                 <TextBlock Classes="SettingsName" Text="{localization:Translate settings.launcher.dir.cache}" />
                                 <TextBox
-                                    Grid.Column="1"
                                     Classes="TextInput"
+                                    Grid.Column="1"
                                     PlaceholderText="{localization:Translate common.select.directory}"
                                     Text="{Binding Config.CoreConfig.Launcher.CacheDirectoryPath, Mode=TwoWay}" />
                                 <Button
-                                    Grid.Column="2"
                                     Classes="IconBtn"
                                     Command="{Binding Config.ConfigDirSelectCommand}"
-                                    CommandParameter="1">
+                                    CommandParameter="1"
+                                    Grid.Column="2">
                                     <TextBlock Classes="FontAwesome" Text="&#xf07c;" />
                                 </Button>
                             </Grid>
@@ -166,15 +175,15 @@
                             <Grid Classes="SettingsContentGrid" ColumnDefinitions="*, 400, Auto">
                                 <TextBlock Classes="SettingsName" Text="{localization:Translate settings.launcher.dir.icons}" />
                                 <TextBox
-                                    Grid.Column="1"
                                     Classes="TextInput"
+                                    Grid.Column="1"
                                     PlaceholderText="{localization:Translate common.select.directory}"
                                     Text="{Binding Config.CoreConfig.Launcher.IconsDirectoryPath, Mode=TwoWay}" />
                                 <Button
-                                    Grid.Column="2"
                                     Classes="IconBtn"
                                     Command="{Binding Config.ConfigDirSelectCommand}"
-                                    CommandParameter="3">
+                                    CommandParameter="3"
+                                    Grid.Column="2">
                                     <TextBlock Classes="FontAwesome" Text="&#xf07c;" />
                                 </Button>
                             </Grid>
@@ -183,15 +192,15 @@
                             <Grid Classes="SettingsContentGrid" ColumnDefinitions="*, 400, Auto">
                                 <TextBlock Classes="SettingsName" Text="{localization:Translate settings.launcher.dir.instances}" />
                                 <TextBox
-                                    Grid.Column="1"
                                     Classes="TextInput"
+                                    Grid.Column="1"
                                     PlaceholderText="{localization:Translate common.select.directory}"
                                     Text="{Binding Config.CoreConfig.Launcher.InstancesDirectoryPath, Mode=TwoWay}" />
                                 <Button
-                                    Grid.Column="2"
                                     Classes="IconBtn"
                                     Command="{Binding Config.ConfigDirSelectCommand}"
-                                    CommandParameter="2">
+                                    CommandParameter="2"
+                                    Grid.Column="2">
                                     <TextBlock Classes="FontAwesome" Text="&#xf07c;" />
                                 </Button>
                             </Grid>
@@ -200,15 +209,15 @@
                             <Grid Classes="SettingsContentGrid" ColumnDefinitions="*, 400, Auto">
                                 <TextBlock Classes="SettingsName" Text="{localization:Translate settings.launcher.dir.java}" />
                                 <TextBox
-                                    Grid.Column="1"
                                     Classes="TextInput"
+                                    Grid.Column="1"
                                     PlaceholderText="{localization:Translate common.select.directory}"
                                     Text="{Binding Config.CoreConfig.Launcher.JavaDirectoryPath, Mode=TwoWay}" />
                                 <Button
-                                    Grid.Column="2"
                                     Classes="IconBtn"
                                     Command="{Binding Config.ConfigDirSelectCommand}"
-                                    CommandParameter="4">
+                                    CommandParameter="4"
+                                    Grid.Column="2">
                                     <TextBlock Classes="FontAwesome" Text="&#xf07c;" />
                                 </Button>
                             </Grid>
@@ -217,15 +226,15 @@
                             <Grid Classes="SettingsContentGrid" ColumnDefinitions="*, 400, Auto">
                                 <TextBlock Classes="SettingsName" Text="{localization:Translate settings.launcher.dir.libraries}" />
                                 <TextBox
-                                    Grid.Column="1"
                                     Classes="TextInput"
+                                    Grid.Column="1"
                                     PlaceholderText="{localization:Translate common.select.directory}"
                                     Text="{Binding Config.CoreConfig.Launcher.LibrariesDirectoryPath, Mode=TwoWay}" />
                                 <Button
-                                    Grid.Column="2"
                                     Classes="IconBtn"
                                     Command="{Binding Config.ConfigDirSelectCommand}"
-                                    CommandParameter="5">
+                                    CommandParameter="5"
+                                    Grid.Column="2">
                                     <TextBlock Classes="FontAwesome" Text="&#xf07c;" />
                                 </Button>
                             </Grid>
@@ -234,15 +243,15 @@
                             <Grid Classes="SettingsContentGrid" ColumnDefinitions="*, 400, Auto">
                                 <TextBlock Classes="SettingsName" Text="{localization:Translate settings.launcher.dir.manifests}" />
                                 <TextBox
-                                    Grid.Column="1"
                                     Classes="TextInput"
+                                    Grid.Column="1"
                                     PlaceholderText="{localization:Translate common.select.directory}"
                                     Text="{Binding Config.CoreConfig.Launcher.ManifestsDirectoryPath, Mode=TwoWay}" />
                                 <Button
-                                    Grid.Column="2"
                                     Classes="IconBtn"
                                     Command="{Binding Config.ConfigDirSelectCommand}"
-                                    CommandParameter="6">
+                                    CommandParameter="6"
+                                    Grid.Column="2">
                                     <TextBlock Classes="FontAwesome" Text="&#xf07c;" />
                                 </Button>
                             </Grid>
@@ -251,15 +260,15 @@
                             <Grid Classes="SettingsContentGrid" ColumnDefinitions="*, 400, Auto">
                                 <TextBlock Classes="SettingsName" Text="{localization:Translate settings.launcher.dir.translations}" />
                                 <TextBox
-                                    Grid.Column="1"
                                     Classes="TextInput"
+                                    Grid.Column="1"
                                     PlaceholderText="{localization:Translate common.select.directory}"
                                     Text="{Binding Config.CoreConfig.Launcher.TranslationsDirectoryPath, Mode=TwoWay}" />
                                 <Button
-                                    Grid.Column="2"
                                     Classes="IconBtn"
                                     Command="{Binding Config.ConfigDirSelectCommand}"
-                                    CommandParameter="7">
+                                    CommandParameter="7"
+                                    Grid.Column="2">
                                     <TextBlock Classes="FontAwesome" Text="&#xf07c;" />
                                 </Button>
                             </Grid>
@@ -268,15 +277,15 @@
                             <Grid Classes="SettingsContentGrid" ColumnDefinitions="*, 400, Auto">
                                 <TextBlock Classes="SettingsName" Text="{localization:Translate settings.launcher.dir.versions}" />
                                 <TextBox
-                                    Grid.Column="1"
                                     Classes="TextInput"
+                                    Grid.Column="1"
                                     PlaceholderText="{localization:Translate common.select.directory}"
                                     Text="{Binding Config.CoreConfig.Launcher.VersionsDirectoryPath, Mode=TwoWay}" />
                                 <Button
-                                    Grid.Column="2"
                                     Classes="IconBtn"
                                     Command="{Binding Config.ConfigDirSelectCommand}"
-                                    CommandParameter="8">
+                                    CommandParameter="8"
+                                    Grid.Column="2">
                                     <TextBlock Classes="FontAwesome" Text="&#xf07c;" />
                                 </Button>
                             </Grid>
@@ -285,7 +294,7 @@
                 </ListBox>
 
                 <!--  Minecraft  -->
-                <ListBox Padding="0,0,15,0" Classes="SettingsPageContainer">
+                <ListBox Classes="SettingsPageContainer" Padding="0,0,15,0">
 
                     <!--  General Category  -->
                     <Border Classes="SettingsCategoryBorder">
@@ -297,8 +306,8 @@
                             <Grid Classes="SettingsContentGrid" ColumnDefinitions="*, 150">
                                 <TextBlock Classes="SettingsName" Text="{localization:Translate settings.minecraft.startMaximized}" />
                                 <ToggleSwitch
-                                    Grid.Column="1"
                                     Classes="SettingsSwitch"
+                                    Grid.Column="1"
                                     IsChecked="{Binding Config.CoreConfig.Minecraft.StartMaximized, Mode=TwoWay}" />
                             </Grid>
 
@@ -306,9 +315,9 @@
                             <Grid Classes="SettingsContentGrid" ColumnDefinitions="*, 150">
                                 <TextBlock Classes="SettingsName" Text="{localization:Translate settings.minecraft.windowWidth}" />
                                 <NumericUpDown
-                                    Grid.Column="1"
                                     Classes="NumericInput"
                                     FormatString="0"
+                                    Grid.Column="1"
                                     Increment="10"
                                     IsEnabled="{Binding !Config.CoreConfig.Minecraft.StartMaximized}"
                                     Maximum="{Binding ScreenWidth}"
@@ -320,9 +329,9 @@
                             <Grid Classes="SettingsContentGrid" ColumnDefinitions="*, 150">
                                 <TextBlock Classes="SettingsName" Text="{localization:Translate settings.minecraft.windowHeight}" />
                                 <NumericUpDown
-                                    Grid.Column="1"
                                     Classes="NumericInput"
                                     FormatString="0"
+                                    Grid.Column="1"
                                     Increment="10"
                                     IsEnabled="{Binding !Config.CoreConfig.Minecraft.StartMaximized}"
                                     Maximum="{Binding ScreenHeight}"
@@ -334,8 +343,8 @@
                             <Grid Classes="SettingsContentGrid" ColumnDefinitions="*, 150">
                                 <TextBlock Classes="SettingsName" Text="{localization:Translate settings.minecraft.closeOpen}" />
                                 <ToggleSwitch
-                                    Grid.Column="1"
                                     Classes="SettingsSwitch"
+                                    Grid.Column="1"
                                     IsChecked="{Binding Config.CoreConfig.Minecraft.CloseLauncherOnGameStart, Mode=TwoWay}" />
                             </Grid>
 
@@ -343,8 +352,8 @@
                             <Grid Classes="SettingsContentGrid" ColumnDefinitions="*, 150">
                                 <TextBlock Classes="SettingsName" Text="{localization:Translate settings.minecraft.closeExit}" />
                                 <ToggleSwitch
-                                    Grid.Column="1"
                                     Classes="SettingsSwitch"
+                                    Grid.Column="1"
                                     IsChecked="{Binding Config.CoreConfig.Minecraft.CloseLauncherOnGameExit, Mode=TwoWay}" />
                             </Grid>
                         </StackPanel>
@@ -352,7 +361,7 @@
                 </ListBox>
 
                 <!--  Java  -->
-                <ListBox Padding="0,0,15,0" Classes="SettingsPageContainer">
+                <ListBox Classes="SettingsPageContainer" Padding="0,0,15,0">
                     <!--  General Category  -->
                     <Border Classes="SettingsCategoryBorder">
                         <StackPanel>
@@ -363,9 +372,9 @@
                             <Grid Classes="SettingsContentGrid" ColumnDefinitions="*, 150">
                                 <TextBlock Classes="SettingsName" Text="{localization:Translate settings.java.minMemory}" />
                                 <NumericUpDown
-                                    Grid.Column="1"
                                     Classes="NumericInput"
                                     FormatString="0\ MB"
+                                    Grid.Column="1"
                                     Increment="128"
                                     Maximum="{Binding Config.CoreConfig.Java.MaxMemory}"
                                     Minimum="512"
@@ -376,9 +385,9 @@
                             <Grid Classes="SettingsContentGrid" ColumnDefinitions="*, 150">
                                 <TextBlock Classes="SettingsName" Text="{localization:Translate settings.java.maxMemory}" />
                                 <NumericUpDown
-                                    Grid.Column="1"
                                     Classes="NumericInput"
                                     FormatString="0\ MB"
+                                    Grid.Column="1"
                                     Increment="128"
                                     Maximum="131072"
                                     Minimum="512"
@@ -389,9 +398,9 @@
                             <Grid Classes="SettingsContentGrid" ColumnDefinitions="*, 150">
                                 <TextBlock Classes="SettingsName" Text="{localization:Translate settings.java.permaGen}" />
                                 <NumericUpDown
-                                    Grid.Column="1"
                                     Classes="NumericInput"
                                     FormatString="0\ MB"
+                                    Grid.Column="1"
                                     Increment="128"
                                     Maximum="1024"
                                     Minimum="8"
@@ -402,8 +411,8 @@
                             <Grid Classes="SettingsContentGrid" ColumnDefinitions="*, 350, Auto">
                                 <TextBlock Classes="SettingsName" Text="{localization:Translate settings.java.path}" />
                                 <TextBox
-                                    Grid.Column="1"
                                     Classes="TextInput"
+                                    Grid.Column="1"
                                     PlaceholderText="{localization:Translate common.select.directory}"
                                     Text="{Binding Config.CoreConfig.Java.DefaultJavaPath, Mode=TwoWay}" />
                                 <StackPanel
@@ -432,8 +441,8 @@
 
                             <!--  Input  -->
                             <TextBox
-                                MinHeight="128"
                                 MaxLines="512"
+                                MinHeight="128"
                                 Text="{Binding Config.CoreConfig.Java.JvmArguments, Mode=TwoWay}"
                                 TextWrapping="Wrap" />
                         </StackPanel>
@@ -441,7 +450,7 @@
                 </ListBox>
 
                 <!--  Misc  -->
-                <ListBox Padding="0,0,15,0" Classes="SettingsPageContainer">
+                <ListBox Classes="SettingsPageContainer" Padding="0,0,15,0">
                     <!--  Custom Commands Category  -->
                     <Border Classes="SettingsCategoryBorder">
                         <StackPanel>
@@ -450,7 +459,7 @@
 
                             <!--  Pre-launch Command  -->
                             <Grid Classes="SettingsContentGrid" ColumnDefinitions="*, 400">
-                                <StackPanel MaxWidth="200" HorizontalAlignment="Left">
+                                <StackPanel HorizontalAlignment="Left" MaxWidth="200">
                                     <TextBlock Classes="SettingsName" Text="{localization:Translate settings.misc.prelaunchCommand.label}" />
                                     <TextBlock
                                         Classes="SettingsDescription"
@@ -458,14 +467,14 @@
                                         TextWrapping="Wrap" />
                                 </StackPanel>
                                 <TextBox
-                                    Grid.Column="1"
                                     Classes="TextInput"
+                                    Grid.Column="1"
                                     Text="{Binding Config.CoreConfig.Misc.PreLaunchCommand, Mode=TwoWay}" />
                             </Grid>
 
                             <!--  Wrapper Command  -->
                             <Grid Classes="SettingsContentGrid" ColumnDefinitions="*, 400">
-                                <StackPanel MaxWidth="200" HorizontalAlignment="Left">
+                                <StackPanel HorizontalAlignment="Left" MaxWidth="200">
                                     <TextBlock Classes="SettingsName" Text="{localization:Translate settings.misc.wrapperCommand.label}" />
                                     <TextBlock
                                         Classes="SettingsDescription"
@@ -473,14 +482,14 @@
                                         TextWrapping="Wrap" />
                                 </StackPanel>
                                 <TextBox
-                                    Grid.Column="1"
                                     Classes="TextInput"
+                                    Grid.Column="1"
                                     Text="{Binding Config.CoreConfig.Misc.WrapperCommand, Mode=TwoWay}" />
                             </Grid>
 
                             <!--  Post-exit Command  -->
                             <Grid Classes="SettingsContentGrid" ColumnDefinitions="*, 400">
-                                <StackPanel MaxWidth="200" HorizontalAlignment="Left">
+                                <StackPanel HorizontalAlignment="Left" MaxWidth="200">
                                     <TextBlock Classes="SettingsName" Text="{localization:Translate settings.misc.postExitCommand.label}" />
                                     <TextBlock
                                         Classes="SettingsDescription"
@@ -488,8 +497,8 @@
                                         TextWrapping="Wrap" />
                                 </StackPanel>
                                 <TextBox
-                                    Grid.Column="1"
                                     Classes="TextInput"
+                                    Grid.Column="1"
                                     Text="{Binding Config.CoreConfig.Misc.PostExitCommand, Mode=TwoWay}" />
                             </Grid>
 
@@ -506,8 +515,8 @@
                             <Grid Classes="SettingsContentGrid" ColumnDefinitions="*, 150">
                                 <TextBlock Classes="SettingsName" Text="{localization:Translate settings.misc.customGLFW}" />
                                 <ToggleSwitch
-                                    Grid.Column="1"
                                     Classes="SettingsSwitch"
+                                    Grid.Column="1"
                                     IsChecked="{Binding Config.CoreConfig.Misc.UseCustomGlfw, Mode=TwoWay}" />
                             </Grid>
 
@@ -515,8 +524,8 @@
                             <Grid Classes="SettingsContentGrid" ColumnDefinitions="*, 400">
                                 <TextBlock Classes="SettingsName" Text="{localization:Translate settings.misc.pathGLFW}" />
                                 <TextBox
-                                    Grid.Column="1"
                                     Classes="TextInput"
+                                    Grid.Column="1"
                                     IsEnabled="{Binding Config.CoreConfig.Misc.UseCustomGlfw}"
                                     PlaceholderText="{localization:Translate common.select.file}"
                                     Text="{Binding Config.CoreConfig.Misc.CustomGlfwPath, Mode=TwoWay}" />
@@ -526,8 +535,8 @@
                             <Grid Classes="SettingsContentGrid" ColumnDefinitions="*, 150">
                                 <TextBlock Classes="SettingsName" Text="{localization:Translate settings.misc.customOpenAL}" />
                                 <ToggleSwitch
-                                    Grid.Column="1"
                                     Classes="SettingsSwitch"
+                                    Grid.Column="1"
                                     IsChecked="{Binding Config.CoreConfig.Misc.UseCustomOpenAl, Mode=TwoWay}" />
                             </Grid>
 
@@ -535,8 +544,8 @@
                             <Grid Classes="SettingsContentGrid" ColumnDefinitions="*, 400">
                                 <TextBlock Classes="SettingsName" Text="{localization:Translate settings.misc.pathOpenAL}" />
                                 <TextBox
-                                    Grid.Column="1"
                                     Classes="TextInput"
+                                    Grid.Column="1"
                                     IsEnabled="{Binding Config.CoreConfig.Misc.UseCustomOpenAl}"
                                     PlaceholderText="{localization:Translate common.select.file}"
                                     Text="{Binding Config.CoreConfig.Misc.CustomOpenAlPath, Mode=TwoWay}" />
@@ -554,8 +563,8 @@
                             <Grid Classes="SettingsContentGrid" ColumnDefinitions="*, 150">
                                 <TextBlock Classes="SettingsName" Text="{localization:Translate settings.misc.enableGameMode}" />
                                 <ToggleSwitch
-                                    Grid.Column="1"
                                     Classes="SettingsSwitch"
+                                    Grid.Column="1"
                                     IsChecked="{Binding Config.CoreConfig.Misc.EnableFeralGameMode, Mode=TwoWay}"
                                     IsEnabled="{Binding IsLinux}" />
                             </Grid>
@@ -564,8 +573,8 @@
                             <Grid Classes="SettingsContentGrid" ColumnDefinitions="*, 150">
                                 <TextBlock Classes="SettingsName" Text="{localization:Translate settings.misc.enableMangoHud}" />
                                 <ToggleSwitch
-                                    Grid.Column="1"
                                     Classes="SettingsSwitch"
+                                    Grid.Column="1"
                                     IsChecked="{Binding Config.CoreConfig.Misc.EnableMangoHud, Mode=TwoWay}"
                                     IsEnabled="{Binding IsLinux}" />
                             </Grid>
@@ -574,8 +583,8 @@
                             <Grid Classes="SettingsContentGrid" ColumnDefinitions="*, 150">
                                 <TextBlock Classes="SettingsName" Text="{localization:Translate settings.misc.useDedicatedGpu}" />
                                 <ToggleSwitch
-                                    Grid.Column="1"
                                     Classes="SettingsSwitch"
+                                    Grid.Column="1"
                                     IsChecked="{Binding Config.CoreConfig.Misc.UseDedicatedGpu, Mode=TwoWay}" />
                             </Grid>
                         </StackPanel>
