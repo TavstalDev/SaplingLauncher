@@ -81,7 +81,7 @@ public partial class EditInstanceWindow : LauncherWindow<EditInstanceViewModel>
     protected override void OnOpened(EventArgs e)
     {
         base.OnOpened(e);
-        _discordPresenceService.Update("Editing instance...");
+        _discordPresenceService.Update(ERpcState.Editing);
     }
 
     /// <summary>
@@ -91,7 +91,7 @@ public partial class EditInstanceWindow : LauncherWindow<EditInstanceViewModel>
     protected override void OnClosed(EventArgs e)
     {
         base.OnClosed(e);
-        _discordPresenceService.Update("Browsing instances...");
+        _discordPresenceService.Update(ERpcState.Browsing);
         _eventService.RaiseInstanceUpdated(_instanceId);
     }
 

@@ -28,6 +28,16 @@ public interface IEventService
 
     #endregion
 
+    #region RPC Toggle Event
+
+    public delegate void RPCToggleEventHandler(bool newValue);
+
+    public event RPCToggleEventHandler? OnRPCToggle;
+
+    void RaiseRPCToggle(bool newValue);
+
+    #endregion
+
     #region Accounts Changed Event
 
     /// <summary>

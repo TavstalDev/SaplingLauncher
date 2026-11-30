@@ -39,6 +39,7 @@ public partial class CoreConfigModel : ObservableObject
     {
         Launcher = new LauncherConfigModel
         {
+            EnableDiscordRpc = config.Launcher.EnableDiscordRpc,
             EnableAutomaticUpdates = config.Launcher.EnableAutomaticUpdates,
             UpdateInterval = config.Launcher.UpdateInterval,
             Language = config.Launcher.Language,

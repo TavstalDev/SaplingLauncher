@@ -25,6 +25,15 @@ public class EventService : IEventService
     }
 
     /// <inheritdoc />
+    public event IEventService.RPCToggleEventHandler? OnRPCToggle;
+
+    /// <inheritdoc />
+    public void RaiseRPCToggle(bool newValue)
+    {
+        OnRPCToggle?.Invoke(newValue);
+    }
+
+    /// <inheritdoc />
     public event IEventService.AccountsChangedEventHandler? OnAccountsChanged;
 
     /// <inheritdoc />

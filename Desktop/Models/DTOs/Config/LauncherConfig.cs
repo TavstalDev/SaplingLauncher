@@ -15,6 +15,7 @@ public class LauncherConfig
     /// </summary>
     public LauncherConfig()
     {
+        EnableDiscordRpc = true;
         EnableAutomaticUpdates = true;
         UpdateInterval = 24; // Default to 24 hours
         NextUpdateCheck = DateTime.MinValue; // Default to never checked
@@ -38,6 +39,7 @@ public class LauncherConfig
     /// <param name="workingDir">The work directory to be used.</param>
     public LauncherConfig(string workingDir)
     {
+        EnableDiscordRpc = true;
         EnableAutomaticUpdates = true;
         UpdateInterval = 24; // Default to 24 hours
         NextUpdateCheck = DateTime.MinValue; // Default to never checked
@@ -57,6 +59,7 @@ public class LauncherConfig
     /// <summary>
     ///     Creates a new instance with the given values.
     /// </summary>
+    /// <param name="enableDiscordRpc">Whether discord rich presence client is enabled.</param>
     /// <param name="enableAutomaticUpdates">Whether automatic updates are enabled.</param>
     /// <param name="updateInterval">The update interval in hours.</param>
     /// <param name="nextUpdateCheck">The date and time of the next update check.</param>
@@ -71,11 +74,13 @@ public class LauncherConfig
     /// <param name="manifestsDirectoryPath">The path to the manifests folder.</param>
     /// <param name="translationsDirectoryPath">The path to the translations folder.</param>
     /// <param name="versionsDirectoryPath">The path to the versions folder.</param>
-    public LauncherConfig(bool enableAutomaticUpdates, uint updateInterval, DateTime nextUpdateCheck, string language,
+    public LauncherConfig(bool enableDiscordRpc,
+        bool enableAutomaticUpdates, uint updateInterval, DateTime nextUpdateCheck, string language,
         EThemeType theme, string assetsDirectoryPath, string cacheDirectoryPath, string iconsDirectoryPath,
         string instancesDirectoryPath, string javaDirectoryPath, string librariesDirectoryPath,
         string manifestsDirectoryPath, string translationsDirectoryPath, string versionsDirectoryPath)
     {
+        EnableDiscordRpc = enableDiscordRpc;
         EnableAutomaticUpdates = enableAutomaticUpdates;
         UpdateInterval = updateInterval;
         NextUpdateCheck = nextUpdateCheck;
@@ -91,6 +96,9 @@ public class LauncherConfig
         TranslationsDirectoryPath = translationsDirectoryPath;
         VersionsDirectoryPath = versionsDirectoryPath;
     }
+
+    [JsonPropertyName("enableDiscordRpc")]
+    public bool EnableDiscordRpc { get; set; }
 
     /// <summary>
     ///     Gets or sets a value that indicates whether automatic updates are enabled.

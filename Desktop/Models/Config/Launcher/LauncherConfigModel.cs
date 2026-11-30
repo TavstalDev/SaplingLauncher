@@ -16,6 +16,7 @@ public partial class LauncherConfigModel : ObservableObject
     /// <summary>
     ///     Creates a new instance with the given settings.
     /// </summary>
+    /// <param name="enableDiscordRpc">Whether discord rich presence client is enabled.</param>
     /// <param name="enableAutomaticUpdates">Whether automatic updates are enabled.</param>
     /// <param name="updateInterval">The update interval in minutes.</param>
     /// <param name="language">The language code.</param>
@@ -29,11 +30,13 @@ public partial class LauncherConfigModel : ObservableObject
     /// <param name="manifestsDirectoryPath">The path to the manifests folder.</param>
     /// <param name="translationsDirectoryPath">The path to the translations folder.</param>
     /// <param name="versionsDirectoryPath">The path to the versions folder.</param>
-    public LauncherConfigModel(bool enableAutomaticUpdates, uint updateInterval, string language, EThemeType theme,
+    public LauncherConfigModel(bool enableDiscordRpc,
+        bool enableAutomaticUpdates, uint updateInterval, string language, EThemeType theme,
         string assetsDirectoryPath, string cacheDirectoryPath, string iconsDirectoryPath, string instancesDirectoryPath,
         string javaDirectoryPath, string librariesDirectoryPath, string manifestsDirectoryPath,
         string translationsDirectoryPath, string versionsDirectoryPath)
     {
+        EnableDiscordRpc = enableDiscordRpc;
         EnableAutomaticUpdates = enableAutomaticUpdates;
         UpdateInterval = updateInterval;
         Language = language;
@@ -48,6 +51,9 @@ public partial class LauncherConfigModel : ObservableObject
         TranslationsDirectoryPath = translationsDirectoryPath;
         VersionsDirectoryPath = versionsDirectoryPath;
     }
+
+    [ObservableProperty]
+    public partial bool EnableDiscordRpc { get; set; }
 
     /// <summary>
     ///     Gets or sets a value that indicates whether automatic updates are enabled.

@@ -92,7 +92,7 @@ public partial class MainWindow : LauncherWindow<MainViewModel>
         base.OnOpened(e);
         if (Design.IsDesignMode)
             return;
-        _discordPresenceService.Update("Browsing instances...");
+        _discordPresenceService.Update(ERpcState.Browsing);
         _topLevelProvider.SetActive(this);
     }
 

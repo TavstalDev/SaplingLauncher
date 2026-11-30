@@ -108,7 +108,7 @@ public partial class CreateInstanceWindow : LauncherWindow<CreateInstanceViewMod
     protected override void OnOpened(EventArgs e)
     {
         base.OnOpened(e);
-        _discordPresenceService.Update("Creating instance...");
+        _discordPresenceService.Update(ERpcState.Creating);
     }
 
     /// <summary>
@@ -118,7 +118,7 @@ public partial class CreateInstanceWindow : LauncherWindow<CreateInstanceViewMod
     protected override void OnClosed(EventArgs e)
     {
         base.OnClosed(e);
-        _discordPresenceService.Update("Browsing instances...");
+        _discordPresenceService.Update(ERpcState.Browsing);
     }
 
     #endregion

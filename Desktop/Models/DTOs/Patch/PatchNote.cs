@@ -9,24 +9,10 @@ namespace Tavstal.SaplingLauncher.Desktop.Models.DTOs.Patch;
 public class PatchNote
 {
     /// <summary>
-    ///     Creates a new patch note.
-    /// </summary>
-    /// <param name="title">The title of the patch note.</param>
-    /// <param name="content">The content of the patch note.</param>
-    /// <param name="url">The URL with more details.</param>
-    public PatchNote(string title, string content, string url)
-    {
-        Title = title;
-        var safeMarkdown = content ?? string.Empty;
-        Content = safeMarkdown;
-        Url = url;
-    }
-
-    /// <summary>
     ///     Gets or sets the title of the patch note.
     /// </summary>
     [JsonPropertyName("title")]
-    public string Title { get; set; }
+    public string Title { get; set; } = string.Empty;
 
     /// <summary>
     ///     Sets the title from the alternate JSON field.
@@ -42,7 +28,7 @@ public class PatchNote
     ///     Gets or sets the content of the patch note.
     /// </summary>
     [JsonPropertyName("content")]
-    public string Content { get; set; }
+    public string Content { get; set; } = string.Empty;
 
     /// <summary>
     ///     Sets the content from the alternate JSON field.
@@ -58,7 +44,7 @@ public class PatchNote
     ///     Gets or sets the URL with more details.
     /// </summary>
     [JsonPropertyName("url")]
-    public string Url { get; set; }
+    public string Url { get; set; } = string.Empty;
 
     /// <summary>
     ///     Sets the URL from the alternate JSON field.
@@ -74,7 +60,7 @@ public class PatchNote
     ///     Gets or sets the author of the patch note.
     /// </summary>
     [JsonPropertyName("author")]
-    public PatchAuthor Author { get; set; }
+    public PatchAuthor? Author { get; set; }
 
     /// <summary>
     ///     Gets or sets whether this patch note is for a pre-release.
