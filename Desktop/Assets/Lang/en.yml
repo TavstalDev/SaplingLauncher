@@ -95,6 +95,9 @@
     "accounts":
       "title": "Accounts"
       "empty": "No accounts found. Add one to start playing."
+      "active": "ACTIVE"
+      "other": "OTHER ACCOUNTS"
+      "in-use": "IN USE"
     "skins":
       "title": "Skins"
       "preview": "PREVIEW"
