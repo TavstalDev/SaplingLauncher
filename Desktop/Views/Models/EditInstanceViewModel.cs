@@ -65,13 +65,13 @@ public partial class EditInstanceViewModel : LauncherObservableObject
     /// </summary>
     public EditInstanceViewModel()
     {
-        Mods = new EditInstanceViewModel_Mods();
-        ResourcePacks = new EditInstanceViewModel_ResourcePacks();
-        Screenshots = new EditInstanceViewModel_Screenshots();
-        Servers = new EditInstanceViewModel_Servers();
-        Settings = new EditInstanceViewModel_Settings();
-        ShaderPacks = new EditInstanceViewModel_ShaderPacks();
-        Worlds = new EditInstanceViewModel_Worlds();
+        Mods = new EditInstanceViewModelMods();
+        ResourcePacks = new EditInstanceViewModelResourcePacks();
+        Screenshots = new EditInstanceViewModelScreenshots();
+        Servers = new EditInstanceViewModelServers();
+        Settings = new EditInstanceViewModelSettings();
+        ShaderPacks = new EditInstanceViewModelShaderPacks();
+        Worlds = new EditInstanceViewModelWorlds();
     }
 
     /// <summary>
@@ -102,20 +102,20 @@ public partial class EditInstanceViewModel : LauncherObservableObject
         _screenService = screenService;
         _filePickerService = filePickerService;
 
-        Mods = new EditInstanceViewModel_Mods(instance, () => GameDirectory, launcherStore, bitmapService,
+        Mods = new EditInstanceViewModelMods(instance, () => GameDirectory, launcherStore, bitmapService,
             dialogService);
         Mods.OnResourcesUpdated += OnResourcesUpdated;
-        ResourcePacks = new EditInstanceViewModel_ResourcePacks(instance, () => GameDirectory,
+        ResourcePacks = new EditInstanceViewModelResourcePacks(instance, () => GameDirectory,
             launcherStore, bitmapService, dialogService);
         ResourcePacks.OnResourcesUpdated += OnResourcesUpdated;
-        Screenshots = new EditInstanceViewModel_Screenshots(() => GameDirectory, bitmapService, filePickerService);
-        Servers = new EditInstanceViewModel_Servers(() => GameDirectory, bitmapService);
-        Settings = new EditInstanceViewModel_Settings(instance.Id, launcherStore, translationService, eventService,
+        Screenshots = new EditInstanceViewModelScreenshots(() => GameDirectory, bitmapService, filePickerService);
+        Servers = new EditInstanceViewModelServers(() => GameDirectory, bitmapService);
+        Settings = new EditInstanceViewModelSettings(instance.Id, launcherStore, translationService, eventService,
             filePickerService, dialogService);
-        ShaderPacks = new EditInstanceViewModel_ShaderPacks(instance, () => GameDirectory, launcherStore, bitmapService,
+        ShaderPacks = new EditInstanceViewModelShaderPacks(instance, () => GameDirectory, launcherStore, bitmapService,
             dialogService);
         ShaderPacks.OnResourcesUpdated += OnResourcesUpdated;
-        Worlds = new EditInstanceViewModel_Worlds(() => GameDirectory, bitmapService, filePickerService);
+        Worlds = new EditInstanceViewModelWorlds(() => GameDirectory, bitmapService, filePickerService);
 
         if (Design.IsDesignMode)
             return;
@@ -130,37 +130,37 @@ public partial class EditInstanceViewModel : LauncherObservableObject
     /// <summary>
     ///     Manages the mods of the instance.
     /// </summary>
-    public EditInstanceViewModel_Mods Mods { get; }
+    public EditInstanceViewModelMods Mods { get; }
 
     /// <summary>
     ///     Manages the resource packs of the instance.
     /// </summary>
-    public EditInstanceViewModel_ResourcePacks ResourcePacks { get; }
+    public EditInstanceViewModelResourcePacks ResourcePacks { get; }
 
     /// <summary>
     ///     Manages the screenshots of the instance.
     /// </summary>
-    public EditInstanceViewModel_Screenshots Screenshots { get; }
+    public EditInstanceViewModelScreenshots Screenshots { get; }
 
     /// <summary>
     ///     Manages the servers of the instance.
     /// </summary>
-    public EditInstanceViewModel_Servers Servers { get; }
+    public EditInstanceViewModelServers Servers { get; }
 
     /// <summary>
     ///     Manages the settings of the instance.
     /// </summary>
-    public EditInstanceViewModel_Settings Settings { get; }
+    public EditInstanceViewModelSettings Settings { get; }
 
     /// <summary>
     ///     Manages the shader packs of the instance.
     /// </summary>
-    public EditInstanceViewModel_ShaderPacks ShaderPacks { get; }
+    public EditInstanceViewModelShaderPacks ShaderPacks { get; }
 
     /// <summary>
     ///     Manages the worlds of the instance.
     /// </summary>
-    public EditInstanceViewModel_Worlds Worlds { get; }
+    public EditInstanceViewModelWorlds Worlds { get; }
 
     /// <summary>
     ///     Gets a value that indicates whether the launcher runs on Linux.

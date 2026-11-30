@@ -26,7 +26,7 @@ namespace Tavstal.SaplingLauncher.Desktop.Views.Models.MainView;
 /// <summary>
 ///     View-model responsible for managing the "Instances" section of the main view.
 /// </summary>
-public partial class MainViewModel_Instances : LauncherObservableObject
+public partial class MainViewModelInstances : LauncherObservableObject
 {
     private readonly IDialogService _dialogService = null!;
     private readonly IEventService _eventService = null!;
@@ -39,7 +39,7 @@ public partial class MainViewModel_Instances : LauncherObservableObject
     /// <summary>
     ///     Creates an empty view model for the XAML designer.
     /// </summary>
-    public MainViewModel_Instances()
+    public MainViewModelInstances()
     {
     }
 
@@ -52,14 +52,14 @@ public partial class MainViewModel_Instances : LauncherObservableObject
     /// <param name="instanceModelFactory">The factory that creates instance models.</param>
     /// <param name="filePickerService">The service that opens file pickers.</param>
     /// <param name="dialogService">The service that shows dialogs.</param>
-    public MainViewModel_Instances(ILauncherStore launcherStore, ITranslationService translationService,
+    public MainViewModelInstances(ILauncherStore launcherStore, ITranslationService translationService,
         IEventService eventService, IInstanceModelFactory instanceModelFactory,
         IFilePickerService filePickerService, IDialogService dialogService)
     {
         if (Design.IsDesignMode)
             return;
 
-        _logger = Program.Services.GetRequiredService<IBeaconLogger<MainViewModel_Instances>>();
+        _logger = Program.Services.GetRequiredService<IBeaconLogger<MainViewModelInstances>>();
         _launcherStore = launcherStore;
         _translationService = translationService;
         _eventService = eventService;

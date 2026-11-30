@@ -21,7 +21,7 @@ namespace Tavstal.SaplingLauncher.Desktop.Views.Models.EditInstance;
 /// <summary>
 ///     Handles the servers tab of the instance editor.
 /// </summary>
-public partial class EditInstanceViewModel_Servers : LauncherObservableObject
+public partial class EditInstanceViewModelServers : LauncherObservableObject
 {
     private readonly IBitmapService _bitmapService = null!;
     private readonly Func<string?> _getGameDirectory = () => null;
@@ -30,17 +30,17 @@ public partial class EditInstanceViewModel_Servers : LauncherObservableObject
     /// <summary>
     ///     Creates an empty view-model.
     /// </summary>
-    public EditInstanceViewModel_Servers() { }
+    public EditInstanceViewModelServers() { }
 
     /// <summary>
     ///     Creates the view-model for one instance.
     /// </summary>
     /// <param name="getGameDirectory">Returns the game directory of the instance.</param>
     /// <param name="bitmapService">The service used to load and release icons.</param>
-    public EditInstanceViewModel_Servers(Func<string?> getGameDirectory, IBitmapService bitmapService) : this()
+    public EditInstanceViewModelServers(Func<string?> getGameDirectory, IBitmapService bitmapService) : this()
     {
         _getGameDirectory = getGameDirectory;
-        _logger = Program.Services.GetRequiredService<IBeaconLogger<EditInstanceViewModel_Servers>>();
+        _logger = Program.Services.GetRequiredService<IBeaconLogger<EditInstanceViewModelServers>>();
         _bitmapService = bitmapService;
     }
 

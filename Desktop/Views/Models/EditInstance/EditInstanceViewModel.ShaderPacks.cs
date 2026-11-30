@@ -31,7 +31,7 @@ namespace Tavstal.SaplingLauncher.Desktop.Views.Models.EditInstance;
 /// <summary>
 ///     Handles the shader packs tab of the instance editor.
 /// </summary>
-public partial class EditInstanceViewModel_ShaderPacks : LauncherObservableObject
+public partial class EditInstanceViewModelShaderPacks : LauncherObservableObject
 {
     private readonly IBitmapService _bitmapService = null!;
     private readonly IDialogService _dialogService = null!;
@@ -45,7 +45,7 @@ public partial class EditInstanceViewModel_ShaderPacks : LauncherObservableObjec
     /// <summary>
     ///     Creates the view-model and sets up the shader pack filter.
     /// </summary>
-    public EditInstanceViewModel_ShaderPacks()
+    public EditInstanceViewModelShaderPacks()
     {
         FilteredShaderPacks =
             new ReadOnlyObservableCollection<ResourceBaseModel>([]);
@@ -84,7 +84,7 @@ public partial class EditInstanceViewModel_ShaderPacks : LauncherObservableObjec
     /// <param name="dialogService">The service used to show dialogs.</param>
     [RequiresUnreferencedCode(
         "Trimming may break this functionality if not configured to preserve the necessary members.")]
-    public EditInstanceViewModel_ShaderPacks(InstanceModel instance, Func<string?> getGameDirectory,
+    public EditInstanceViewModelShaderPacks(InstanceModel instance, Func<string?> getGameDirectory,
         ILauncherStore launcherStore,
         IBitmapService bitmapService, IDialogService dialogService) : this()
     {
@@ -93,7 +93,7 @@ public partial class EditInstanceViewModel_ShaderPacks : LauncherObservableObjec
 
         _instance = instance;
         _getGameDirectory = getGameDirectory;
-        _logger = Program.Services.GetRequiredService<IBeaconLogger<EditInstanceViewModel_ShaderPacks>>();
+        _logger = Program.Services.GetRequiredService<IBeaconLogger<EditInstanceViewModelShaderPacks>>();
         _launcherStore = launcherStore;
         _bitmapService = bitmapService;
         _dialogService = dialogService;

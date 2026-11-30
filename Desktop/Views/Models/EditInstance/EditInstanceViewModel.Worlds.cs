@@ -27,7 +27,7 @@ namespace Tavstal.SaplingLauncher.Desktop.Views.Models.EditInstance;
 /// <summary>
 ///     Handles the worlds tab of the instance editor.
 /// </summary>
-public partial class EditInstanceViewModel_Worlds : LauncherObservableObject
+public partial class EditInstanceViewModelWorlds : LauncherObservableObject
 {
     private readonly IBitmapService _bitmapService = null!;
     private readonly IFilePickerService _filePickerService = null!;
@@ -37,7 +37,7 @@ public partial class EditInstanceViewModel_Worlds : LauncherObservableObject
     /// <summary>
     ///     Creates an empty view-model.
     /// </summary>
-    public EditInstanceViewModel_Worlds() { }
+    public EditInstanceViewModelWorlds() { }
 
     /// <summary>
     ///     Creates the view-model for one instance.
@@ -45,14 +45,14 @@ public partial class EditInstanceViewModel_Worlds : LauncherObservableObject
     /// <param name="getGameDirectory">Returns the game directory of the instance.</param>
     /// <param name="bitmapService">The service used to load and release icons.</param>
     /// <param name="filePickerService">The service used to work with files and the clipboard.</param>
-    public EditInstanceViewModel_Worlds(Func<string?> getGameDirectory, IBitmapService bitmapService,
+    public EditInstanceViewModelWorlds(Func<string?> getGameDirectory, IBitmapService bitmapService,
         IFilePickerService filePickerService) : this()
     {
         if (Design.IsDesignMode)
             return;
 
         _getGameDirectory = getGameDirectory;
-        _logger = Program.Services.GetRequiredService<IBeaconLogger<EditInstanceViewModel_Worlds>>();
+        _logger = Program.Services.GetRequiredService<IBeaconLogger<EditInstanceViewModelWorlds>>();
         _bitmapService = bitmapService;
         _filePickerService = filePickerService;
     }

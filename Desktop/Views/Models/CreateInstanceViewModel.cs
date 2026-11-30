@@ -39,9 +39,9 @@ public partial class CreateInstanceViewModel : LauncherObservableObject, ILaunch
     /// </summary>
     public CreateInstanceViewModel()
     {
-        Custom = new CreateInstanceViewModel_Custom();
-        Modpack = new CreateInstanceViewModel_Modpack();
-        Import = new CreateInstanceViewModel_Import();
+        Custom = new CreateInstanceViewModelCustom();
+        Modpack = new CreateInstanceViewModelModpack();
+        Import = new CreateInstanceViewModelImport();
     }
 
     /// <summary>
@@ -69,13 +69,13 @@ public partial class CreateInstanceViewModel : LauncherObservableObject, ILaunch
         _manifestService = manifestService;
         _windowFactory = windowFactory;
 
-        Custom = new CreateInstanceViewModel_Custom(screenService, launcherStore, translationService,
+        Custom = new CreateInstanceViewModelCustom(screenService, launcherStore, translationService,
             manifestService, bitmapService, eventService, dialogService);
         Custom.OnCloseRequested += OnCloseRequested;
-        Modpack = new CreateInstanceViewModel_Modpack(this, screenService, launcherStore, translationService,
+        Modpack = new CreateInstanceViewModelModpack(this, screenService, launcherStore, translationService,
             httpService, metaCacheService, bitmapService, eventService, modrinthPackageService, dialogService);
         Modpack.OnCloseRequested += OnCloseRequested;
-        Import = new CreateInstanceViewModel_Import(this, screenService, launcherStore, translationService,
+        Import = new CreateInstanceViewModelImport(this, screenService, launcherStore, translationService,
             httpService, eventService, modrinthPackageService, dialogService, filePickerService);
         Import.OnCloseRequested += OnCloseRequested;
 
@@ -89,17 +89,17 @@ public partial class CreateInstanceViewModel : LauncherObservableObject, ILaunch
     /// <summary>
     ///     Gets the view model of the Custom tab.
     /// </summary>
-    public CreateInstanceViewModel_Custom Custom { get; }
+    public CreateInstanceViewModelCustom Custom { get; }
 
     /// <summary>
     ///     Gets the view model of the Modpack tab.
     /// </summary>
-    public CreateInstanceViewModel_Modpack Modpack { get; }
+    public CreateInstanceViewModelModpack Modpack { get; }
 
     /// <summary>
     ///     Gets the view model of the Import tab.
     /// </summary>
-    public CreateInstanceViewModel_Import Import { get; }
+    public CreateInstanceViewModelImport Import { get; }
 
     /// <summary>
     ///     Gets or sets the selected tab.

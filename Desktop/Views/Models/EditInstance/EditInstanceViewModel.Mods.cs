@@ -31,7 +31,7 @@ namespace Tavstal.SaplingLauncher.Desktop.Views.Models.EditInstance;
 /// <summary>
 ///     Handles the mods tab of the instance editor.
 /// </summary>
-public partial class EditInstanceViewModel_Mods : LauncherObservableObject
+public partial class EditInstanceViewModelMods : LauncherObservableObject
 {
     private readonly IBitmapService _bitmapService = null!;
     private readonly IDialogService _dialogService = null!;
@@ -47,7 +47,7 @@ public partial class EditInstanceViewModel_Mods : LauncherObservableObject
     /// </summary>
     [RequiresUnreferencedCode(
         "Trimming may break this functionality if not configured to preserve the necessary members.")]
-    public EditInstanceViewModel_Mods()
+    public EditInstanceViewModelMods()
     {
         if (Design.IsDesignMode)
         {
@@ -87,13 +87,13 @@ public partial class EditInstanceViewModel_Mods : LauncherObservableObject
     /// <param name="dialogService">The service used to show dialogs.</param>
     [RequiresUnreferencedCode(
         "Trimming may break this functionality if not configured to preserve the necessary members.")]
-    public EditInstanceViewModel_Mods(InstanceModel instance, Func<string?> getGameDirectory,
+    public EditInstanceViewModelMods(InstanceModel instance, Func<string?> getGameDirectory,
         ILauncherStore launcherStore,
         IBitmapService bitmapService, IDialogService dialogService) : this()
     {
         _instance = instance;
         _getGameDirectory = getGameDirectory;
-        _logger = Program.Services.GetRequiredService<IBeaconLogger<EditInstanceViewModel_Mods>>();
+        _logger = Program.Services.GetRequiredService<IBeaconLogger<EditInstanceViewModelMods>>();
         _launcherStore = launcherStore;
         _bitmapService = bitmapService;
         _dialogService = dialogService;

@@ -18,7 +18,7 @@ namespace Tavstal.SaplingLauncher.Desktop.Views.Models.EditInstance;
 /// <summary>
 ///     Handles the screenshots tab of the instance editor.
 /// </summary>
-public partial class EditInstanceViewModel_Screenshots : LauncherObservableObject
+public partial class EditInstanceViewModelScreenshots : LauncherObservableObject
 {
     private readonly IBitmapService _bitmapService = null!;
     private readonly IFilePickerService _filePickerService = null!;
@@ -27,7 +27,7 @@ public partial class EditInstanceViewModel_Screenshots : LauncherObservableObjec
     /// <summary>
     ///     Creates an empty view-model.
     /// </summary>
-    public EditInstanceViewModel_Screenshots() { }
+    public EditInstanceViewModelScreenshots() { }
 
     /// <summary>
     ///     Creates the view-model for one instance.
@@ -35,7 +35,7 @@ public partial class EditInstanceViewModel_Screenshots : LauncherObservableObjec
     /// <param name="getGameDirectory">Returns the game directory of the instance.</param>
     /// <param name="bitmapService">The service used to load and release images.</param>
     /// <param name="filePickerService">The service used to work with files and the clipboard.</param>
-    public EditInstanceViewModel_Screenshots(Func<string?> getGameDirectory, IBitmapService bitmapService,
+    public EditInstanceViewModelScreenshots(Func<string?> getGameDirectory, IBitmapService bitmapService,
         IFilePickerService filePickerService) : this()
     {
         _getGameDirectory = getGameDirectory;

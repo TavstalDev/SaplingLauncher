@@ -37,7 +37,7 @@ namespace Tavstal.SaplingLauncher.Desktop.Views.Models.CreateInstance;
 ///     A view model for the Modpack tab of the Create Instance window. It searches for modpacks and installs the
 ///     selected one.
 /// </summary>
-public partial class CreateInstanceViewModel_Modpack : LauncherObservableObject
+public partial class CreateInstanceViewModelModpack : LauncherObservableObject
 {
     private readonly IBitmapService _bitmapService = null!;
     private readonly IDialogService _dialogService = null!;
@@ -55,7 +55,7 @@ public partial class CreateInstanceViewModel_Modpack : LauncherObservableObject
     /// <summary>
     ///     Creates an empty view model for the XAML designer.
     /// </summary>
-    public CreateInstanceViewModel_Modpack()
+    public CreateInstanceViewModelModpack()
     {
         _screenService = null!;
     }
@@ -73,7 +73,7 @@ public partial class CreateInstanceViewModel_Modpack : LauncherObservableObject
     /// <param name="eventService">The service that raises and listens to events.</param>
     /// <param name="modrinthPackageService">The service that imports modpacks and instances.</param>
     /// <param name="dialogService">The service that shows dialogs.</param>
-    public CreateInstanceViewModel_Modpack(ILauncherProgress progress,
+    public CreateInstanceViewModelModpack(ILauncherProgress progress,
         IScreenService screenService, ILauncherStore launcherStore,
         ITranslationService translationService, IHttpService httpService, IMetaCacheService metaCacheService,
         IBitmapService bitmapService, IEventService eventService, ModrinthPackageService modrinthPackageService,
@@ -84,7 +84,7 @@ public partial class CreateInstanceViewModel_Modpack : LauncherObservableObject
 
         _progress = progress;
         _screenService = screenService;
-        _logger = Program.Services.GetRequiredService<IBeaconLogger<CreateInstanceViewModel_Modpack>>();
+        _logger = Program.Services.GetRequiredService<IBeaconLogger<CreateInstanceViewModelModpack>>();
         _httpService = httpService;
         _translationService = translationService;
         _bitmapService = bitmapService;

@@ -11,7 +11,7 @@ namespace Tavstal.SaplingLauncher.Desktop.Views.Models.MainView;
 /// <summary>
 ///     The view model for the "About" page. It shows version and license information.
 /// </summary>
-public partial class MainViewModel_About : LauncherObservableObject
+public partial class MainViewModelAbout : LauncherObservableObject
 {
     /// <summary>
     ///     Gets the launcher version.

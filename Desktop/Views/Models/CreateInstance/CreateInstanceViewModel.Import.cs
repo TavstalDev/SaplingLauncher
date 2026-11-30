@@ -27,7 +27,7 @@ namespace Tavstal.SaplingLauncher.Desktop.Views.Models.CreateInstance;
 ///     A view model for the Import tab of the Create Instance window. It imports an instance from a file or a web
 ///     address.
 /// </summary>
-public partial class CreateInstanceViewModel_Import : LauncherObservableObject
+public partial class CreateInstanceViewModelImport : LauncherObservableObject
 {
     private readonly IDialogService _dialogService = null!;
     private readonly IEventService _eventService = null!;
@@ -43,7 +43,7 @@ public partial class CreateInstanceViewModel_Import : LauncherObservableObject
     /// <summary>
     ///     Creates an empty view model for the XAML designer.
     /// </summary>
-    public CreateInstanceViewModel_Import()
+    public CreateInstanceViewModelImport()
     {
         _screenService = null!;
     }
@@ -60,7 +60,7 @@ public partial class CreateInstanceViewModel_Import : LauncherObservableObject
     /// <param name="modrinthPackageService">The service that imports modpacks and instances.</param>
     /// <param name="dialogService">The service that shows dialogs.</param>
     /// <param name="filePickerService">The service that opens file pickers.</param>
-    public CreateInstanceViewModel_Import(ILauncherProgress progress, IScreenService screenService,
+    public CreateInstanceViewModelImport(ILauncherProgress progress, IScreenService screenService,
         ILauncherStore launcherStore, ITranslationService translationService,
         IHttpService httpService, IEventService eventService, ModrinthPackageService modrinthPackageService,
         IDialogService dialogService, IFilePickerService filePickerService)
@@ -70,7 +70,7 @@ public partial class CreateInstanceViewModel_Import : LauncherObservableObject
 
         _progress = progress;
         _screenService = screenService;
-        _logger = Program.Services.GetRequiredService<IBeaconLogger<CreateInstanceViewModel_Import>>();
+        _logger = Program.Services.GetRequiredService<IBeaconLogger<CreateInstanceViewModelImport>>();
         _httpService = httpService;
         _translationService = translationService;
         _launcherStore = launcherStore;

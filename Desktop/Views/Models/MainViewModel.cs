@@ -38,10 +38,10 @@ public partial class MainViewModel : LauncherObservableObject
     /// </summary>
     public MainViewModel()
     {
-        Accounts = new MainViewModel_Accounts();
-        About = new MainViewModel_About();
-        Config = new MainViewModel_Config();
-        Instances = new MainViewModel_Instances();
+        Accounts = new MainViewModelAccounts();
+        About = new MainViewModelAbout();
+        Config = new MainViewModelConfig();
+        Instances = new MainViewModelInstances();
     }
 
     /// <summary>
@@ -72,13 +72,13 @@ public partial class MainViewModel : LauncherObservableObject
         _launcherStore = launcherStore;
         _screenService = screenService;
 
-        Accounts = new MainViewModel_Accounts(launcherStore, translationService, microsoftAuthService,
+        Accounts = new MainViewModelAccounts(launcherStore, translationService, microsoftAuthService,
             mojangSkinService,
             bitmapService, eventService, encryptionService, dialogService, filePickerService);
-        About = new MainViewModel_About();
-        Config = new MainViewModel_Config(_launcherStore, eventService, filePickerService, dialogService,
+        About = new MainViewModelAbout();
+        Config = new MainViewModelConfig(_launcherStore, eventService, filePickerService, dialogService,
             translationService);
-        Instances = new MainViewModel_Instances(_launcherStore, translationService, eventService,
+        Instances = new MainViewModelInstances(_launcherStore, translationService, eventService,
             instanceModelFactory, filePickerService, dialogService);
 
         Initialization = InitAsync();
@@ -132,22 +132,22 @@ public partial class MainViewModel : LauncherObservableObject
     /// <summary>
     ///     Gets the view model for the accounts page.
     /// </summary>
-    public MainViewModel_Accounts Accounts { get; } = null!;
+    public MainViewModelAccounts Accounts { get; } = null!;
 
     /// <summary>
     ///     Gets the view model for the "About" page.
     /// </summary>
-    public MainViewModel_About About { get; } = null!;
+    public MainViewModelAbout About { get; } = null!;
 
     /// <summary>
     ///     Gets the view model for the settings page.
     /// </summary>
-    public MainViewModel_Config Config { get; } = null!;
+    public MainViewModelConfig Config { get; } = null!;
 
     /// <summary>
     ///     Gets the view model for the instances page.
     /// </summary>
-    public MainViewModel_Instances Instances { get; } = null!;
+    public MainViewModelInstances Instances { get; } = null!;
 
     /// <summary>
     ///     Gets or sets a value that indicates whether the launcher is loading.

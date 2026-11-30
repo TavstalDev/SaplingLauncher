@@ -33,7 +33,7 @@ using ImageHelper = Tavstal.SaplingLauncher.Desktop.Helpers.ImageHelper;
 
 namespace Tavstal.SaplingLauncher.Desktop.Views.Models.MainView;
 
-public partial class MainViewModel_Accounts : LauncherObservableObject
+public partial class MainViewModelAccounts : LauncherObservableObject
 {
     private readonly IMicrosoftAuthService _authService = null!;
     private readonly IBitmapService _bitmapService = null!;
@@ -49,7 +49,7 @@ public partial class MainViewModel_Accounts : LauncherObservableObject
     /// <summary>
     ///     Creates a view model for the XAML designer.
     /// </summary>
-    public MainViewModel_Accounts()
+    public MainViewModelAccounts()
     {
         if (!Design.IsDesignMode)
             return;
@@ -69,7 +69,7 @@ public partial class MainViewModel_Accounts : LauncherObservableObject
     /// <param name="encryptionService">The service that encrypts and decrypts data.</param>
     /// <param name="dialogService">The service that shows dialogs.</param>
     /// <param name="filePickerService">The service that opens file pickers.</param>
-    public MainViewModel_Accounts(ILauncherStore launcherStore, ITranslationService translationService,
+    public MainViewModelAccounts(ILauncherStore launcherStore, ITranslationService translationService,
         IMicrosoftAuthService microsoftAuthService, IMojangSkinService mojangSkinService, IBitmapService bitmapService,
         IEventService eventService, IEncryptionService encryptionService, IDialogService dialogService,
         IFilePickerService filePickerService)
@@ -81,7 +81,7 @@ public partial class MainViewModel_Accounts : LauncherObservableObject
             return;
         }
 
-        _logger = Program.Services.GetRequiredService<IBeaconLogger<MainViewModel_Accounts>>();
+        _logger = Program.Services.GetRequiredService<IBeaconLogger<MainViewModelAccounts>>();
         _launcherStore = launcherStore;
         _translationService = translationService;
         _authService = microsoftAuthService;

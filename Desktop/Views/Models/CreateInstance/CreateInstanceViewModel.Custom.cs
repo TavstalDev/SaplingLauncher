@@ -39,7 +39,7 @@ namespace Tavstal.SaplingLauncher.Desktop.Views.Models.CreateInstance;
 ///     A view model for the Custom tab of the Create Instance window. It lets the user pick a Minecraft version,
 ///     an optional mod loader and an icon.
 /// </summary>
-public partial class CreateInstanceViewModel_Custom : LauncherObservableObject
+public partial class CreateInstanceViewModelCustom : LauncherObservableObject
 {
     private readonly IBitmapService _bitmapService = null!;
     private readonly IDialogService _dialogService = null!;
@@ -53,7 +53,7 @@ public partial class CreateInstanceViewModel_Custom : LauncherObservableObject
     /// <summary>
     ///     Creates an empty view model for the XAML designer.
     /// </summary>
-    public CreateInstanceViewModel_Custom()
+    public CreateInstanceViewModelCustom()
     {
         MinecraftVersions =
             new ReadOnlyObservableCollection<MinecraftVersion>([]);
@@ -70,7 +70,7 @@ public partial class CreateInstanceViewModel_Custom : LauncherObservableObject
     /// <param name="bitmapService">The service that loads and releases images.</param>
     /// <param name="eventService">The service that raises and listens to events.</param>
     /// <param name="dialogService">The service that shows dialogs.</param>
-    public CreateInstanceViewModel_Custom(IScreenService screenService,
+    public CreateInstanceViewModelCustom(IScreenService screenService,
         ILauncherStore launcherStore, ITranslationService translationService,
         IManifestService manifestService, IBitmapService bitmapService, IEventService eventService,
         IDialogService dialogService)
@@ -85,7 +85,7 @@ public partial class CreateInstanceViewModel_Custom : LauncherObservableObject
         }
 
         _screenService = screenService;
-        _logger = Program.Services.GetRequiredService<IBeaconLogger<CreateInstanceViewModel_Custom>>();
+        _logger = Program.Services.GetRequiredService<IBeaconLogger<CreateInstanceViewModelCustom>>();
         _translationService = translationService;
         _launcherStore = launcherStore;
         _bitmapService = bitmapService;

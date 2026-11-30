@@ -21,7 +21,7 @@ namespace Tavstal.SaplingLauncher.Desktop.Views.Models.MainView;
 /// <summary>
 ///     The view model for the settings page. It edits and saves the launcher configuration.
 /// </summary>
-public partial class MainViewModel_Config : LauncherObservableObject
+public partial class MainViewModelConfig : LauncherObservableObject
 {
     private readonly IDialogService _dialogService = null!;
     private readonly IEventService _eventService = null!;
@@ -33,7 +33,7 @@ public partial class MainViewModel_Config : LauncherObservableObject
     /// <summary>
     ///     Creates a view model for the XAML designer.
     /// </summary>
-    public MainViewModel_Config()
+    public MainViewModelConfig()
     {
         CoreConfig = new CoreConfigModel(new LauncherConfigModel(), new JavaConfigModel(),
             new MinecraftConfigModel(), new MiscConfigModel());
@@ -47,13 +47,13 @@ public partial class MainViewModel_Config : LauncherObservableObject
     /// <param name="filePickerService">The service that opens file and folder pickers.</param>
     /// <param name="dialogService">The service that shows dialogs.</param>
     /// <param name="translationService">The service that translates text.</param>
-    public MainViewModel_Config(ILauncherStore launcherStore, IEventService eventService,
+    public MainViewModelConfig(ILauncherStore launcherStore, IEventService eventService,
         IFilePickerService filePickerService, IDialogService dialogService, ITranslationService translationService)
     {
         if (Design.IsDesignMode)
             return;
 
-        _logger = Program.Services.GetRequiredService<IBeaconLogger<MainViewModel_Config>>();
+        _logger = Program.Services.GetRequiredService<IBeaconLogger<MainViewModelConfig>>();
         _launcherStore = launcherStore;
         _eventService = eventService;
         _filePickerService = filePickerService;
@@ -246,11 +246,15 @@ public partial class MainViewModel_Config : LauncherObservableObject
         }
 
         var oldSettings = _launcherStore.GetSettings();
+        if (newValue.Launcher.EnableDiscordRpc != oldSettings!.Launcher.EnableDiscordRpc)
+            _eventService.RaiseRPCToggle(newValue.Launcher.EnableDiscordRpc);
+
         var settings = new CoreConfig
         {
             Launcher =
                 new LauncherConfig
                 {
+                    EnableDiscordRpc = newValue.Launcher.EnableDiscordRpc,
                     EnableAutomaticUpdates = newValue.Launcher.EnableAutomaticUpdates,
                     UpdateInterval = newValue.Launcher.UpdateInterval,
                     NextUpdateCheck = oldSettings?.Launcher.NextUpdateCheck ?? DateTime.UtcNow,

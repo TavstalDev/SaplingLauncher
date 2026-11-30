@@ -27,7 +27,7 @@ namespace Tavstal.SaplingLauncher.Desktop.Views.Models.EditInstance;
 /// <summary>
 ///     Handles the settings tab of the instance editor.
 /// </summary>
-public partial class EditInstanceViewModel_Settings : LauncherObservableObject
+public partial class EditInstanceViewModelSettings : LauncherObservableObject
 {
     private readonly IDialogService _dialogService = null!;
     private readonly IEventService _eventService = null!;
@@ -40,7 +40,7 @@ public partial class EditInstanceViewModel_Settings : LauncherObservableObject
     /// <summary>
     ///     Creates the view-model. Used by the designer.
     /// </summary>
-    public EditInstanceViewModel_Settings()
+    public EditInstanceViewModelSettings()
     {
         if (Design.IsDesignMode)
             InstanceConfig = new InstanceConfigModel();
@@ -55,7 +55,7 @@ public partial class EditInstanceViewModel_Settings : LauncherObservableObject
     /// <param name="eventService">The service used to report instance changes.</param>
     /// <param name="filePickerService">The service used to pick files and folders.</param>
     /// <param name="dialogService">The service used to show dialogs.</param>
-    public EditInstanceViewModel_Settings(string instanceId, ILauncherStore launcherStore, ITranslationService
+    public EditInstanceViewModelSettings(string instanceId, ILauncherStore launcherStore, ITranslationService
             translationService, IEventService eventService, IFilePickerService filePickerService,
         IDialogService dialogService) : this()
     {
@@ -63,7 +63,7 @@ public partial class EditInstanceViewModel_Settings : LauncherObservableObject
             return;
 
         _instanceId = instanceId;
-        _logger = Program.Services.GetRequiredService<IBeaconLogger<EditInstanceViewModel_Settings>>();
+        _logger = Program.Services.GetRequiredService<IBeaconLogger<EditInstanceViewModelSettings>>();
         _launcherStore = launcherStore;
         _translationService = translationService;
         _eventService = eventService;
