@@ -53,7 +53,7 @@ public partial class MainViewModelAccounts : LauncherObservableObject
     {
         if (!Design.IsDesignMode)
             return;
-        AccountAvatar =
+        FallbackAvatar =
             ImageHelper.LoadDesignTime("avares://SaplingLauncher/Assets/Images/Placeholders/steve_head.png");
     }
 
@@ -76,7 +76,7 @@ public partial class MainViewModelAccounts : LauncherObservableObject
     {
         if (Design.IsDesignMode)
         {
-            AccountAvatar =
+            FallbackAvatar =
                 ImageHelper.LoadDesignTime("avares://SaplingLauncher/Assets/Images/Placeholders/steve_head.png");
             return;
         }
@@ -92,11 +92,11 @@ public partial class MainViewModelAccounts : LauncherObservableObject
         _dialogService = dialogService;
         _filePickerService = filePickerService;
 
-        AccountAvatar = _bitmapService.GetBitmap("avares://SaplingLauncher/Assets/Images/Placeholders/steve_head.png",
+        FallbackAvatar = _bitmapService.GetBitmap("avares://SaplingLauncher/Assets/Images/Placeholders/steve_head.png",
             BitmapSizes.AccountAvatar);
     }
 
-    [ObservableProperty] public partial BitmapEntry AccountAvatar { get; set; }
+    [ObservableProperty] public partial BitmapEntry FallbackAvatar { get; set; }
 
     [ObservableProperty] public partial BitmapEntry AccountSkinPreview { get; set; } = null!;
 
@@ -143,7 +143,8 @@ public partial class MainViewModelAccounts : LauncherObservableObject
         base.Dispose(disposing);
         _eventService.OnAccountsChanged -= OnAccountUpdated;
 
-        AccountAvatar.Dispose(_bitmapService);
+        foreach (var account in AccountData.Accounts)
+            account.Dispose(_bitmapService);
         foreach (var skin in Skins)
             skin.Dispose(_bitmapService);
         Skins.Clear();
@@ -159,10 +160,10 @@ public partial class MainViewModelAccounts : LauncherObservableObject
     /// <returns>A task that represents the operation.</returns>
     public Task InitAsync(AccountData accountData)
     {
-        AccountData = new AccountDataModel(accountData, _encryptionService);
+        AccountData = new AccountDataModel(accountData, _encryptionService, _launcherStore, _bitmapService);
 
         Account? selectedAccount = AccountData.Accounts.FirstOrDefault(x => x.Id == AccountData.SelectedAccountId);
-        SelectedAccount = selectedAccount != null ? new AccountModel(selectedAccount, true, _encryptionService) : null;
+        SelectedAccount = selectedAccount != null ? new AccountModel(selectedAccount, true, _encryptionService, _launcherStore, _bitmapService) : null;
 
         Dispatcher.UIThread.Invoke(() =>
         {
@@ -194,8 +195,12 @@ public partial class MainViewModelAccounts : LauncherObservableObject
     }
 
     [RelayCommand]
-    private async Task RefreshAccountBtnAsync(Account account, CancellationToken cancellationToken = default)
+    private async Task RefreshAccountBtnAsync(string accountId, CancellationToken cancellationToken = default)
     {
+        var account = AccountData.Accounts.FirstOrDefault(x => x.Id == accountId);
+        if (account == null)
+            return;
+
         if (!account.CanExpire)
             return;
 
@@ -244,13 +249,24 @@ public partial class MainViewModelAccounts : LauncherObservableObject
     }
 
     [RelayCommand]
-    private void RemoveAccountBtn(AccountModel account)
+    private void RemoveAccountBtn(string accountId)
     {
-        AccountData.Accounts.Remove(account);
-        if (account.Id != AccountData.SelectedAccountId)
+        AccountModel? account = AccountData.Accounts.FirstOrDefault(x => x.Id == accountId);
+        if (account == null)
             return;
 
-        AccountData.SelectedAccountId = AccountData.HasAccounts ? AccountData.Accounts.FirstOrDefault()?.Id : null;
+        try
+        {
+            AccountData.Accounts.Remove(account);
+            if (account.Id != AccountData.SelectedAccountId)
+                return;
+
+            AccountData.SelectedAccountId = AccountData.HasAccounts ? AccountData.Accounts.FirstOrDefault()?.Id : null;
+        }
+        finally
+        {
+            _eventService.RaiseAccountsChanged();
+        }
     }
 
     #endregion
@@ -551,7 +567,14 @@ public partial class MainViewModelAccounts : LauncherObservableObject
     private async Task HandleAccountUpdatedAsync(CancellationToken cancellationToken = default)
     {
         var accountData = await _launcherStore.GetAccountDataAsync(cancellationToken);
-        AccountData = new AccountDataModel(accountData, _encryptionService);
+        foreach (var account in AccountData.Accounts)
+        {
+            if (accountData.Accounts.Any(x => x.Id == account.Id))
+                continue;
+            account.Avatar.Dispose(_bitmapService);
+        }
+
+        AccountData = new AccountDataModel(accountData, _encryptionService,  _launcherStore, _bitmapService);
         var selectedAccount = accountData.Accounts.FirstOrDefault(x => x.Id == AccountData.SelectedAccountId);
 
         if (SelectedAccount?.Id != selectedAccount?.Id)
@@ -566,7 +589,7 @@ public partial class MainViewModelAccounts : LauncherObservableObject
             Capes.Clear();
         }
 
-        SelectedAccount = selectedAccount != null ? new AccountModel(selectedAccount, true, _encryptionService) : null;
+        SelectedAccount = selectedAccount != null ? new AccountModel(selectedAccount, true, _encryptionService, _launcherStore, _bitmapService) : null;
         if (SelectedAccount?.MojangProfile != null)
         {
             var settings = await _launcherStore.GetSettingsAsync(cancellationToken: cancellationToken);
@@ -635,43 +658,6 @@ public partial class MainViewModelAccounts : LauncherObservableObject
             if (!hadActiveCape)
                 Capes[0].IsSelected = true;
         }
-
-        await UpdateSelectedAccountAvatarAsync(cancellationToken);
-    }
-
-
-    private async Task UpdateSelectedAccountAvatarAsync(CancellationToken cancellationToken = default)
-    {
-        AccountAvatar.Dispose(_bitmapService);
-        var settings = await _launcherStore.GetSettingsAsync(cancellationToken: cancellationToken);
-        var skinsDir = Path.Combine(settings.Launcher.CacheDirectoryPath, "skins");
-        string? avatarPath;
-        if (SelectedAccount != null)
-        {
-            var avatarDir = Path.Combine(skinsDir, SelectedAccount.Id);
-            if (!Directory.Exists(avatarDir))
-                Directory.CreateDirectory(avatarDir);
-            if (SelectedAccount.Type == EAccountType.OFFLINE)
-            {
-                avatarPath = Path.Combine(avatarDir, "head.png");
-            }
-            else
-            {
-                var selectedSkin =
-                    SelectedAccount.Skins.FirstOrDefault(x =>
-                        x.MojangId == SelectedAccount.MojangProfile?.Skins[0].Id);
-                avatarPath = selectedSkin == null ? null : Path.Combine(avatarDir, "head.png");
-            }
-        }
-        else
-        {
-            avatarPath = null;
-        }
-
-        AccountAvatar = File.Exists(avatarPath)
-            ? await _bitmapService.GetBitmapAsync(avatarPath, BitmapSizes.AccountAvatar)
-            : await _bitmapService.GetBitmapAsync(
-                "avares://SaplingLauncher/Assets/Images/Placeholders/steve_head.png", BitmapSizes.AccountAvatar);
     }
 
 

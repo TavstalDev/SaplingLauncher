@@ -47,7 +47,7 @@
 
                     <Carousel SelectedIndex="{Binding IsSideBarOpened}">
                         <Carousel.PageTransition>
-                            <PageSlide Duration="0:00:00.200" Orientation="Horizontal" />
+                            <PageSlide Duration="0:00:00.100" Orientation="Horizontal" />
                         </Carousel.PageTransition>
                         <Carousel.Items>
                             <!--  Opened  -->
@@ -220,7 +220,7 @@
                                         <Image
                                             HorizontalAlignment="Center"
                                             Margin="10"
-                                            Source="{Binding Accounts.AccountAvatar.Value}"
+                                            Source="{Binding Accounts.SelectedAccount.Avatar.Value, FallbackValue={Binding Accounts.FallbackAvatar.Value}}"
                                             VerticalAlignment="Center" />
                                         <StackPanel
                                             Grid.Column="1"
@@ -245,7 +245,7 @@
 
                             <!--  Closed  -->
                             <Grid
-                                Margin="20,40,20,30"
+                                Margin="10,40,10,30"
                                 RowDefinitions="Auto, *, Auto"
                                 RowSpacing="20">
                                 <!--  Title  -->
@@ -253,7 +253,7 @@
                                     <Image
                                         HorizontalAlignment="Center"
                                         Source="avares://SaplingLauncher/Assets/Images/Logos/logo.png"
-                                        Width="50" />
+                                        Width="40" />
                                 </Button>
 
                                 <!--  Buttons  -->
@@ -370,9 +370,9 @@
                                 <Image
                                     Grid.Row="2"
                                     HorizontalAlignment="Center"
-                                    Source="{Binding Accounts.AccountAvatar.Value}"
+                                    Source="{Binding Accounts.SelectedAccount.Avatar.Value, FallbackValue={Binding Accounts.FallbackAvatar.Value}}"
                                     VerticalAlignment="Center"
-                                    Width="50" />
+                                    Width="40" />
                             </Grid>
                         </Carousel.Items>
                     </Carousel>

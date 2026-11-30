@@ -44,6 +44,7 @@ public partial class EditInstanceViewModel : LauncherObservableObject
     private readonly ILauncherStore _launcherStore = null!;
     private readonly IBeaconLogger _logger = null!;
     private readonly IScreenService _screenService = null!;
+    private readonly IBitmapService _bitmapService = null!;
 
     /// <summary>
     ///     Occurs when the logs view should scroll to the newest line.
@@ -101,6 +102,7 @@ public partial class EditInstanceViewModel : LauncherObservableObject
         _encryptionService = encryptionService;
         _screenService = screenService;
         _filePickerService = filePickerService;
+        _bitmapService = bitmapService;
 
         Mods = new EditInstanceViewModelMods(instance, () => GameDirectory, launcherStore, bitmapService,
             dialogService);
@@ -236,7 +238,7 @@ public partial class EditInstanceViewModel : LauncherObservableObject
 
         Accounts = [];
         foreach (var account in accountData.Accounts)
-            Accounts.Add(new AccountModel(account, account.Id == accountData.SelectedAccountId, _encryptionService));
+            Accounts.Add(new AccountModel(account, account.Id == accountData.SelectedAccountId, _encryptionService,  _launcherStore, _bitmapService));
 
 
         // Logging setup

@@ -1,29 +1,37 @@
 <UserControl
-    x:Class="Tavstal.SaplingLauncher.Desktop.Views.Pages.Main.AccountsPage"
-    xmlns="https://github.com/avaloniaui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:domain="clr-namespace:Tavstal.SaplingLauncher.Desktop.Models.Domain"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:vm="clr-namespace:Tavstal.SaplingLauncher.Desktop.Views.Models"
-    xmlns:localization="clr-namespace:Tavstal.SaplingLauncher.Desktop.Localization"
-    x:Name="Root"
     d:DesignHeight="450"
     d:DesignWidth="800"
+    mc:Ignorable="d"
+    x:Class="Tavstal.SaplingLauncher.Desktop.Views.Pages.Main.AccountsPage"
     x:DataType="vm:MainViewModel"
-    mc:Ignorable="d">
+    x:Name="Root"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:domain="clr-namespace:Tavstal.SaplingLauncher.Desktop.Models.Domain"
+    xmlns:localization="clr-namespace:Tavstal.SaplingLauncher.Desktop.Localization"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:vm="clr-namespace:Tavstal.SaplingLauncher.Desktop.Views.Models"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <UserControl.DataTemplates>
         <!--  Account Card  -->
         <DataTemplate x:DataType="domain:AccountModel">
             <Border Classes="AccountsCard" Classes.selected="{Binding IsSelected}">
-                <Grid ColumnDefinitions="*, Auto">
+                <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="20">
+                    <!--  Avatar  -->
+                    <Image
+                        HorizontalAlignment="Center"
+                        Source="{Binding Avatar.Value, FallbackValue={Binding #Root.((vm:MainViewModel)DataContext).Accounts.FallbackAvatar.Value}}"
+                        VerticalAlignment="Center"
+                        Width="40" />
+
                     <!--  Name & Type  -->
-                    <Grid VerticalAlignment="Center" RowDefinitions="Auto, Auto" Margin="0, 0, 0, 10">
+                    <Grid
+                        Grid.Column="1"
+                        RowDefinitions="Auto, Auto"
+                        VerticalAlignment="Center">
+                        <TextBlock Classes="AccountsCardName" Text="{Binding DisplayName}" />
                         <TextBlock
-                            Grid.Row="0"
-                            Classes="AccountsCardName"
-                            Text="{Binding DisplayName}" />
-                        <TextBlock
+                            Foreground="{DynamicResource text-faded}"
                             Grid.Row="1"
                             Text="{Binding Type}"
                             TextWrapping="Wrap" />
@@ -31,30 +39,30 @@
 
                     <!--  Buttons  -->
                     <Grid
-                        Grid.Column="1"
                         Classes="AccountsCardWrapper"
-                        ColumnDefinitions="Auto, Auto, Auto">
+                        ColumnDefinitions="Auto, Auto, Auto"
+                        Grid.Column="2">
                         <Button
-                            Grid.Column="0"
                             Classes="IconBtn SuccessBtn"
                             Command="{Binding #Root.((vm:MainViewModel)DataContext).Accounts.SelectAccountBtnCommand}"
                             CommandParameter="{Binding Id}"
+                            Grid.Column="0"
                             IsVisible="{Binding !IsSelected}">
                             <TextBlock Classes="FontAwesome" Text="&#xf00c;" />
                         </Button>
                         <Button
-                            Grid.Column="1"
                             Classes="IconBtn WarningBtn"
                             Command="{Binding #Root.((vm:MainViewModel)DataContext).Accounts.RefreshAccountBtnCommand}"
-                            CommandParameter="{Binding .}"
+                            CommandParameter="{Binding Id}"
+                            Grid.Column="1"
                             IsVisible="{Binding CanExpire}">
                             <TextBlock Classes="FontAwesome" Text="&#xf2f9;" />
                         </Button>
                         <Button
-                            Grid.Column="2"
                             Classes="IconBtn ErrorBtn"
                             Command="{Binding #Root.((vm:MainViewModel)DataContext).Accounts.RemoveAccountBtnCommand}"
-                            CommandParameter="{Binding .}">
+                            CommandParameter="{Binding Id}"
+                            Grid.Column="2">
                             <TextBlock Classes="FontAwesome" Text="&#xf1f8;" />
                         </Button>
                     </Grid>
@@ -63,47 +71,125 @@
         </DataTemplate>
     </UserControl.DataTemplates>
 
-    <Grid Classes="MainContentArea"
-          RowDefinitions="Auto, *">
+    <Grid Classes="MainContentArea" RowDefinitions="Auto, *">
         <Grid ColumnDefinitions="*, Auto">
             <!--  Title  -->
             <TextBlock Classes="MainContentTitle" Text="{localization:Translate main.page.accounts.title}" />
             <!--  Add account button  -->
             <Button
-                Grid.Column="1"
                 Classes="IconBtn PrimaryBtn"
-                Command="{Binding Accounts.AddAccountBtnCommand}">
+                Command="{Binding Accounts.AddAccountBtnCommand}"
+                Grid.Column="1">
                 <TextBlock Classes="FontAwesome" Text="&#xf234;" />
             </Button>
         </Grid>
+
         <!--  No accounts text  -->
-        <Grid Grid.Row="1" RowDefinitions="*, Auto, Auto, *"
-              RowSpacing="10"
-              IsVisible="{Binding !Accounts.AccountData.HasAccounts}">
+        <Grid
+            Grid.Row="1"
+            IsVisible="{Binding !Accounts.AccountData.HasAccounts}"
+            RowDefinitions="*, Auto, Auto, *"
+            RowSpacing="10">
             <TextBlock
-                Grid.Row="1"
                 Classes="FontAwesome"
                 FontSize="24"
                 Foreground="{DynamicResource text-faded}"
-                Text="&#xf01c;"
-                HorizontalAlignment="Center"/>
+                Grid.Row="1"
+                HorizontalAlignment="Center"
+                Text="&#xf01c;" />
             <TextBlock
-                Grid.Row="2"
                 Foreground="{DynamicResource text-faded}"
-                Text="{localization:Translate main.page.accounts.empty}"
-                HorizontalAlignment="Center"/>
+                Grid.Row="2"
+                HorizontalAlignment="Center"
+                Text="{localization:Translate main.page.accounts.empty}" />
         </Grid>
+
         <!--  Accounts Grid  -->
-        <ListBox
+        <Grid
             Grid.Row="1"
-            Classes="AccountsPageContainer"
-            ItemsSource="{Binding Accounts.AccountData.Accounts}">
-            <ListBox.ItemsPanel>
-                <ItemsPanelTemplate>
-                    <UniformGrid Classes="AccountsPageWrapper" Columns="2" />
-                </ItemsPanelTemplate>
-            </ListBox.ItemsPanel>
-        </ListBox>
+            IsVisible="{Binding Accounts.AccountData.HasAccounts}"
+            RowDefinitions="Auto, Auto, Auto, *"
+            RowSpacing="10">
+            <!--  Active Title  -->
+            <TextBlock
+                Foreground="{DynamicResource text-faded}"
+                Grid.Row="0"
+                Text="{localization:Translate main.page.accounts.active}" />
+
+            <!--  Active Account  -->
+            <Border
+                Classes="AccountsCard"
+                Classes.selected="true"
+                Grid.Row="1"
+                Margin="0,0,15,0">
+                <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="20">
+                    <!--  Avatar  -->
+                    <Image
+                        HorizontalAlignment="Center"
+                        Source="{Binding Accounts.SelectedAccount.Avatar.Value, FallbackValue={Binding Accounts.FallbackAvatar.Value}}"
+                        VerticalAlignment="Center"
+                        Width="40" />
+
+                    <!--  Name & Type  -->
+                    <Grid
+                        Grid.Column="1"
+                        RowDefinitions="Auto, Auto"
+                        VerticalAlignment="Center">
+                        <Grid ColumnDefinitions="Auto, Auto" ColumnSpacing="5">
+                            <TextBlock Classes="AccountsCardName" Text="{Binding Accounts.SelectedAccount.DisplayName}" />
+                            <Border Classes="AccountLabel" Grid.Column="1">
+                                <TextBlock Classes="AccountLabel" Text="{localization:Translate main.page.accounts.in-use}" />
+                            </Border>
+                        </Grid>
+                        <TextBlock
+                            Foreground="{DynamicResource text-faded}"
+                            Grid.Row="1"
+                            Text="{Binding Accounts.SelectedAccount.Type}"
+                            TextWrapping="Wrap" />
+                    </Grid>
+
+                    <!--  Buttons  -->
+                    <Grid
+                        Classes="AccountsCardWrapper"
+                        ColumnDefinitions="Auto, Auto, Auto"
+                        Grid.Column="2">
+                        <Button
+                            Classes="IconBtn WarningBtn"
+                            Command="{Binding Accounts.RefreshAccountBtnCommand}"
+                            CommandParameter="{Binding Accounts.SelectedAccount.Id}"
+                            Grid.Column="1"
+                            IsVisible="{Binding Accounts.SelectedAccount.CanExpire}">
+                            <TextBlock Classes="FontAwesome" Text="&#xf2f9;" />
+                        </Button>
+                        <Button
+                            Classes="IconBtn ErrorBtn"
+                            Command="{Binding Accounts.RemoveAccountBtnCommand}"
+                            CommandParameter="{Binding Accounts.SelectedAccount.Id}"
+                            Grid.Column="2">
+                            <TextBlock Classes="FontAwesome" Text="&#xf1f8;" />
+                        </Button>
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <!--  Other Accounts Title  -->
+            <TextBlock
+                Foreground="{DynamicResource text-faded}"
+                Grid.Row="2"
+                Text="{localization:Translate main.page.accounts.other}" />
+
+            <!--  Other Accounts List  -->
+            <ListBox
+                Classes="AccountsPageContainer"
+                Grid.Row="3"
+                ItemsSource="{Binding Accounts.AccountData.NotSelectedAccounts}">
+                <ListBox.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Classes="AccountsPageWrapper" Columns="1" />
+                    </ItemsPanelTemplate>
+                </ListBox.ItemsPanel>
+            </ListBox>
+        </Grid>
     </Grid>
 </UserControl>
 

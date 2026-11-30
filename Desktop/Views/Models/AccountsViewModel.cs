@@ -119,7 +119,7 @@ public partial class AccountsViewModel : LauncherObservableObject
     /// <summary>
     ///     Stops the Microsoft sign-in and resets the login state.
     /// </summary>
-    public void StopMicrosoftAuth()
+    private void StopMicrosoftAuth()
     {
         _authService.Reset();
         IsLoggingInMicrosoftAccount = false;
@@ -253,11 +253,10 @@ public partial class AccountsViewModel : LauncherObservableObject
 
         accountData.Accounts.Add(account);
         await _launcherStore.SaveAccountDataAsync(accountData, cancellationToken);
-        _eventService.RaiseAccountsChanged();
         var settings = await _launcherStore.GetSettingsAsync(cancellationToken: cancellationToken);
         await _skinService.FetchOfflineSkinsAsync(settings.Launcher.CacheDirectoryPath, id, OfflineUsername,
             cancellationToken);
-
+        _eventService.RaiseAccountsChanged();
         await CloseWindowInteraction.Handle(Unit.Default);
     }
 

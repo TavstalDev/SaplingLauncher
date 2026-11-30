@@ -1,8 +1,12 @@
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
+using System.Linq;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Tavstal.BeaconSDK.Services.Abstractions;
 using Tavstal.SaplingLauncher.Desktop.Models.DTOs;
+using Tavstal.SaplingLauncher.Desktop.Services.Presentation.Abstractions;
+using Tavstal.SaplingLauncher.Desktop.Services.Storage;
 
 namespace Tavstal.SaplingLauncher.Desktop.Models.Domain;
 
@@ -28,12 +32,12 @@ public partial class AccountDataModel : ObservableObject
     /// </summary>
     /// <param name="data">The account data to copy.</param>
     /// <param name="encryptionService">The service used to read the protected tokens.</param>
-    public AccountDataModel(AccountData data, IEncryptionService encryptionService)
+    public AccountDataModel(AccountData data, IEncryptionService encryptionService, ILauncherStore launcherStore, IBitmapService bitmapService)
     {
         SelectedAccountId = data.SelectedAccountId;
         _accounts = [];
         foreach (var account in data.Accounts)
-            _accounts.Add(new AccountModel(account, account.Id == data.SelectedAccountId, encryptionService));
+            _accounts.Add(new AccountModel(account, account.Id == data.SelectedAccountId,  encryptionService, launcherStore, bitmapService));
         _accounts.CollectionChanged += OnAccountsCollectionChanged;
     }
 
@@ -55,6 +59,8 @@ public partial class AccountDataModel : ObservableObject
             if (SetProperty(ref _accounts, value)) _accounts.CollectionChanged += OnAccountsCollectionChanged;
         }
     }
+
+    public IEnumerable<AccountModel> NotSelectedAccounts => Accounts.Where(x => !x.IsSelected);
 
     /// <summary>
     ///     Gets a value that indicates whether the list has any accounts.
