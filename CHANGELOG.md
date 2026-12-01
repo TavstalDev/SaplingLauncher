@@ -42,7 +42,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   custom asynchronous logger with exception details.
 - **Project infrastructure**: Build/test and release workflows, Dependabot configuration with labels, a label-sync
   workflow, and this changelog (added to the solution as a solution item).
-- **Tests**: An NUnit test project (`Tests/Tests.csproj`) with coverlet and the NUnit adapter, registered in the solution.
+- **Tests**: An NUnit test project (`Tests/Tests.csproj`) with coverlet and the NUnit adapter, registered in the
+  solution.
 - **Portable detection**: `IUpdateService.IsPortable()` reports whether the launcher is installed, used to choose
   storage locations and skip update checks for portable builds.
 
@@ -67,7 +68,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Configured X11 platform options for software rendering and removed unused rendering options.
 - Reduced the maximum parallel download count and increased JSON write retry delays for reliability.
 - Added locking and cancellation support to meta-cache and JSON file operations.
-- Applied `.editorconfig` rules across the codebase and expanded XML documentation.
+- Applied `.editorconfig` rules across the codebase and completed the missing XML documentation for enums, account
+  and configuration models, interfaces, view models and tests.
 - Enhanced progress text reporting in `ProgressWindow` and `AccountsWindow` via the translation service.
 - Installed builds now keep configuration, accounts, instances, and the metadata cache in an OS-specific application
   directory; portable builds continue to use the working directory. Launcher logs remain in the working directory.
