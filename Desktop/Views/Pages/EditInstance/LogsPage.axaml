@@ -1,32 +1,32 @@
 <UserControl
-    x:Class="Tavstal.SaplingLauncher.Desktop.Views.Pages.EditInstance.LogsPage"
-    xmlns="https://github.com/avaloniaui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:vm="clr-namespace:Tavstal.SaplingLauncher.Desktop.Views.Models"
-    xmlns:localization="clr-namespace:Tavstal.SaplingLauncher.Desktop.Localization"
     d:DesignHeight="450"
     d:DesignWidth="800"
+    mc:Ignorable="d"
+    x:Class="Tavstal.SaplingLauncher.Desktop.Views.Pages.EditInstance.LogsPage"
     x:DataType="vm:EditInstanceViewModel"
-    mc:Ignorable="d">
-    <Border Margin="25,0,25,25" Classes="SettingsCategoryBorder">
+    xmlns="https://github.com/avaloniaui"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:localization="clr-namespace:Tavstal.SaplingLauncher.Desktop.Localization"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:vm="clr-namespace:Tavstal.SaplingLauncher.Desktop.Views.Models"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Border Classes="SettingsCategoryBorder" Margin="25,0,25,25">
         <Grid RowDefinitions="Auto, *, Auto">
             <!--  Title  -->
             <TextBlock
-                Margin="5,5,5,10"
                 Classes="SettingsCategoryText"
+                Margin="5,5,5,10"
                 Text="{localization:Translate instance.edit.latestLog}" />
 
             <!--  Log content  -->
             <Border
+                Classes="GridInnerContent"
                 Grid.Row="1"
-                Margin="0,0,0,15"
-                Classes="GridInnerContent">
+                Margin="0,0,0,15">
                 <ListBox
-                    Name="LogsScrollViewer"
                     Classes="InstancesPageContainer"
-                    ItemsSource="{Binding Logs}">
+                    ItemsSource="{Binding Logs}"
+                    Name="LogsScrollViewer">
                     <ListBox.ItemTemplate>
                         <DataTemplate>
                             <TextBlock
@@ -42,68 +42,67 @@
 
             <!--  Actions  -->
             <Grid
-                Grid.Row="2"
-                Margin="4,0"
                 ColumnDefinitions="*, Auto, Auto, Auto"
-                ColumnSpacing="5">
+                ColumnSpacing="5"
+                Grid.Row="2"
+                Margin="4,0">
                 <!--  Search bar  -->
                 <TextBox
-                    Grid.Column="0"
                     Classes="TextInput"
+                    Grid.Column="0"
                     PlaceholderText="{localization:Translate common.search}" />
                 <!--  To bottom button  -->
                 <Button
-                    Grid.Column="1"
                     Classes="IconBtn"
-                    Command="{Binding ScrollLogsToEndCommand}">
+                    Command="{Binding ScrollLogsToEndCommand}"
+                    Grid.Column="1">
                     <Grid Classes="IconBtnWrapper" ColumnDefinitions="Auto, Auto">
                         <TextBlock
-                            Grid.Column="0"
-                            VerticalAlignment="Center"
                             Classes="FontAwesome"
-                            Text="&#xe4b8;" />
+                            Grid.Column="0"
+                            Text="&#xe4b8;"
+                            VerticalAlignment="Center" />
                         <TextBlock
                             Grid.Column="1"
-                            VerticalAlignment="Center"
-                            Text="{localization:Translate common.bottom}" />
+                            Text="{localization:Translate common.bottom}"
+                            VerticalAlignment="Center" />
                     </Grid>
                 </Button>
                 <!--  Copy button  -->
                 <Button
-                    Grid.Column="2"
                     Classes="IconBtn"
-                    Command="{Binding CopyLogsCommand}">
+                    Command="{Binding CopyLogsCommand}"
+                    Grid.Column="2">
                     <Grid Classes="IconBtnWrapper" ColumnDefinitions="Auto, Auto">
                         <TextBlock
-                            Grid.Column="0"
-                            VerticalAlignment="Center"
                             Classes="FontAwesome"
-                            Text="&#xf0c5;" />
+                            Grid.Column="0"
+                            Text="&#xf0c5;"
+                            VerticalAlignment="Center" />
                         <TextBlock
                             Grid.Column="1"
-                            VerticalAlignment="Center"
-                            Text="{localization:Translate common.copy}" />
+                            Text="{localization:Translate common.copy}"
+                            VerticalAlignment="Center" />
                     </Grid>
                 </Button>
                 <!--  Clear button  -->
                 <Button
-                    Grid.Column="3"
                     Classes="IconBtn ErrorBtn"
-                    Command="{Binding ClearLogsCommand}">
+                    Command="{Binding ClearLogsCommand}"
+                    Grid.Column="3">
                     <Grid Classes="IconBtnWrapper" ColumnDefinitions="Auto, Auto">
                         <TextBlock
-                            Grid.Column="0"
-                            VerticalAlignment="Center"
                             Classes="FontAwesome"
-                            Text="&#xf1b8;" />
+                            Grid.Column="0"
+                            Text="&#xf1b8;"
+                            VerticalAlignment="Center" />
                         <TextBlock
                             Grid.Column="1"
-                            VerticalAlignment="Center"
-                            Text="{localization:Translate common.clear}" />
+                            Text="{localization:Translate common.clear}"
+                            VerticalAlignment="Center" />
                     </Grid>
                 </Button>
             </Grid>
         </Grid>
     </Border>
 </UserControl>
-

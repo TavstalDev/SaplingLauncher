@@ -111,7 +111,8 @@ public partial class CreateInstanceViewModelCustom : LauncherObservableObject
     /// <summary>
     ///     Gets or sets the file path of the selected icon.
     /// </summary>
-    [ObservableProperty] public partial string? InstanceIconPath { get; set; }
+    [ObservableProperty]
+    public partial string? InstanceIconPath { get; set; }
 
     /// <summary>
     ///     Gets or sets the icon of the new instance.
@@ -159,6 +160,7 @@ public partial class CreateInstanceViewModelCustom : LauncherObservableObject
             _modLoaderVersionCache.Dispose();
             InstanceIcon.Dispose(_bitmapService);
         }
+
         base.Dispose(disposing);
     }
 
@@ -335,32 +337,38 @@ public partial class CreateInstanceViewModelCustom : LauncherObservableObject
     /// <summary>
     ///     Gets or sets the text used to filter Minecraft versions.
     /// </summary>
-    [ObservableProperty] public partial string SearchQuery { get; set; } = string.Empty;
+    [ObservableProperty]
+    public partial string SearchQuery { get; set; } = string.Empty;
 
     /// <summary>
     ///     Gets or sets a value that indicates whether release versions are shown.
     /// </summary>
-    [ObservableProperty] public partial bool ShowReleases { get; set; } = true;
+    [ObservableProperty]
+    public partial bool ShowReleases { get; set; } = true;
 
     /// <summary>
     ///     Gets or sets a value that indicates whether snapshot versions are shown.
     /// </summary>
-    [ObservableProperty] public partial bool ShowSnapshots { get; set; }
+    [ObservableProperty]
+    public partial bool ShowSnapshots { get; set; }
 
     /// <summary>
     ///     Gets or sets a value that indicates whether old alpha versions are shown.
     /// </summary>
-    [ObservableProperty] public partial bool ShowAlphas { get; set; }
+    [ObservableProperty]
+    public partial bool ShowAlphas { get; set; }
 
     /// <summary>
     ///     Gets or sets a value that indicates whether old beta versions are shown.
     /// </summary>
-    [ObservableProperty] public partial bool ShowBetas { get; set; }
+    [ObservableProperty]
+    public partial bool ShowBetas { get; set; }
 
     /// <summary>
     ///     Gets or sets a value that indicates whether experiment versions are shown.
     /// </summary>
-    [ObservableProperty] public partial bool ShowExperiments { get; set; }
+    [ObservableProperty]
+    public partial bool ShowExperiments { get; set; }
 
     /// <summary>
     ///     Gets or sets the selected Minecraft version.
@@ -376,7 +384,8 @@ public partial class CreateInstanceViewModelCustom : LauncherObservableObject
     /// <summary>
     ///     Gets or sets the text used to filter mod loader versions.
     /// </summary>
-    [ObservableProperty] public partial string ModLoaderSearchQuery { get; set; } = string.Empty;
+    [ObservableProperty]
+    public partial string ModLoaderSearchQuery { get; set; } = string.Empty;
 
     /// <summary>
     ///     Gets or sets the mod loader type for the new instance.

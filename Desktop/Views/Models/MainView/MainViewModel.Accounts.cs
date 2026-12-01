@@ -95,33 +95,39 @@ public partial class MainViewModelAccounts : LauncherObservableObject
         _dialogService = dialogService;
         _filePickerService = filePickerService;
 
-        AccountAvatar = bitmapService.GetBitmap("avares://SaplingLauncher/Assets/Images/Placeholders/steve_head.png", BitmapSizes.AccountAvatar);
+        AccountAvatar = bitmapService.GetBitmap("avares://SaplingLauncher/Assets/Images/Placeholders/steve_head.png",
+            BitmapSizes.AccountAvatar);
     }
 
     /// <summary>
     ///     Gets or sets the skin preview of the selected account.
     /// </summary>
-    [ObservableProperty] public partial BitmapEntry AccountSkinPreview { get; set; } = null!;
+    [ObservableProperty]
+    public partial BitmapEntry AccountSkinPreview { get; set; } = null!;
 
     /// <summary>
     ///     Gets or sets a value that indicates whether the account uses the wide skin model.
     /// </summary>
-    [ObservableProperty] public partial bool IsAccountHasWideModel { get; set; }
+    [ObservableProperty]
+    public partial bool IsAccountHasWideModel { get; set; }
 
     /// <summary>
     ///     Gets or sets a value that indicates whether a skin is being processed.
     /// </summary>
-    [ObservableProperty] public partial bool IsAccountSkinProcessing { get; set; }
+    [ObservableProperty]
+    public partial bool IsAccountSkinProcessing { get; set; }
 
     /// <summary>
     ///     Gets or sets the skin selected by the user.
     /// </summary>
-    [ObservableProperty] public partial AccountSkin SelectedSkin { get; set; } = null!;
+    [ObservableProperty]
+    public partial AccountSkin SelectedSkin { get; set; } = null!;
 
     /// <summary>
     ///     Gets or sets the accounts and the selected account ID.
     /// </summary>
-    [ObservableProperty] public partial AccountDataModel AccountData { get; set; } = null!;
+    [ObservableProperty]
+    public partial AccountDataModel AccountData { get; set; } = null!;
 
     /// <summary>
     ///     Gets or sets the account selected by the user.
@@ -184,7 +190,9 @@ public partial class MainViewModelAccounts : LauncherObservableObject
         AccountData = new AccountDataModel(accountData, _encryptionService, _launcherStore, _bitmapService);
 
         Account? selectedAccount = AccountData.Accounts.FirstOrDefault(x => x.Id == AccountData.SelectedAccountId);
-        SelectedAccount = selectedAccount != null ? new AccountModel(selectedAccount, true, _encryptionService, _launcherStore, _bitmapService) : null;
+        SelectedAccount = selectedAccount != null
+            ? new AccountModel(selectedAccount, true, _encryptionService, _launcherStore, _bitmapService)
+            : null;
 
         Dispatcher.UIThread.Invoke(() =>
         {
@@ -363,7 +371,8 @@ public partial class MainViewModelAccounts : LauncherObservableObject
                 return;
 
             var settings = await _launcherStore.GetSettingsAsync(cancellationToken: cancellationToken);
-            var skinPath = Path.Combine(settings.Launcher.CacheDirectoryPath, "skins", SelectedAccount.Id, "texture.png");
+            var skinPath = Path.Combine(settings.Launcher.CacheDirectoryPath, "skins", SelectedAccount.Id,
+                "texture.png");
             if (!File.Exists(skinPath))
             {
                 _logger.LogError("Skin file does not exist: " + skinPath);
@@ -595,7 +604,7 @@ public partial class MainViewModelAccounts : LauncherObservableObject
             account.Avatar.Dispose(_bitmapService);
         }
 
-        AccountData = new AccountDataModel(accountData, _encryptionService,  _launcherStore, _bitmapService);
+        AccountData = new AccountDataModel(accountData, _encryptionService, _launcherStore, _bitmapService);
         var selectedAccount = accountData.Accounts.FirstOrDefault(x => x.Id == AccountData.SelectedAccountId);
 
         if (SelectedAccount?.Id != selectedAccount?.Id)
@@ -610,7 +619,9 @@ public partial class MainViewModelAccounts : LauncherObservableObject
             Capes.Clear();
         }
 
-        SelectedAccount = selectedAccount != null ? new AccountModel(selectedAccount, true, _encryptionService, _launcherStore, _bitmapService) : null;
+        SelectedAccount = selectedAccount != null
+            ? new AccountModel(selectedAccount, true, _encryptionService, _launcherStore, _bitmapService)
+            : null;
         if (SelectedAccount?.MojangProfile != null)
         {
             var settings = await _launcherStore.GetSettingsAsync(cancellationToken: cancellationToken);

@@ -197,7 +197,8 @@ public class ValidationService : IValidationService
                 var progress = new Progress<double>();
                 progress.ProgressChanged += (_, e) =>
                 {
-                    progressReporter?.Report(e, "startup.validation.manifests.download", "fabric", e.ToString("0.00", CultureInfo.InvariantCulture));
+                    progressReporter?.Report(e, "startup.validation.manifests.download", "fabric",
+                        e.ToString("0.00", CultureInfo.InvariantCulture));
                 };
                 await _manifestService.DownloadFabricManifestAsync(settings.Launcher.GetFabricManifestPath(), progress,
                     cancellationToken);
@@ -213,7 +214,8 @@ public class ValidationService : IValidationService
                 var progress = new Progress<double>();
                 progress.ProgressChanged += (_, e) =>
                 {
-                    progressReporter?.Report(e, "startup.validation.manifests.download", "quilt", e.ToString("0.00", CultureInfo.InvariantCulture));
+                    progressReporter?.Report(e, "startup.validation.manifests.download", "quilt",
+                        e.ToString("0.00", CultureInfo.InvariantCulture));
                 };
                 await _manifestService.DownloadQuiltManifestAsync(settings.Launcher.GetQuiltManifestPath(), progress,
                     cancellationToken);
@@ -229,7 +231,8 @@ public class ValidationService : IValidationService
                 var progress = new Progress<double>();
                 progress.ProgressChanged += (_, e) =>
                 {
-                    progressReporter?.Report(e, "startup.validation.manifests.download", "forge", e.ToString("0.00", CultureInfo.InvariantCulture));
+                    progressReporter?.Report(e, "startup.validation.manifests.download", "forge",
+                        e.ToString("0.00", CultureInfo.InvariantCulture));
                 };
                 await _manifestService.DownloadForgeManifestAsync(settings.Launcher.GetForgeManifestPath(), progress,
                     cancellationToken);

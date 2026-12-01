@@ -1,33 +1,33 @@
 <Window
-    x:Class="Tavstal.SaplingLauncher.Desktop.Views.Dialogs.ResourceDownloadWindow"
-    xmlns="https://github.com/avaloniaui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:avalonia="clr-namespace:LoadingIndicators.Avalonia;assembly=LoadingIndicators.Avalonia"
-    xmlns:converters="clr-namespace:Tavstal.SaplingLauncher.Desktop.Models.Avalonia.Converters"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:md="clr-namespace:MarkView.Avalonia;assembly=MarkView.Avalonia"
-    xmlns:templates="clr-namespace:Tavstal.SaplingLauncher.Desktop.Styles.Templates"
-    xmlns:vm="clr-namespace:Tavstal.SaplingLauncher.Desktop.Views.Dialogs.Models"
-    xmlns:localization="clr-namespace:Tavstal.SaplingLauncher.Desktop.Localization"
-    Title="{localization:Translate instance.resource.download.window}"
-    Width="900"
-    Height="500"
-    MinWidth="900"
-    MinHeight="500"
-    d:DesignHeight="500"
-    d:DesignWidth="900"
-    x:DataType="vm:ResourceDownloadViewModel"
     Background="Transparent"
     CanResize="True"
     CornerRadius="14"
     ExtendClientAreaToDecorationsHint="True"
+    Height="500"
+    MinHeight="500"
+    MinWidth="900"
     ShowInTaskbar="False"
+    Title="{localization:Translate instance.resource.download.window}"
     TransparencyLevelHint="Transparent"
     UseLayoutRounding="True"
+    Width="900"
     WindowDecorations="None"
     WindowStartupLocation="CenterScreen"
-    mc:Ignorable="d">
+    d:DesignHeight="500"
+    d:DesignWidth="900"
+    mc:Ignorable="d"
+    x:Class="Tavstal.SaplingLauncher.Desktop.Views.Dialogs.ResourceDownloadWindow"
+    x:DataType="vm:ResourceDownloadViewModel"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:avalonia="clr-namespace:LoadingIndicators.Avalonia;assembly=LoadingIndicators.Avalonia"
+    xmlns:converters="clr-namespace:Tavstal.SaplingLauncher.Desktop.Models.Avalonia.Converters"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:localization="clr-namespace:Tavstal.SaplingLauncher.Desktop.Localization"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:md="clr-namespace:MarkView.Avalonia;assembly=MarkView.Avalonia"
+    xmlns:templates="clr-namespace:Tavstal.SaplingLauncher.Desktop.Styles.Templates"
+    xmlns:vm="clr-namespace:Tavstal.SaplingLauncher.Desktop.Views.Dialogs.Models"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <Window.Resources>
         <converters:BoolToOpacityConverter x:Key="BoolToOpacityConverter" />
@@ -58,9 +58,9 @@
                     <Grid Grid.Row="1" RowDefinitions="*, Auto">
                         <!--  Content  -->
                         <Grid
-                            Margin="15"
                             Classes="SettingsWrapper"
-                            ColumnDefinitions="180, *">
+                            ColumnDefinitions="180, *"
+                            Margin="15">
                             <!--  Filters  -->
                             <Border Classes="SettingsCategoryBorder">
                                 <ScrollViewer>
@@ -70,12 +70,12 @@
                                         RowSpacing="10">
                                         <!--  Search  -->
                                         <TextBox
-                                            MinHeight="30"
-                                            Margin="0"
-                                            HorizontalAlignment="Stretch"
                                             Classes="TextInput"
                                             FontSize="12"
+                                            HorizontalAlignment="Stretch"
                                             IsReadOnly="{Binding !AllowScrollbarRefresh}"
+                                            Margin="0"
+                                            MinHeight="30"
                                             PlaceholderText="{localization:Translate common.search}"
                                             Text="{Binding SearchQuery, Delay=500}" />
 
@@ -92,13 +92,13 @@
                                                 Text="{localization:Translate instance.create.modpack.platform}" />
                                             <!--  Input  -->
                                             <ComboBox
-                                                Grid.Row="1"
-                                                MinHeight="30"
                                                 Classes="TextDropdown"
                                                 FontSize="12"
+                                                Grid.Row="1"
                                                 IsEnabled="False"
                                                 IsHitTestVisible="{Binding AllowScrollbarRefresh}"
                                                 ItemsSource="{Binding AvailablePlatforms}"
+                                                MinHeight="30"
                                                 SelectedItem="{Binding SelectedPlatform}"
                                                 SelectionChanged="Filter_OnSelectionChanged" />
                                         </Grid>
@@ -116,12 +116,12 @@
                                                 Text="{localization:Translate instance.create.modpack.minecraft.version}" />
                                             <!--  Input  -->
                                             <ComboBox
-                                                Grid.Row="1"
-                                                MinHeight="30"
                                                 Classes="TextDropdown"
                                                 FontSize="12"
+                                                Grid.Row="1"
                                                 IsHitTestVisible="{Binding AllowScrollbarRefresh}"
                                                 ItemsSource="{Binding VersionFilterSource}"
+                                                MinHeight="30"
                                                 SelectedIndex="{Binding VersionFilterIndex}"
                                                 SelectedValue="{Binding MinecraftVersion}"
                                                 SelectionChanged="Filter_OnSelectionChanged" />
@@ -141,11 +141,11 @@
                                                 Text="{localization:Translate instance.create.modpack.mod.loader}" />
                                             <!--  Input  -->
                                             <ComboBox
-                                                Grid.Row="1"
-                                                MinHeight="30"
                                                 Classes="TextDropdown"
                                                 FontSize="12"
+                                                Grid.Row="1"
                                                 IsHitTestVisible="{Binding AllowScrollbarRefresh}"
+                                                MinHeight="30"
                                                 SelectedIndex="{Binding ModLoaderIndex}"
                                                 SelectedValue="{Binding ModLoader}"
                                                 SelectionChanged="Filter_OnSelectionChanged">
@@ -183,18 +183,18 @@
 
                             <!--  Content  -->
                             <Grid
-                                Grid.Column="1"
                                 ColumnDefinitions="*, Auto, *"
-                                ColumnSpacing="10">
+                                ColumnSpacing="10"
+                                Grid.Column="1">
                                 <!--  Mod List  -->
                                 <Border Classes="SettingsCategoryBorder">
                                     <Grid>
                                         <ScrollViewer IsEnabled="{Binding AllowScrollbarRefresh}" ScrollChanged="ScrollViewer_OnScrollChanged">
                                             <!--  Content  -->
                                             <ListBox
-                                                Margin="0,0,10,0"
                                                 Background="Transparent"
                                                 ItemsSource="{Binding Resources}"
+                                                Margin="0,0,10,0"
                                                 Opacity="{Binding AllowScrollbarRefresh, Converter={StaticResource BoolToOpacityConverter}}"
                                                 SelectedItem="{Binding SelectedResource}"
                                                 SelectionMode="Single">
@@ -202,24 +202,24 @@
                                                     <DataTemplate>
                                                         <Border Classes="InstanceModCard" Opacity="{Binding !IsInstalled, Converter={StaticResource BoolToOpacityConverter}}">
                                                             <Grid ColumnDefinitions="Auto, *" ColumnSpacing="10">
-                                                                <Image Width="35" Source="{Binding Icon.Value}" />
+                                                                <Image Source="{Binding Icon.Value}" Width="35" />
                                                                 <Grid Grid.Column="1" RowDefinitions="Auto, Auto">
                                                                     <Grid ColumnDefinitions="Auto,Auto">
                                                                         <TextBlock Classes="InstanceModTitle" Text="{Binding Name}" />
                                                                         <TextBlock
-                                                                            Grid.Column="1"
                                                                             Classes="InstanceModTitle"
+                                                                            Grid.Column="1"
                                                                             IsVisible="{Binding IsSelected}"
                                                                             Text="{localization:Translate instance.resource.download.selected}" />
                                                                         <TextBlock
-                                                                            Grid.Column="1"
                                                                             Classes="InstanceModTitle"
+                                                                            Grid.Column="1"
                                                                             IsVisible="{Binding IsInstalled}"
                                                                             Text="{localization:Translate instance.resource.download.installed}" />
                                                                     </Grid>
                                                                     <TextBlock
-                                                                        Grid.Row="1"
                                                                         Classes="InstanceModDescription"
+                                                                        Grid.Row="1"
                                                                         Text="{Binding Description}" />
                                                                 </Grid>
                                                             </Grid>
@@ -230,23 +230,23 @@
                                         </ScrollViewer>
 
                                         <avalonia:LoadingIndicator
-                                            Height="150"
-                                            VerticalAlignment="Center"
                                             Foreground="{DynamicResource primary-content}"
+                                            Height="150"
                                             IsActive="{Binding !AllowScrollbarRefresh}"
                                             Mode="Arc"
-                                            SpeedRatio="1.2" />
+                                            SpeedRatio="1.2"
+                                            VerticalAlignment="Center" />
                                     </Grid>
                                 </Border>
 
                                 <!--  Grid Splitter  -->
-                                <GridSplitter Grid.Column="1" Classes="InstanceSplitter" />
+                                <GridSplitter Classes="InstanceSplitter" Grid.Column="1" />
 
                                 <!--  Preview  -->
                                 <Border
+                                    Classes="SettingsCategoryBorder"
                                     Grid.Column="2"
-                                    Padding="10,0"
-                                    Classes="SettingsCategoryBorder">
+                                    Padding="10,0">
                                     <Grid RowDefinitions="*, Auto" RowSpacing="10">
 
                                         <!--  Preview Content  -->
@@ -256,18 +256,18 @@
 
                                         <!--  Version Selector  -->
                                         <Grid
-                                            Grid.Row="1"
-                                            Margin="0,0,0,10"
                                             ColumnDefinitions="*, Auto"
                                             ColumnSpacing="10"
-                                            IsVisible="{Binding SelectedResource, Converter={x:Static ObjectConverters.IsNotNull}}">
+                                            Grid.Row="1"
+                                            IsVisible="{Binding SelectedResource, Converter={x:Static ObjectConverters.IsNotNull}}"
+                                            Margin="0,0,0,10">
                                             <!--  Version Selector  -->
                                             <ComboBox
-                                                VerticalAlignment="Center"
                                                 Classes="TextDropdown"
                                                 ItemsSource="{Binding SelectedResource.Versions}"
                                                 PlaceholderText=""
-                                                SelectedIndex="{Binding SelectedResourceVersionIndex}">
+                                                SelectedIndex="{Binding SelectedResourceVersionIndex}"
+                                                VerticalAlignment="Center">
                                                 <ComboBox.ItemTemplate>
                                                     <DataTemplate>
                                                         <TextBlock Text="{Binding Name}" />
@@ -277,43 +277,43 @@
 
                                             <!--  Select Button  -->
                                             <Button
-                                                Grid.Column="1"
                                                 Classes="IconBtn SuccessBtn"
                                                 Command="{Binding ToggleResourceSelectCommand}"
+                                                Grid.Column="1"
                                                 IsEnabled="{Binding !SelectedResource.IsInstalled}"
                                                 IsVisible="{Binding !IsResourceSelected}">
                                                 <Grid Classes="IconBtnWrapper" ColumnDefinitions="Auto, Auto">
                                                     <TextBlock
-                                                        Grid.Column="0"
-                                                        VerticalAlignment="Center"
                                                         Classes="FontAwesome"
-                                                        Text="&#xf00c;" />
+                                                        Grid.Column="0"
+                                                        Text="&#xf00c;"
+                                                        VerticalAlignment="Center" />
                                                     <TextBlock
-                                                        Grid.Column="1"
-                                                        VerticalAlignment="Center"
                                                         FontWeight="500"
-                                                        Text="Select" />
+                                                        Grid.Column="1"
+                                                        Text="Select"
+                                                        VerticalAlignment="Center" />
                                                 </Grid>
                                             </Button>
 
                                             <!--  Unselect Button  -->
                                             <Button
-                                                Grid.Column="1"
                                                 Classes="IconBtn WarningBtn"
                                                 Command="{Binding ToggleResourceSelectCommand}"
+                                                Grid.Column="1"
                                                 IsEnabled="{Binding !SelectedResource.IsInstalled}"
                                                 IsVisible="{Binding IsResourceSelected}">
                                                 <Grid Classes="IconBtnWrapper" ColumnDefinitions="Auto, Auto">
                                                     <TextBlock
-                                                        Grid.Column="0"
-                                                        VerticalAlignment="Center"
                                                         Classes="FontAwesome"
-                                                        Text="&#xf00d;" />
+                                                        Grid.Column="0"
+                                                        Text="&#xf00d;"
+                                                        VerticalAlignment="Center" />
                                                     <TextBlock
-                                                        Grid.Column="1"
-                                                        VerticalAlignment="Center"
                                                         FontWeight="500"
-                                                        Text="Unselect" />
+                                                        Grid.Column="1"
+                                                        Text="Unselect"
+                                                        VerticalAlignment="Center" />
                                                 </Grid>
                                             </Button>
                                         </Grid>
@@ -323,23 +323,23 @@
                         </Grid>
 
                         <!--  Buttons  -->
-                        <Border Grid.Row="1" Classes="InstanceButtonBorder">
+                        <Border Classes="InstanceButtonBorder" Grid.Row="1">
                             <Grid ColumnDefinitions="250, 200, *" ColumnSpacing="10">
                                 <!--  Action buttons  -->
-                                <StackPanel Grid.Column="2" Classes="InstanceButtonWrapper">
+                                <StackPanel Classes="InstanceButtonWrapper" Grid.Column="2">
                                     <!--  Cancel Button  -->
                                     <Button Classes="IconBtn ErrorBtn" Command="{Binding CloseWindowCommand}">
                                         <Grid Classes="IconBtnWrapper" ColumnDefinitions="Auto, Auto">
                                             <TextBlock
-                                                Grid.Column="0"
-                                                VerticalAlignment="Center"
                                                 Classes="FontAwesome"
-                                                Text="&#xf00d;" />
+                                                Grid.Column="0"
+                                                Text="&#xf00d;"
+                                                VerticalAlignment="Center" />
                                             <TextBlock
-                                                Grid.Column="1"
-                                                VerticalAlignment="Center"
                                                 FontWeight="500"
-                                                Text="{localization:Translate common.cancel}" />
+                                                Grid.Column="1"
+                                                Text="{localization:Translate common.cancel}"
+                                                VerticalAlignment="Center" />
                                         </Grid>
                                     </Button>
                                     <!--  Review Button  -->
@@ -349,15 +349,15 @@
                                         IsEnabled="{Binding HasResources}">
                                         <Grid Classes="IconBtnWrapper" ColumnDefinitions="Auto, Auto">
                                             <TextBlock
-                                                Grid.Column="0"
-                                                VerticalAlignment="Center"
                                                 Classes="FontAwesome"
-                                                Text="&#xf061;" />
+                                                Grid.Column="0"
+                                                Text="&#xf061;"
+                                                VerticalAlignment="Center" />
                                             <TextBlock
-                                                Grid.Column="1"
-                                                VerticalAlignment="Center"
                                                 FontWeight="500"
-                                                Text="{localization:Translate common.review}" />
+                                                Grid.Column="1"
+                                                Text="{localization:Translate common.review}"
+                                                VerticalAlignment="Center" />
                                         </Grid>
                                     </Button>
                                 </StackPanel>

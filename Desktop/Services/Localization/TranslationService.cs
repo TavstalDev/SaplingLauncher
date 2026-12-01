@@ -113,6 +113,7 @@ public class TranslationService : ITranslationService, IHostedService
 
                 _translations[entry.Key] = entry.Value;
             }
+
             LanguageChanged?.Invoke(language);
         }
         catch (Exception ex)

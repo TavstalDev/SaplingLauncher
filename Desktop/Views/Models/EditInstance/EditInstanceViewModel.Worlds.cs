@@ -65,7 +65,8 @@ public partial class EditInstanceViewModelWorlds : LauncherObservableObject
     /// <summary>
     ///     Gets or sets the selected world.
     /// </summary>
-    [ObservableProperty] public partial WorldModel? SelectedWorld { get; set; }
+    [ObservableProperty]
+    public partial WorldModel? SelectedWorld { get; set; }
 
     /// <summary>
     ///     Releases the world icons and clears the list.

@@ -113,7 +113,8 @@ public partial class ProgressWindow : LauncherWindow<ProgressViewModel>, ILaunch
                 return;
             DataContext.ProgressValue = progress;
             DataContext.ProgressText =
-                _translationService.Translate(TranslationHelper.GetProgressKey(kind), progress.ToString("0.00", CultureInfo.InvariantCulture));
+                _translationService.Translate(TranslationHelper.GetProgressKey(kind),
+                    progress.ToString("0.00", CultureInfo.InvariantCulture));
         });
     }
 

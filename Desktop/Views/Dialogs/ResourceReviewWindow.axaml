@@ -1,30 +1,30 @@
 <Window
-    x:Class="Tavstal.SaplingLauncher.Desktop.Views.Dialogs.ResourceReviewWindow"
-    xmlns="https://github.com/avaloniaui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:templates="clr-namespace:Tavstal.SaplingLauncher.Desktop.Styles.Templates"
-    xmlns:vm="clr-namespace:Tavstal.SaplingLauncher.Desktop.Views.Dialogs.Models"
-    xmlns:localization="clr-namespace:Tavstal.SaplingLauncher.Desktop.Localization"
-    Title="{localization:Translate instance.resource.review.window}"
-    Width="600"
-    Height="500"
-    MinWidth="600"
-    MinHeight="500"
-    d:DesignHeight="500"
-    d:DesignWidth="600"
-    x:DataType="vm:ResourceReviewViewModel"
     Background="Transparent"
     CanResize="True"
     CornerRadius="14"
     ExtendClientAreaToDecorationsHint="True"
+    Height="500"
+    MinHeight="500"
+    MinWidth="600"
     ShowInTaskbar="False"
+    Title="{localization:Translate instance.resource.review.window}"
     TransparencyLevelHint="Transparent"
     UseLayoutRounding="True"
+    Width="600"
     WindowDecorations="None"
     WindowStartupLocation="CenterScreen"
-    mc:Ignorable="d">
+    d:DesignHeight="500"
+    d:DesignWidth="600"
+    mc:Ignorable="d"
+    x:Class="Tavstal.SaplingLauncher.Desktop.Views.Dialogs.ResourceReviewWindow"
+    x:DataType="vm:ResourceReviewViewModel"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:localization="clr-namespace:Tavstal.SaplingLauncher.Desktop.Localization"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:templates="clr-namespace:Tavstal.SaplingLauncher.Desktop.Styles.Templates"
+    xmlns:vm="clr-namespace:Tavstal.SaplingLauncher.Desktop.Views.Dialogs.Models"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <Grid>
         <!--  Main window body  -->
         <Border
@@ -78,36 +78,36 @@
                         </ScrollViewer>
 
                         <!--  Buttons  -->
-                        <Border Grid.Row="1" Classes="InstanceButtonBorder">
+                        <Border Classes="InstanceButtonBorder" Grid.Row="1">
                             <StackPanel Classes="InstanceButtonWrapper">
                                 <!--  Cancel Button  -->
                                 <Button Classes="IconBtn ErrorBtn" Command="{Binding CloseWindowCommand}">
                                     <Grid Classes="IconBtnWrapper" ColumnDefinitions="Auto, Auto">
                                         <TextBlock
-                                            Grid.Column="0"
-                                            VerticalAlignment="Center"
                                             Classes="FontAwesome"
-                                            Text="&#xf00d;" />
+                                            Grid.Column="0"
+                                            Text="&#xf00d;"
+                                            VerticalAlignment="Center" />
                                         <TextBlock
-                                            Grid.Column="1"
-                                            VerticalAlignment="Center"
                                             FontWeight="500"
-                                            Text="{localization:Translate common.cancel}" />
+                                            Grid.Column="1"
+                                            Text="{localization:Translate common.cancel}"
+                                            VerticalAlignment="Center" />
                                     </Grid>
                                 </Button>
                                 <!--  Ok Button  -->
                                 <Button Classes="IconBtn SuccessBtn" Command="{Binding InstallCommand}">
                                     <Grid Classes="IconBtnWrapper" ColumnDefinitions="Auto, Auto">
                                         <TextBlock
-                                            Grid.Column="0"
-                                            VerticalAlignment="Center"
                                             Classes="FontAwesome"
-                                            Text="&#xf00c;" />
+                                            Grid.Column="0"
+                                            Text="&#xf00c;"
+                                            VerticalAlignment="Center" />
                                         <TextBlock
-                                            Grid.Column="1"
-                                            VerticalAlignment="Center"
                                             FontWeight="500"
-                                            Text="{localization:Translate common.ok}" />
+                                            Grid.Column="1"
+                                            Text="{localization:Translate common.ok}"
+                                            VerticalAlignment="Center" />
                                     </Grid>
                                 </Button>
                             </StackPanel>

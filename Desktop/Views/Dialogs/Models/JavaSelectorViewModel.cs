@@ -57,7 +57,8 @@ public partial class JavaSelectorViewModel : ObservableObject
     /// <summary>
     ///     Gets or sets the Java versions that the user can choose from.
     /// </summary>
-    [ObservableProperty] public partial ObservableCollection<JavaVersionModel> Versions { get; set; }
+    [ObservableProperty]
+    public partial ObservableCollection<JavaVersionModel> Versions { get; set; }
 
     /// <summary>
     ///     Indicates whether a Java version is currently selected.

@@ -100,17 +100,20 @@ public partial class MainViewModel : LauncherObservableObject
     /// <summary>
     ///     Gets or sets the selected tab on the "About" page.
     /// </summary>
-    [ObservableProperty] public partial EAboutTab CurrentAboutTab { get; set; } = EAboutTab.About;
+    [ObservableProperty]
+    public partial EAboutTab CurrentAboutTab { get; set; } = EAboutTab.About;
 
     /// <summary>
     ///     Gets or sets the selected tab on the settings page.
     /// </summary>
-    [ObservableProperty] public partial ESettingsTab CurrentSettingsTab { get; set; } = ESettingsTab.Launcher;
+    [ObservableProperty]
+    public partial ESettingsTab CurrentSettingsTab { get; set; } = ESettingsTab.Launcher;
 
     /// <summary>
     ///     Gets or sets a value that indicates whether patch notes are available.
     /// </summary>
-    [ObservableProperty] public partial bool HasPatches { get; set; }
+    [ObservableProperty]
+    public partial bool HasPatches { get; set; }
 
     /// <summary>
     ///     Gets a value that indicates whether the launcher runs on Linux.
@@ -155,12 +158,14 @@ public partial class MainViewModel : LauncherObservableObject
     /// <summary>
     ///     Gets or sets a value that indicates whether the launcher is loading.
     /// </summary>
-    [ObservableProperty] public partial bool IsLoading { get; set; }
+    [ObservableProperty]
+    public partial bool IsLoading { get; set; }
 
     /// <summary>
     ///     Gets or sets the page that is shown in the sidebar.
     /// </summary>
-    [ObservableProperty] public partial ESidebarType CurrentPageIndex { get; set; } = ESidebarType.Play;
+    [ObservableProperty]
+    public partial ESidebarType CurrentPageIndex { get; set; } = ESidebarType.Play;
 
     /// <summary>
     ///     Gets the patch notes that are shown to the user.
@@ -170,12 +175,14 @@ public partial class MainViewModel : LauncherObservableObject
     /// <summary>
     ///     Gets or sets the patch note selected by the user.
     /// </summary>
-    [ObservableProperty] public partial PatchNote SelectedPatch { get; set; }
+    [ObservableProperty]
+    public partial PatchNote SelectedPatch { get; set; }
 
     /// <summary>
     ///     Gets or sets the filter used for patch notes.
     /// </summary>
-    [ObservableProperty] public partial EPatchFilter PatchFilter { get; set; }
+    [ObservableProperty]
+    public partial EPatchFilter PatchFilter { get; set; }
 
     /// <summary>
     ///     Gets the screen width in pixels.

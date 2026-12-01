@@ -1,17 +1,17 @@
 <UserControl
-    x:Class="Tavstal.SaplingLauncher.Desktop.Views.Pages.Main.SkinsPage"
-    xmlns="https://github.com/avaloniaui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:domain="clr-namespace:Tavstal.SaplingLauncher.Desktop.Models.Domain"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:vm="clr-namespace:Tavstal.SaplingLauncher.Desktop.Views.Models"
-    xmlns:localization="clr-namespace:Tavstal.SaplingLauncher.Desktop.Localization"
-    x:Name="Root"
     d:DesignHeight="450"
     d:DesignWidth="800"
+    mc:Ignorable="d"
+    x:Class="Tavstal.SaplingLauncher.Desktop.Views.Pages.Main.SkinsPage"
     x:DataType="vm:MainViewModel"
-    mc:Ignorable="d">
+    x:Name="Root"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:domain="clr-namespace:Tavstal.SaplingLauncher.Desktop.Models.Domain"
+    xmlns:localization="clr-namespace:Tavstal.SaplingLauncher.Desktop.Localization"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:vm="clr-namespace:Tavstal.SaplingLauncher.Desktop.Views.Models"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <Grid
         Classes="MainContentArea"
@@ -21,30 +21,30 @@
         <TextBlock Classes="MainContentTitle" Text="{localization:Translate main.page.skins.title}" />
         <!--  Content  -->
         <Grid
-            Grid.Row="1"
             ColumnDefinitions="*, *"
-            ColumnSpacing="10">
+            ColumnSpacing="10"
+            Grid.Row="1">
             <!--  Preview  -->
             <StackPanel Spacing="10">
                 <!--  Skin Preview  -->
                 <Border
-                    Padding="20"
                     Background="{DynamicResource base-300}"
-                    CornerRadius="14">
+                    CornerRadius="14"
+                    Padding="20">
                     <StackPanel Spacing="10">
                         <!--  Title  -->
                         <TextBlock Classes="Muted" Text="{localization:Translate main.page.skins.preview}" />
                         <!--  Options  -->
-                        <Viewbox MaxHeight="280" Classes="SkinViewBox">
+                        <Viewbox Classes="SkinViewBox" MaxHeight="280">
                             <Image Classes="SkinPreview" Source="{Binding Accounts.AccountSkinPreview.Value}" />
                         </Viewbox>
                     </StackPanel>
                 </Border>
                 <!--  Model Type Selection  -->
                 <Border
-                    Padding="20"
                     Background="{DynamicResource base-300}"
-                    CornerRadius="14">
+                    CornerRadius="14"
+                    Padding="20">
                     <StackPanel Spacing="10">
                         <!--  Title  -->
                         <TextBlock Classes="Muted" Text="{localization:Translate main.page.skins.model.label}" />
@@ -61,11 +61,11 @@
                             </Button>
                             <!--  Slim Model  -->
                             <Button
-                                Grid.Column="1"
                                 Classes="SkinModelBtn"
                                 Classes.selected="{Binding !Accounts.IsAccountHasWideModel}"
                                 Command="{Binding Accounts.ModelSelectCommand}"
                                 CommandParameter="slim"
+                                Grid.Column="1"
                                 IsEnabled="{Binding !Accounts.IsAccountSkinProcessing}">
                                 <TextBlock Foreground="{DynamicResource base-content}" Text="{localization:Translate main.page.skins.model.slim}" />
                             </Button>
@@ -78,19 +78,19 @@
                 <Grid RowDefinitions="Auto, Auto" RowSpacing="10">
                     <!--  Skin Selection  -->
                     <Border
-                        Grid.Row="0"
-                        Padding="20"
                         Background="{DynamicResource base-300}"
-                        CornerRadius="14">
+                        CornerRadius="14"
+                        Grid.Row="0"
+                        Padding="20">
                         <Grid RowDefinitions="Auto, Auto" RowSpacing="10">
                             <!--  Title  -->
-                            <Grid Grid.Row="0" ColumnDefinitions="*, Auto">
+                            <Grid ColumnDefinitions="*, Auto" Grid.Row="0">
                                 <TextBlock Classes="Muted" Text="{localization:Translate main.page.skins.skins}" />
                                 <!--  Upload Button  -->
                                 <Button
-                                    Grid.Column="1"
                                     Classes="IconBtn PrimaryBtn"
                                     Command="{Binding Accounts.SkinUploadCommand}"
+                                    Grid.Column="1"
                                     IsEnabled="{Binding !Accounts.IsAccountSkinProcessing}">
                                     <TextBlock Classes="FontAwesome" Text="&#xf093;" />
                                 </Button>
@@ -124,15 +124,15 @@
                     </Border>
                     <!--  Cape Selection  -->
                     <Border
-                        Grid.Row="1"
-                        Padding="20"
                         Background="{DynamicResource base-300}"
-                        CornerRadius="14">
+                        CornerRadius="14"
+                        Grid.Row="1"
+                        Padding="20">
                         <Grid RowDefinitions="Auto, Auto" RowSpacing="10">
                             <!--  Title  -->
                             <TextBlock
-                                Grid.Row="0"
                                 Classes="Muted"
+                                Grid.Row="0"
                                 Text="{localization:Translate main.page.skins.capes}" />
                             <!--  Options  -->
                             <ScrollViewer Grid.Row="1">
@@ -151,7 +151,7 @@
                                                     Command="{Binding #Root.((vm:MainViewModel)DataContext).Accounts.CapeSelectCommand}"
                                                     CommandParameter="{Binding .}"
                                                     ToolTip.Tip="{Binding Alias}">
-                                                    <Viewbox MaxHeight="70" Classes="SkinViewBox">
+                                                    <Viewbox Classes="SkinViewBox" MaxHeight="70">
                                                         <Image Classes="SkinPreview" Source="{Binding Image.Value}" />
                                                     </Viewbox>
                                                 </Button>
@@ -167,4 +167,3 @@
         </Grid>
     </Grid>
 </UserControl>
-

@@ -45,4 +45,3 @@ public partial class LogsPage : UserControl
         scroll.Offset = new Vector(0, scroll.Extent.Height);
     }
 }
-

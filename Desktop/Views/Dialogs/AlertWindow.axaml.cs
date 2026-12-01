@@ -38,7 +38,8 @@ public partial class AlertWindow : LauncherWindow<AlertViewModel>
     /// <param name="bitmapService">The service used to load bitmaps.</param>
     [RequiresUnreferencedCode(
         "Trimming may break this functionality if not configured to preserve the necessary members.")]
-    public AlertWindow(string title, string message, EAlertType type, IBitmapService bitmapService) : base(bitmapService)
+    public AlertWindow(string title, string message, EAlertType type, IBitmapService bitmapService) : base(
+        bitmapService)
     {
         InitializeComponent();
 

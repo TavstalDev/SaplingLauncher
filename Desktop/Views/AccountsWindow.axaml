@@ -1,30 +1,30 @@
 <Window
-    x:Class="Tavstal.SaplingLauncher.Desktop.Views.AccountsWindow"
-    xmlns="https://github.com/avaloniaui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:avalonia="clr-namespace:LoadingIndicators.Avalonia;assembly=LoadingIndicators.Avalonia"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:templates="clr-namespace:Tavstal.SaplingLauncher.Desktop.Styles.Templates"
-    xmlns:vm="clr-namespace:Tavstal.SaplingLauncher.Desktop.Views.Models"
-    xmlns:localization="clr-namespace:Tavstal.SaplingLauncher.Desktop.Localization"
-    Title="{localization:Translate auth.title}"
-    Width="500"
-    MinWidth="500"
-    d:DesignHeight="580"
-    d:DesignWidth="500"
-    x:DataType="vm:AccountsViewModel"
     Background="Transparent"
     CanResize="False"
     CornerRadius="14"
     ExtendClientAreaToDecorationsHint="True"
+    MinWidth="500"
     ShowInTaskbar="False"
     SizeToContent="Height"
+    Title="{localization:Translate auth.title}"
     TransparencyLevelHint="Transparent"
     UseLayoutRounding="True"
+    Width="500"
     WindowDecorations="None"
     WindowStartupLocation="CenterScreen"
-    mc:Ignorable="d">
+    d:DesignHeight="580"
+    d:DesignWidth="500"
+    mc:Ignorable="d"
+    x:Class="Tavstal.SaplingLauncher.Desktop.Views.AccountsWindow"
+    x:DataType="vm:AccountsViewModel"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:avalonia="clr-namespace:LoadingIndicators.Avalonia;assembly=LoadingIndicators.Avalonia"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:localization="clr-namespace:Tavstal.SaplingLauncher.Desktop.Localization"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:templates="clr-namespace:Tavstal.SaplingLauncher.Desktop.Styles.Templates"
+    xmlns:vm="clr-namespace:Tavstal.SaplingLauncher.Desktop.Views.Models"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <Grid>
         <!--  Main Window Content  -->
         <Border
@@ -40,8 +40,8 @@
                 <!--  Main Content  -->
                 <StackPanel
                     Grid.Row="1"
-                    Margin="20,10,20,20"
-                    IsVisible="{Binding !IsProcessingLogin}">
+                    IsVisible="{Binding !IsProcessingLogin}"
+                    Margin="20,10,20,20">
                     <TextBlock Classes="ModalTitle" Text="{localization:Translate auth.add.account}" />
                     <TabControl Classes="ModalTab">
                         <!--  Microsoft account login tab  -->
@@ -56,18 +56,18 @@
                                         <Image Classes="AccountsModalImage" Source="/Assets/Images/Brands/microsoft.png" />
                                         <!--  Start login button  -->
                                         <Button
-                                            HorizontalAlignment="Center"
                                             Classes="IconBtn PrimaryBtn"
-                                            Command="{Binding LoginMicrosoftAccountCommand}">
-                                            <WrapPanel Margin="15,5" Classes="IconBtnWrapper">
+                                            Command="{Binding LoginMicrosoftAccountCommand}"
+                                            HorizontalAlignment="Center">
+                                            <WrapPanel Classes="IconBtnWrapper" Margin="15,5">
                                                 <TextBlock
-                                                    VerticalAlignment="Center"
                                                     Classes="FontAwesome MicrosoftButtonText"
-                                                    Text="&#xf4fc;" />
+                                                    Text="&#xf4fc;"
+                                                    VerticalAlignment="Center" />
                                                 <TextBlock
-                                                    VerticalAlignment="Center"
                                                     Classes="MicrosoftButtonText"
-                                                    Text="{localization:Translate auth.microsoft.login}" />
+                                                    Text="{localization:Translate auth.microsoft.login}"
+                                                    VerticalAlignment="Center" />
                                             </WrapPanel>
                                         </Button>
                                         <!--  Note text  -->
@@ -77,76 +77,76 @@
                                     <WrapPanel Classes="ModalWrapper" IsVisible="{Binding IsLoggingInMicrosoftAccount}">
                                         <!--  Open in browser button  -->
                                         <Button
-                                            HorizontalAlignment="Center"
                                             Classes="IconBtn PrimaryBtn"
-                                            Command="{Binding MicrosoftOpenLoginLinkCommand}">
-                                            <WrapPanel Margin="15,5" Classes="IconBtnWrapper">
+                                            Command="{Binding MicrosoftOpenLoginLinkCommand}"
+                                            HorizontalAlignment="Center">
+                                            <WrapPanel Classes="IconBtnWrapper" Margin="15,5">
                                                 <TextBlock
-                                                    VerticalAlignment="Center"
                                                     Classes="FontAwesome MicrosoftButtonText"
-                                                    Text="&#xf0ac;" />
+                                                    Text="&#xf0ac;"
+                                                    VerticalAlignment="Center" />
                                                 <TextBlock
-                                                    VerticalAlignment="Center"
                                                     Classes="MicrosoftButtonText"
-                                                    Text="{localization:Translate auth.microsoft.browser}" />
+                                                    Text="{localization:Translate auth.microsoft.browser}"
+                                                    VerticalAlignment="Center" />
                                             </WrapPanel>
                                         </Button>
 
                                         <!--  Or divider  -->
                                         <Grid Classes="Divider" ColumnDefinitions="*, Auto, *">
                                             <Border
+                                                Classes="DividerLeft"
                                                 Grid.Column="0"
-                                                Height="1"
-                                                Classes="DividerLeft" />
+                                                Height="1" />
 
                                             <TextBlock
-                                                Grid.Column="1"
                                                 Classes="Divider"
+                                                Grid.Column="1"
                                                 Text="{localization:Translate common.or}" />
 
                                             <Border
+                                                Classes="DividerRight"
                                                 Grid.Column="2"
-                                                Height="1"
-                                                Classes="DividerRight" />
+                                                Height="1" />
                                         </Grid>
 
                                         <!--  QR code  -->
                                         <Image
-                                            Width="150"
                                             Height="150"
                                             IsVisible="{Binding !IsQrCodeLoading}"
-                                            Source="{Binding QrCode}" />
+                                            Source="{Binding QrCode}"
+                                            Width="150" />
 
                                         <!--  QR code loading indicator  -->
                                         <avalonia:LoadingIndicator
-                                            Height="150"
-                                            VerticalAlignment="Center"
                                             Foreground="{DynamicResource primary-content}"
+                                            Height="150"
                                             IsActive="{Binding IsQrCodeLoading}"
                                             IsVisible="{Binding IsQrCodeLoading}"
                                             Mode="Arc"
-                                            SpeedRatio="1.2" />
+                                            SpeedRatio="1.2"
+                                            VerticalAlignment="Center" />
 
 
                                         <!--  Code  -->
                                         <WrapPanel HorizontalAlignment="Center" ItemSpacing="10">
                                             <SelectableTextBlock
-                                                VerticalAlignment="Center"
                                                 FontSize="25"
                                                 IsVisible="{Binding !IsQrCodeLoading}"
-                                                Text="{Binding DeviceData.UserCode}" />
+                                                Text="{Binding DeviceData.UserCode}"
+                                                VerticalAlignment="Center" />
                                             <TextBlock
-                                                VerticalAlignment="Center"
                                                 FontSize="25"
                                                 IsVisible="{Binding IsQrCodeLoading}"
-                                                Text="{localization:Translate common.loading}" />
+                                                Text="{localization:Translate common.loading}"
+                                                VerticalAlignment="Center" />
                                             <!--  Copy link button  -->
                                             <Button Classes="IconBtn" Command="{Binding MicrosoftCopyCodeCommand}">
                                                 <TextBlock
-                                                    VerticalAlignment="Center"
                                                     Classes="FontAwesome"
                                                     IsEnabled="{Binding !IsQrCodeLoading}"
-                                                    Text="&#xf0c5;" />
+                                                    Text="&#xf0c5;"
+                                                    VerticalAlignment="Center" />
                                             </Button>
                                         </WrapPanel>
 
@@ -156,36 +156,36 @@
                                         <WrapPanel Classes="AccountsModalProgressWrapper">
                                             <!--  Open link button  -->
                                             <Button
-                                                HorizontalAlignment="Center"
                                                 Classes="IconBtn PrimaryBtn"
-                                                Command="{Binding MicrosoftOpenCodeLinkCommand}">
+                                                Command="{Binding MicrosoftOpenCodeLinkCommand}"
+                                                HorizontalAlignment="Center">
                                                 <Grid Classes="IconBtnWrapper" ColumnDefinitions="Auto, Auto">
                                                     <TextBlock
-                                                        Grid.Column="0"
-                                                        VerticalAlignment="Center"
                                                         Classes="FontAwesome"
-                                                        Text="&#xf0c1;" />
+                                                        Grid.Column="0"
+                                                        Text="&#xf0c1;"
+                                                        VerticalAlignment="Center" />
                                                     <TextBlock
                                                         Grid.Column="1"
-                                                        VerticalAlignment="Center"
-                                                        Text="{localization:Translate common.open.link}" />
+                                                        Text="{localization:Translate common.open.link}"
+                                                        VerticalAlignment="Center" />
                                                 </Grid>
                                             </Button>
                                             <!--  Cancel button  -->
                                             <Button
-                                                HorizontalAlignment="Center"
                                                 Classes="IconBtn ErrorBtn"
-                                                Command="{Binding MicrosoftCancelLoginCommand}">
+                                                Command="{Binding MicrosoftCancelLoginCommand}"
+                                                HorizontalAlignment="Center">
                                                 <Grid Classes="IconBtnWrapper" ColumnDefinitions="Auto, Auto">
                                                     <TextBlock
-                                                        Grid.Column="0"
-                                                        VerticalAlignment="Center"
                                                         Classes="FontAwesome"
-                                                        Text="&#xf00d;" />
+                                                        Grid.Column="0"
+                                                        Text="&#xf00d;"
+                                                        VerticalAlignment="Center" />
                                                     <TextBlock
                                                         Grid.Column="1"
-                                                        VerticalAlignment="Center"
-                                                        Text="{localization:Translate common.cancel}" />
+                                                        Text="{localization:Translate common.cancel}"
+                                                        VerticalAlignment="Center" />
                                                 </Grid>
                                             </Button>
                                         </WrapPanel>
@@ -201,25 +201,25 @@
                                     <TextBlock Classes="AccountsModalDescription" Text="{localization:Translate auth.offline.description}" />
                                     <!--  Username input  -->
                                     <TextBox
-                                        Name="OfflineUsernameInput"
                                         Classes="AccountsModalInput"
                                         MaxLength="16"
+                                        Name="OfflineUsernameInput"
                                         PlaceholderText="steve"
                                         Text="{Binding OfflineUsername}" />
                                     <!--  Offline login button  -->
                                     <Button
-                                        HorizontalAlignment="Center"
                                         Classes="IconBtn PrimaryBtn"
-                                        Command="{Binding OfflineLoginCommand}">
-                                        <WrapPanel Margin="15,5" Classes="IconBtnWrapper">
+                                        Command="{Binding OfflineLoginCommand}"
+                                        HorizontalAlignment="Center">
+                                        <WrapPanel Classes="IconBtnWrapper" Margin="15,5">
                                             <TextBlock
-                                                VerticalAlignment="Center"
                                                 Classes="FontAwesome MicrosoftButtonText"
-                                                Text="&#xf4fc;" />
+                                                Text="&#xf4fc;"
+                                                VerticalAlignment="Center" />
                                             <TextBlock
-                                                VerticalAlignment="Center"
                                                 Classes="MicrosoftButtonText"
-                                                Text="{localization:Translate auth.offline.login}" />
+                                                Text="{localization:Translate auth.offline.login}"
+                                                VerticalAlignment="Center" />
                                         </WrapPanel>
                                     </Button>
                                     <!--  Note text  -->
@@ -232,24 +232,24 @@
                 <!--  Loading progress  -->
                 <StackPanel
                     Grid.Row="1"
-                    Margin="20,0,20,20"
                     IsVisible="{Binding IsProcessingLogin}"
+                    Margin="20,0,20,20"
                     Spacing="20">
                     <TextBlock
-                        Margin="10"
-                        HorizontalAlignment="Center"
                         Foreground="{DynamicResource text-faded}"
+                        HorizontalAlignment="Center"
+                        Margin="10"
                         Text="{localization:Translate auth.creating.title}" />
                     <avalonia:LoadingIndicator
-                        Height="120"
-                        Margin="0,-40,0,0"
                         Foreground="{DynamicResource primary-content}"
+                        Height="120"
                         IsActive="{Binding IsProcessingLogin}"
+                        Margin="0,-40,0,0"
                         Mode="Arc"
                         SpeedRatio="1.2" />
                     <TextBlock
-                        Margin="0,-30,0,20"
                         HorizontalAlignment="Center"
+                        Margin="0,-30,0,20"
                         Text="{Binding ProgressText}" />
                 </StackPanel>
             </Grid>

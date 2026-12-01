@@ -39,8 +39,10 @@ public class AccountModel : Account
         var settings = launcherStore.GetSettings()!;
         var skinsDir = Path.Combine(settings.Launcher.CacheDirectoryPath, "skins");
         var path = Path.Combine(skinsDir, account.Id, "head.png");
-        Avatar = File.Exists(path) ? bitmapService.GetBitmap(path, BitmapSizes.AccountAvatar)
-            : bitmapService.GetBitmap("avares://SaplingLauncher/Assets/Images/Placeholders/steve_head.png", BitmapSizes.AccountAvatar);
+        Avatar = File.Exists(path)
+            ? bitmapService.GetBitmap(path, BitmapSizes.AccountAvatar)
+            : bitmapService.GetBitmap("avares://SaplingLauncher/Assets/Images/Placeholders/steve_head.png",
+                BitmapSizes.AccountAvatar);
     }
 
     /// <summary>

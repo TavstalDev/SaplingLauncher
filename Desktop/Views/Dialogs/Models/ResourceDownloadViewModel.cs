@@ -403,12 +403,14 @@ public partial class ResourceDownloadViewModel : LauncherObservableObject
     /// <summary>
     ///     Gets or sets a value that indicates whether the resource list can refresh while scrolling.
     /// </summary>
-    [ObservableProperty] public partial bool AllowScrollbarRefresh { get; set; } = false;
+    [ObservableProperty]
+    public partial bool AllowScrollbarRefresh { get; set; } = false;
 
     /// <summary>
     ///     Gets or sets the resources shown in the dialog.
     /// </summary>
-    [ObservableProperty] public partial ObservableCollection<ResourceBaseModel> Resources { get; set; } = [];
+    [ObservableProperty]
+    public partial ObservableCollection<ResourceBaseModel> Resources { get; set; } = [];
 
     /// <summary>
     ///     Gets the Minecraft versions that can be selected in the filter.
@@ -418,37 +420,44 @@ public partial class ResourceDownloadViewModel : LauncherObservableObject
     /// <summary>
     ///     Gets or sets the index of the selected Minecraft version filter.
     /// </summary>
-    [ObservableProperty] public partial int VersionFilterIndex { get; set; } = -1;
+    [ObservableProperty]
+    public partial int VersionFilterIndex { get; set; } = -1;
 
     /// <summary>
     ///     Gets or sets the search text.
     /// </summary>
-    [ObservableProperty] public partial string SearchQuery { get; set; } = string.Empty;
+    [ObservableProperty]
+    public partial string SearchQuery { get; set; } = string.Empty;
 
     /// <summary>
     ///     Gets or sets the mod loader used to filter resources.
     /// </summary>
-    [ObservableProperty] public partial EMinecraftKind ModLoader { get; set; }
+    [ObservableProperty]
+    public partial EMinecraftKind ModLoader { get; set; }
 
     /// <summary>
     ///     Gets or sets the index of the selected mod loader.
     /// </summary>
-    [ObservableProperty] public partial int ModLoaderIndex { get; set; } = 0;
+    [ObservableProperty]
+    public partial int ModLoaderIndex { get; set; } = 0;
 
     /// <summary>
     ///     Gets or sets the Minecraft version used to filter resources.
     /// </summary>
-    [ObservableProperty] public partial string MinecraftVersion { get; set; } = string.Empty;
+    [ObservableProperty]
+    public partial string MinecraftVersion { get; set; } = string.Empty;
 
     /// <summary>
     ///     Gets or sets the available resource categories.
     /// </summary>
-    [ObservableProperty] public partial ObservableCollection<CategoryModel> Categories { get; set; } = [];
+    [ObservableProperty]
+    public partial ObservableCollection<CategoryModel> Categories { get; set; } = [];
 
     /// <summary>
     ///     Gets or sets the platform used for downloads.
     /// </summary>
-    [ObservableProperty] public partial EPlatformType SelectedPlatform { get; set; } = EPlatformType.Modrinth;
+    [ObservableProperty]
+    public partial EPlatformType SelectedPlatform { get; set; } = EPlatformType.Modrinth;
 
     /// <summary>
     ///     Gets or sets the resource selected in the list.
@@ -461,12 +470,14 @@ public partial class ResourceDownloadViewModel : LauncherObservableObject
     /// <summary>
     ///     Gets or sets the index of the selected file version.
     /// </summary>
-    [ObservableProperty] public partial int SelectedResourceVersionIndex { get; set; } = -1;
+    [ObservableProperty]
+    public partial int SelectedResourceVersionIndex { get; set; } = -1;
 
     /// <summary>
     ///     Gets or sets a value that indicates whether at least one resource is marked for download.
     /// </summary>
-    [ObservableProperty] public partial bool HasResources { get; set; }
+    [ObservableProperty]
+    public partial bool HasResources { get; set; }
 
     #endregion
 

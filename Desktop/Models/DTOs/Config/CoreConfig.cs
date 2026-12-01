@@ -78,5 +78,6 @@ public class CoreConfig
     /// <summary>
     ///     Gets or sets the date when the cache was last refreshed.
     /// </summary>
-    [JsonPropertyName("cacheRefreshDate")] public DateTime CacheRefreshDate { get; set; }
+    [JsonPropertyName("cacheRefreshDate")]
+    public DateTime CacheRefreshDate { get; set; }
 }

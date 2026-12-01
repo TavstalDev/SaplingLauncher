@@ -29,4 +29,3 @@ public partial class ResourcePacksPage : UserControl
         vm.ResourcePacks.SaveResourcePacks();
     }
 }
-

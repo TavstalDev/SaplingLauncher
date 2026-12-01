@@ -107,12 +107,14 @@ public partial class EditInstanceViewModelShaderPacks : LauncherObservableObject
     /// <summary>
     ///     Gets or sets the selected shader pack.
     /// </summary>
-    [ObservableProperty] public partial ResourceBaseModel? SelectedShaderPack { get; set; }
+    [ObservableProperty]
+    public partial ResourceBaseModel? SelectedShaderPack { get; set; }
 
     /// <summary>
     ///     Gets or sets the text used to filter the shader packs.
     /// </summary>
-    [ObservableProperty] public partial string SearchQuery { get; set; } = string.Empty;
+    [ObservableProperty]
+    public partial string SearchQuery { get; set; } = string.Empty;
 
     /// <summary>
     ///     Raised after the shader pack list changes, with the resource type that changed.

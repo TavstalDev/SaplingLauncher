@@ -34,12 +34,14 @@ public partial class AccountDataModel : ObservableObject
     /// <param name="encryptionService">The service used to read the protected tokens.</param>
     /// <param name="launcherStore">The store that provides the launcher paths.</param>
     /// <param name="bitmapService">The service used to load the avatar images.</param>
-    public AccountDataModel(AccountData data, IEncryptionService encryptionService, ILauncherStore launcherStore, IBitmapService bitmapService)
+    public AccountDataModel(AccountData data, IEncryptionService encryptionService, ILauncherStore launcherStore,
+        IBitmapService bitmapService)
     {
         SelectedAccountId = data.SelectedAccountId;
         _accounts = [];
         foreach (var account in data.Accounts)
-            _accounts.Add(new AccountModel(account, account.Id == data.SelectedAccountId,  encryptionService, launcherStore, bitmapService));
+            _accounts.Add(new AccountModel(account, account.Id == data.SelectedAccountId, encryptionService,
+                launcherStore, bitmapService));
         _accounts.CollectionChanged += OnAccountsCollectionChanged;
     }
 

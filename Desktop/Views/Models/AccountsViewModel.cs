@@ -267,42 +267,50 @@ public partial class AccountsViewModel : LauncherObservableObject
     /// <summary>
     ///     Gets or sets a value that indicates whether a Microsoft sign-in is running.
     /// </summary>
-    [ObservableProperty] public partial bool IsLoggingInMicrosoftAccount { get; set; }
+    [ObservableProperty]
+    public partial bool IsLoggingInMicrosoftAccount { get; set; }
 
     /// <summary>
     ///     Gets or sets a value that indicates whether the sign-in is being processed.
     /// </summary>
-    [ObservableProperty] public partial bool IsProcessingLogin { get; set; }
+    [ObservableProperty]
+    public partial bool IsProcessingLogin { get; set; }
 
     /// <summary>
     ///     Gets or sets the sign-in progress value.
     /// </summary>
-    [ObservableProperty] public partial double Progress { get; set; }
+    [ObservableProperty]
+    public partial double Progress { get; set; }
 
     /// <summary>
     ///     Gets or sets the text that describes the current sign-in step.
     /// </summary>
-    [ObservableProperty] public partial string ProgressText { get; set; } = "Loading...";
+    [ObservableProperty]
+    public partial string ProgressText { get; set; } = "Loading...";
 
     /// <summary>
     ///     Gets or sets the user name for an offline account.
     /// </summary>
-    [ObservableProperty] public partial string? OfflineUsername { get; set; }
+    [ObservableProperty]
+    public partial string? OfflineUsername { get; set; }
 
     /// <summary>
     ///     Gets or sets the Microsoft device code data.
     /// </summary>
-    [ObservableProperty] public partial DeviceCodeResult? DeviceData { get; set; }
+    [ObservableProperty]
+    public partial DeviceCodeResult? DeviceData { get; set; }
 
     /// <summary>
     ///     Gets or sets the QR code image for the Microsoft sign-in link.
     /// </summary>
-    [ObservableProperty] public partial Bitmap? QrCode { get; set; }
+    [ObservableProperty]
+    public partial Bitmap? QrCode { get; set; }
 
     /// <summary>
     ///     Gets or sets a value that indicates whether the QR code is still loading.
     /// </summary>
-    [ObservableProperty] public partial bool IsQrCodeLoading { get; set; } = true;
+    [ObservableProperty]
+    public partial bool IsQrCodeLoading { get; set; } = true;
 
     #endregion
 

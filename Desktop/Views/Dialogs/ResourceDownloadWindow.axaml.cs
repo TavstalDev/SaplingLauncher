@@ -34,7 +34,8 @@ public partial class ResourceDownloadWindow : LauncherWindow<ResourceDownloadVie
     /// <param name="bitmapService">The service used to load bitmaps.</param>
     [RequiresUnreferencedCode(
         "Trimming may break this functionality if not configured to preserve the necessary members.")]
-    public ResourceDownloadWindow(ResourceDownloadViewModel viewModel, IBitmapService bitmapService) : base(bitmapService)
+    public ResourceDownloadWindow(ResourceDownloadViewModel viewModel, IBitmapService bitmapService) : base(
+        bitmapService)
     {
         InitializeComponent();
 

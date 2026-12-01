@@ -58,6 +58,7 @@ public class DiscordPresenceService : IDiscordPresenceService
             Clear();
             return;
         }
+
         _rpcClient.SetPresence(new RichPresence
         {
             Details = GetTranslation(_state),

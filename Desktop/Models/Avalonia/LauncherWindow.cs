@@ -34,7 +34,8 @@ public abstract class LauncherWindow<TViewModel> : ReactiveWindow<TViewModel> wh
     protected LauncherWindow(IBitmapService bitmapService)
     {
         _bitmapService = bitmapService;
-        Icon = new WindowIcon(bitmapService.GetBitmap("avares://SaplingLauncher/Assets/Images/Logos/logo.png", 64).Value!);
+        Icon = new WindowIcon(
+            bitmapService.GetBitmap("avares://SaplingLauncher/Assets/Images/Logos/logo.png", 64).Value!);
         Opened += OnOpened;
         Closed += OnClosed;
     }

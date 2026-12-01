@@ -111,12 +111,14 @@ public partial class EditInstanceViewModelResourcePacks : LauncherObservableObje
     /// <summary>
     ///     Gets or sets the selected resource pack.
     /// </summary>
-    [ObservableProperty] public partial ResourceBaseModel? SelectedResourcePack { get; set; }
+    [ObservableProperty]
+    public partial ResourceBaseModel? SelectedResourcePack { get; set; }
 
     /// <summary>
     ///     Gets or sets the text used to filter the resource packs.
     /// </summary>
-    [ObservableProperty] public partial string SearchQuery { get; set; } = string.Empty;
+    [ObservableProperty]
+    public partial string SearchQuery { get; set; } = string.Empty;
 
     /// <summary>
     ///     Raised after the resource pack list changes, with the resource type that changed.

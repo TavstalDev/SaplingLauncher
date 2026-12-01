@@ -98,4 +98,3 @@ public partial class ModpackPage : UserControl
         }
     }
 }
-

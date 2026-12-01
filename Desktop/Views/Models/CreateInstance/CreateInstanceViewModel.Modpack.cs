@@ -29,6 +29,7 @@ using Tavstal.SaplingLauncher.Desktop.Services.Instances;
 using Tavstal.SaplingLauncher.Desktop.Services.Localization;
 using Tavstal.SaplingLauncher.Desktop.Services.Presentation.Abstractions;
 using Tavstal.SaplingLauncher.Desktop.Services.Storage;
+
 // ReSharper disable UnusedParameterInPartialMethod
 
 namespace Tavstal.SaplingLauncher.Desktop.Views.Models.CreateInstance;
@@ -246,7 +247,8 @@ public partial class CreateInstanceViewModelModpack : LauncherObservableObject
 
         var projectIds = response.Hits.Select(h => h.ProjectId).ToList();
         var projects = await _metaCacheService.GetProjectsAsync(projectIds, cancellationToken);
-        var tasks = projects.Select(project => ModPackPreview.FromModrinthProjectAsync(project, _metaCacheService, _bitmapService));
+        var tasks = projects.Select(project =>
+            ModPackPreview.FromModrinthProjectAsync(project, _metaCacheService, _bitmapService));
         var results = await Task.WhenAll(tasks);
 
         Modpacks.AddRange(results);
@@ -307,6 +309,7 @@ public partial class CreateInstanceViewModelModpack : LauncherObservableObject
                     modpack.Dispose(_bitmapService);
                 Modpacks.Clear();
             }
+
             cancellationToken.ThrowIfCancellationRequested();
             Modpacks.AddRange(results);
         }
@@ -373,7 +376,8 @@ public partial class CreateInstanceViewModelModpack : LauncherObservableObject
             _progress.OpenReporter();
             var prog = new Progress<double>(p =>
             {
-                _progress.Report(p, "instance.download.file", file.FileName, p.ToString("0.00", CultureInfo.InvariantCulture));
+                _progress.Report(p, "instance.download.file", file.FileName,
+                    p.ToString("0.00", CultureInfo.InvariantCulture));
             });
 
             await _httpService.DownloadFileAsync(file.Url, tempPath, file.Hashes.Sha1, prog, cancellationToken);

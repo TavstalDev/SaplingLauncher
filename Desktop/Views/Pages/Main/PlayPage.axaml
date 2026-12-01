@@ -1,36 +1,36 @@
 <UserControl
-    x:Class="Tavstal.SaplingLauncher.Desktop.Views.Pages.Main.PlayPage"
-    xmlns="https://github.com/avaloniaui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:domain="clr-namespace:Tavstal.SaplingLauncher.Desktop.Models.Domain"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:vm="clr-namespace:Tavstal.SaplingLauncher.Desktop.Views.Models"
-    xmlns:localization="clr-namespace:Tavstal.SaplingLauncher.Desktop.Localization"
-    x:Name="Root"
     d:DesignHeight="450"
     d:DesignWidth="800"
+    mc:Ignorable="d"
+    x:Class="Tavstal.SaplingLauncher.Desktop.Views.Pages.Main.PlayPage"
     x:DataType="vm:MainViewModel"
-    mc:Ignorable="d">
+    x:Name="Root"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:domain="clr-namespace:Tavstal.SaplingLauncher.Desktop.Models.Domain"
+    xmlns:localization="clr-namespace:Tavstal.SaplingLauncher.Desktop.Localization"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:vm="clr-namespace:Tavstal.SaplingLauncher.Desktop.Views.Models"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <UserControl.Resources>
         <!--  ReSharper disable once Xaml.RedundantResource  -->
-        <MenuFlyout x:Key="InstanceMenu" Opening="InstanceMenu_Opening">
+        <MenuFlyout Opening="InstanceMenu_Opening" x:Key="InstanceMenu">
             <!--  Information  -->
             <MenuItem
-                Padding="10,5"
-                x:DataType="domain:InstanceModel"
                 DataContext="{Binding $parent[MenuFlyout].Target.DataContext}"
-                IsEnabled="False">
+                IsEnabled="False"
+                Padding="10,5"
+                x:DataType="domain:InstanceModel">
                 <MenuItem.Header>
                     <Grid RowDefinitions="Auto, Auto, Auto">
                         <!--  Name  -->
                         <TextBlock Grid.Row="0" Text="{Binding Name}" />
                         <!--  Version Info  -->
                         <Grid
-                            Grid.Row="1"
                             ColumnDefinitions="Auto, Auto"
-                            ColumnSpacing="5">
+                            ColumnSpacing="5"
+                            Grid.Row="1">
                             <!--  Version  -->
                             <TextBlock Grid.Column="0" Text="{localization:Translate instance.create.import.preview.version}" />
                             <!--  Game Version  -->
@@ -38,9 +38,9 @@
                         </Grid>
                         <!--  Modding Info  -->
                         <Grid
-                            Grid.Row="2"
                             ColumnDefinitions="Auto, Auto"
                             ColumnSpacing="5"
+                            Grid.Row="2"
                             IsVisible="{Binding IsModded}">
                             <TextBlock Grid.Column="0" Text="{Binding Kind}" />
                             <TextBlock Grid.Column="1" Text="{Binding CustomVersion}" />
@@ -50,17 +50,17 @@
             </MenuItem>
             <!--  Launch Btn  -->
             <MenuItem
-                x:DataType="domain:InstanceModel"
                 Command="{Binding #Root.((vm:MainViewModel)DataContext).Instances.LaunchInstanceCommand}"
                 CommandParameter="{Binding .}"
                 DataContext="{Binding $parent[MenuFlyout].Target.DataContext}"
-                IsVisible="{Binding !IsGameRunning}">
+                IsVisible="{Binding !IsGameRunning}"
+                x:DataType="domain:InstanceModel">
                 <MenuItem.Header>
                     <Grid ColumnDefinitions="Auto, Auto">
                         <TextBlock
+                            Classes="FontAwesome"
                             Grid.Column="0"
                             Padding="4,0"
-                            Classes="FontAwesome"
                             Text="&#xf04b;" />
                         <TextBlock
                             Grid.Column="1"
@@ -71,17 +71,17 @@
             </MenuItem>
             <!--  Stop Btn  -->
             <MenuItem
-                x:DataType="domain:InstanceModel"
                 Command="{Binding #Root.((vm:MainViewModel)DataContext).Instances.StopInstanceCommand}"
                 CommandParameter="{Binding .}"
                 DataContext="{Binding $parent[MenuFlyout].Target.DataContext}"
-                IsVisible="{Binding IsGameRunning}">
+                IsVisible="{Binding IsGameRunning}"
+                x:DataType="domain:InstanceModel">
                 <MenuItem.Header>
                     <Grid ColumnDefinitions="Auto, Auto">
                         <TextBlock
+                            Classes="FontAwesome"
                             Grid.Column="0"
                             Padding="4,0"
-                            Classes="FontAwesome"
                             Text="&#xf04d;" />
                         <TextBlock
                             Grid.Column="1"
@@ -92,16 +92,16 @@
             </MenuItem>
             <!--  Logs Btn  -->
             <MenuItem
-                x:DataType="domain:InstanceModel"
                 Command="{Binding #Root.((vm:MainViewModel)DataContext).Instances.ViewInstanceLogsCommand}"
                 CommandParameter="{Binding .}"
-                DataContext="{Binding $parent[MenuFlyout].Target.DataContext}">
+                DataContext="{Binding $parent[MenuFlyout].Target.DataContext}"
+                x:DataType="domain:InstanceModel">
                 <MenuItem.Header>
                     <Grid ColumnDefinitions="Auto, Auto">
                         <TextBlock
+                            Classes="FontAwesome"
                             Grid.Column="0"
                             Padding="4,0"
-                            Classes="FontAwesome"
                             Text="&#xf15c;" />
                         <TextBlock
                             Grid.Column="1"
@@ -113,16 +113,16 @@
             <Separator />
             <!--  Rename Btn  -->
             <MenuItem
-                x:DataType="domain:InstanceModel"
                 Command="{Binding #Root.((vm:MainViewModel)DataContext).Instances.RenameInstanceCommand}"
                 CommandParameter="{Binding .}"
-                DataContext="{Binding $parent[MenuFlyout].Target.DataContext}">
+                DataContext="{Binding $parent[MenuFlyout].Target.DataContext}"
+                x:DataType="domain:InstanceModel">
                 <MenuItem.Header>
                     <Grid ColumnDefinitions="Auto, Auto">
                         <TextBlock
+                            Classes="FontAwesome"
                             Grid.Column="0"
                             Padding="4,0"
-                            Classes="FontAwesome"
                             Text="&#xf044;" />
                         <TextBlock
                             Grid.Column="1"
@@ -133,16 +133,16 @@
             </MenuItem>
             <!--  Change Icon Btn  -->
             <MenuItem
-                x:DataType="domain:InstanceModel"
                 Command="{Binding #Root.((vm:MainViewModel)DataContext).Instances.ChangeInstanceIconCommand}"
                 CommandParameter="{Binding .}"
-                DataContext="{Binding $parent[MenuFlyout].Target.DataContext}">
+                DataContext="{Binding $parent[MenuFlyout].Target.DataContext}"
+                x:DataType="domain:InstanceModel">
                 <MenuItem.Header>
                     <Grid ColumnDefinitions="Auto, Auto">
                         <TextBlock
+                            Classes="FontAwesome"
                             Grid.Column="0"
                             Padding="4,0"
-                            Classes="FontAwesome"
                             Text="&#xf03e;" />
                         <TextBlock
                             Grid.Column="1"
@@ -153,16 +153,16 @@
             </MenuItem>
             <!--  Change Group Btn  -->
             <MenuItem
-                x:DataType="domain:InstanceModel"
                 Command="{Binding #Root.((vm:MainViewModel)DataContext).Instances.ChangeInstanceGroupCommand}"
                 CommandParameter="{Binding .}"
-                DataContext="{Binding $parent[MenuFlyout].Target.DataContext}">
+                DataContext="{Binding $parent[MenuFlyout].Target.DataContext}"
+                x:DataType="domain:InstanceModel">
                 <MenuItem.Header>
                     <Grid ColumnDefinitions="Auto, Auto">
                         <TextBlock
+                            Classes="FontAwesome"
                             Grid.Column="0"
                             Padding="4,0"
-                            Classes="FontAwesome"
                             Text="&#xf5fd;" />
                         <TextBlock
                             Grid.Column="1"
@@ -173,16 +173,16 @@
             </MenuItem>
             <!--  Change Version Btn  -->
             <MenuItem
-                x:DataType="domain:InstanceModel"
                 Command="{Binding #Root.((vm:MainViewModel)DataContext).Instances.ChangeInstanceVersionCommand}"
                 CommandParameter="{Binding .}"
-                DataContext="{Binding $parent[MenuFlyout].Target.DataContext}">
+                DataContext="{Binding $parent[MenuFlyout].Target.DataContext}"
+                x:DataType="domain:InstanceModel">
                 <MenuItem.Header>
                     <Grid ColumnDefinitions="Auto, Auto">
                         <TextBlock
+                            Classes="FontAwesome"
                             Grid.Column="0"
                             Padding="4,0"
-                            Classes="FontAwesome"
                             Text="&#xf126;" />
                         <TextBlock
                             Grid.Column="1"
@@ -194,16 +194,16 @@
             <Separator />
             <!--  Open Folder Btn  -->
             <MenuItem
-                x:DataType="domain:InstanceModel"
                 Command="{Binding #Root.((vm:MainViewModel)DataContext).Instances.OpenInstanceDirCommand}"
                 CommandParameter="{Binding .}"
-                DataContext="{Binding $parent[MenuFlyout].Target.DataContext}">
+                DataContext="{Binding $parent[MenuFlyout].Target.DataContext}"
+                x:DataType="domain:InstanceModel">
                 <MenuItem.Header>
                     <Grid ColumnDefinitions="Auto, Auto">
                         <TextBlock
+                            Classes="FontAwesome"
                             Grid.Column="0"
                             Padding="4,0"
-                            Classes="FontAwesome"
                             Text="&#xf07c;" />
                         <TextBlock
                             Grid.Column="1"
@@ -218,9 +218,9 @@
                     <DataTemplate>
                         <Grid ColumnDefinitions="Auto, Auto">
                             <TextBlock
+                                Classes="FontAwesome"
                                 Grid.Column="0"
                                 Padding="4,0"
-                                Classes="FontAwesome"
                                 Text="&#xf56e;" />
                             <TextBlock
                                 Grid.Column="1"
@@ -230,32 +230,32 @@
                     </DataTemplate>
                 </MenuItem.HeaderTemplate>
                 <MenuItem
-                    x:DataType="domain:InstanceModel"
                     Command="{Binding #Root.((vm:MainViewModel)DataContext).Instances.ExportModrinthInstanceCommand}"
                     CommandParameter="{Binding .}"
                     DataContext="{Binding $parent[MenuFlyout].Target.DataContext}"
-                    Header="Modrinth" />
+                    Header="Modrinth"
+                    x:DataType="domain:InstanceModel" />
                 <MenuItem
-                    x:DataType="domain:InstanceModel"
                     Command="{Binding #Root.((vm:MainViewModel)DataContext).Instances.ExportCurseForgeInstanceCommand}"
                     CommandParameter="{Binding .}"
                     DataContext="{Binding $parent[MenuFlyout].Target.DataContext}"
-                    Header="CurseForge" />
+                    Header="CurseForge"
+                    x:DataType="domain:InstanceModel" />
             </MenuItem>
             <Separator />
             <!--  Delete Btn  -->
             <MenuItem
-                x:DataType="domain:InstanceModel"
                 Command="{Binding #Root.((vm:MainViewModel)DataContext).Instances.DeleteInstanceCommand}"
                 CommandParameter="{Binding .}"
-                DataContext="{Binding $parent[MenuFlyout].Target.DataContext}">
+                DataContext="{Binding $parent[MenuFlyout].Target.DataContext}"
+                x:DataType="domain:InstanceModel">
                 <MenuItem.HeaderTemplate>
                     <DataTemplate>
                         <Grid ColumnDefinitions="Auto, Auto">
                             <TextBlock
+                                Classes="FontAwesome"
                                 Grid.Column="0"
                                 Padding="4,0"
-                                Classes="FontAwesome"
                                 Text="&#xf1f8;" />
                             <TextBlock
                                 Grid.Column="1"
@@ -268,45 +268,43 @@
         </MenuFlyout>
     </UserControl.Resources>
 
-    <Grid
-        Classes="MainContentArea"
-        RowDefinitions="Auto, *">
-        <Grid ColumnDefinitions="*, Auto" Margin="0, 0, 0, 10">
+    <Grid Classes="MainContentArea" RowDefinitions="Auto, *">
+        <Grid ColumnDefinitions="*, Auto" Margin="0,0,0,10">
             <!--  Title  -->
-            <TextBlock
-                Classes="MainContentTitle"
-                Text="{localization:Translate main.page.play.title}" />
+            <TextBlock Classes="MainContentTitle" Text="{localization:Translate main.page.play.title}" />
             <!--  Add instance button  -->
             <Button
-                Grid.Column="1"
                 Classes="IconBtn PrimaryBtn"
-                Command="{Binding Instances.AddInstanceBtnCommand}">
+                Command="{Binding Instances.AddInstanceBtnCommand}"
+                Grid.Column="1">
                 <TextBlock Classes="FontAwesome" Text="&#x2b;" />
             </Button>
         </Grid>
 
         <!--  No instances text  -->
-        <Grid Grid.Row="1" RowDefinitions="*, Auto, Auto, *"
-              RowSpacing="10"
-                    IsVisible="{Binding !Instances.HasInstances}">
+        <Grid
+            Grid.Row="1"
+            IsVisible="{Binding !Instances.HasInstances}"
+            RowDefinitions="*, Auto, Auto, *"
+            RowSpacing="10">
             <TextBlock
-                Grid.Row="1"
                 Classes="FontAwesome"
                 FontSize="24"
                 Foreground="{DynamicResource text-faded}"
-                Text="&#xf01c;"
-                HorizontalAlignment="Center"/>
+                Grid.Row="1"
+                HorizontalAlignment="Center"
+                Text="&#xf01c;" />
             <TextBlock
-                Grid.Row="2"
                 Foreground="{DynamicResource text-faded}"
-                Text="{localization:Translate main.page.play.empty}"
-                HorizontalAlignment="Center"/>
+                Grid.Row="2"
+                HorizontalAlignment="Center"
+                Text="{localization:Translate main.page.play.empty}" />
         </Grid>
 
         <!--  Instances on Play Page  -->
         <ListBox
-            Grid.Row="1"
             Classes="PlayPageContainer"
+            Grid.Row="1"
             ItemsSource="{Binding Instances.InstanceGroups}">
             <ListBox.ItemTemplate>
                 <DataTemplate>
@@ -314,84 +312,87 @@
                         Classes="InstanceExpander"
                         Header="{Binding GroupName}"
                         IsExpanded="True">
-                        <ItemsRepeater ItemsSource="{Binding Instances}" >
+                        <ItemsRepeater ItemsSource="{Binding Instances}">
                             <ItemsRepeater.Layout>
-                                <UniformGridLayout Orientation="Horizontal" MinRowSpacing="10" MinColumnSpacing="10" />
+                                <UniformGridLayout
+                                    MinColumnSpacing="10"
+                                    MinRowSpacing="10"
+                                    Orientation="Horizontal" />
                             </ItemsRepeater.Layout>
                             <ItemsRepeater.ItemTemplate>
                                 <DataTemplate x:DataType="domain:InstanceModel">
-                                     <Border Classes="PlayCard">
+                                    <Border Classes="PlayCard">
                                         <Grid RowDefinitions="Auto, *, Auto">
                                             <!--  Icon  -->
                                             <Image
-                                                Grid.Row="0"
                                                 Classes="PlayCardImage"
+                                                Grid.Row="0"
                                                 Source="{Binding Icon.Value}" />
                                             <!--  Name  -->
                                             <TextBlock
-                                                Grid.Row="1"
                                                 Classes="PlayCardText"
+                                                Grid.Row="1"
                                                 Text="{Binding Name}" />
                                             <!--  Buttons  -->
                                             <Grid
-                                                Grid.Row="2"
                                                 Classes="PlayCardButtonWrapper"
-                                                ColumnDefinitions="Auto, Auto, Auto">
+                                                ColumnDefinitions="Auto, Auto, Auto"
+                                                Grid.Row="2">
                                                 <!--  Launch Button  -->
                                                 <Button
-                                                    Grid.Column="0"
-                                                    Width="32"
-                                                    MaxWidth="32"
-                                                    HorizontalContentAlignment="Center"
                                                     Classes="IconBtn PrimaryBtn"
                                                     Command="{Binding #Root.((vm:MainViewModel)DataContext).Instances.LaunchInstanceCommand}"
                                                     CommandParameter="{Binding .}"
-                                                    IsVisible="{Binding !IsGameRunning}">
+                                                    Grid.Column="0"
+                                                    HorizontalContentAlignment="Center"
+                                                    IsVisible="{Binding !IsGameRunning}"
+                                                    MaxWidth="32"
+                                                    Width="32">
                                                     <TextBlock
-                                                        Padding="4,0"
                                                         Classes="FontAwesome"
+                                                        Padding="4,0"
                                                         Text="&#xf04b;" />
                                                 </Button>
                                                 <!--  Stop Button  -->
                                                 <Button
-                                                    Grid.Column="0"
-                                                    Width="32"
-                                                    MaxWidth="32"
-                                                    HorizontalContentAlignment="Center"
                                                     Classes="IconBtn ErrorBtn"
                                                     Command="{Binding #Root.((vm:MainViewModel)DataContext).Instances.StopInstanceCommand}"
                                                     CommandParameter="{Binding .}"
-                                                    IsVisible="{Binding IsGameRunning}">
+                                                    Grid.Column="0"
+                                                    HorizontalContentAlignment="Center"
+                                                    IsVisible="{Binding IsGameRunning}"
+                                                    MaxWidth="32"
+                                                    Width="32">
                                                     <TextBlock
-                                                        Padding="4,0"
                                                         Classes="FontAwesome"
+                                                        Padding="4,0"
                                                         Text="&#xf04d;" />
                                                 </Button>
                                                 <!--  Edit Button  -->
                                                 <Button
-                                                    Grid.Column="1"
-                                                    Width="34"
-                                                    MaxWidth="34"
                                                     Classes="IconBtn AccentAltBtn"
                                                     Command="{Binding #Root.((vm:MainViewModel)DataContext).Instances.EditInstanceCommand}"
-                                                    CommandParameter="{Binding .}">
+                                                    CommandParameter="{Binding .}"
+                                                    Grid.Column="1"
+                                                    MaxWidth="34"
+                                                    Width="34">
                                                     <TextBlock
-                                                        Padding="4,0"
                                                         Classes="FontAwesome"
+                                                        Padding="4,0"
                                                         Text="&#xf304;" />
                                                 </Button>
                                                 <!--  Menu Button  -->
                                                 <Button
-                                                    Grid.Column="2"
-                                                    Width="32"
-                                                    MaxWidth="32"
                                                     Classes="IconBtn SecondaryBtn"
                                                     Click="InstanceFlyoutBtn_OnClick"
-                                                    DataContext="{Binding .}">
+                                                    DataContext="{Binding .}"
+                                                    Grid.Column="2"
+                                                    MaxWidth="32"
+                                                    Width="32">
                                                     <!--  Button Icon  -->
                                                     <TextBlock
-                                                        Padding="4,0"
                                                         Classes="FontAwesome"
+                                                        Padding="4,0"
                                                         Text="&#xf142;" />
                                                 </Button>
                                             </Grid>
@@ -406,4 +407,3 @@
         </ListBox>
     </Grid>
 </UserControl>
-

@@ -80,7 +80,8 @@ public partial class MainViewModelInstances : LauncherObservableObject
     /// <summary>
     ///     Gets or sets a value that indicates whether there are any instances.
     /// </summary>
-    [ObservableProperty] public partial bool HasInstances { get; set; }
+    [ObservableProperty]
+    public partial bool HasInstances { get; set; }
 
     /// <inheritdoc />
     protected override void Dispose(bool disposing)
@@ -90,8 +91,8 @@ public partial class MainViewModelInstances : LauncherObservableObject
         _eventService.OnInstanceUpdated -= OnInstanceUpdated;
         _eventService.OnInstanceRemoved -= OnInstanceRemoved;
         foreach (var g in InstanceGroups)
-            foreach (var instance in g.Instances)
-                instance.Dispose();
+        foreach (var instance in g.Instances)
+            instance.Dispose();
         InstanceGroups.Clear();
     }
 

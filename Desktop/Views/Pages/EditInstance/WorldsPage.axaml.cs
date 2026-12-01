@@ -66,4 +66,3 @@ public partial class WorldsPage : UserControl
         vm.Worlds.SaveWorlds();
     }
 }
-

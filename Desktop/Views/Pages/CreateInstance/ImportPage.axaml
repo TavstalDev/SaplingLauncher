@@ -1,16 +1,16 @@
 <UserControl
-    x:Class="Tavstal.SaplingLauncher.Desktop.Views.Pages.CreateInstance.ImportPage"
-    xmlns="https://github.com/avaloniaui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:vm="clr-namespace:Tavstal.SaplingLauncher.Desktop.Views.Models"
-    xmlns:localization="clr-namespace:Tavstal.SaplingLauncher.Desktop.Localization"
-    x:Name="Root"
     d:DesignHeight="450"
     d:DesignWidth="800"
+    mc:Ignorable="d"
+    x:Class="Tavstal.SaplingLauncher.Desktop.Views.Pages.CreateInstance.ImportPage"
     x:DataType="vm:CreateInstanceViewModel"
-    mc:Ignorable="d">
+    x:Name="Root"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:localization="clr-namespace:Tavstal.SaplingLauncher.Desktop.Localization"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:vm="clr-namespace:Tavstal.SaplingLauncher.Desktop.Views.Models"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <Grid RowDefinitions="*, Auto">
         <!--  Content  -->
         <ScrollViewer Margin="25,0,25,0">
@@ -27,38 +27,38 @@
                             <TextBlock Classes="SettingsCategoryText" Text="{localization:Translate instance.create.import.type}" />
 
                             <Grid
-                                Grid.Row="1"
                                 ColumnDefinitions="*, *"
-                                ColumnSpacing="10">
+                                ColumnSpacing="10"
+                                Grid.Row="1">
 
                                 <!--  From File Button  -->
                                 <Button
-                                    Name="ImportFromFileTabBtn"
-                                    HorizontalAlignment="Stretch"
                                     Classes="SuccessBtn"
-                                    Click="ImportFromFileTabBtn_OnClick">
+                                    Click="ImportFromFileTabBtn_OnClick"
+                                    HorizontalAlignment="Stretch"
+                                    Name="ImportFromFileTabBtn">
                                     <Button.CommandParameter>
                                         <x:Int32>0</x:Int32>
                                     </Button.CommandParameter>
                                     <TextBlock
-                                        VerticalAlignment="Center"
                                         Text="{localization:Translate instance.create.import.source.file}"
-                                        TextAlignment="Center" />
+                                        TextAlignment="Center"
+                                        VerticalAlignment="Center" />
                                 </Button>
 
                                 <!--  From URL Button  -->
                                 <Button
-                                    Name="ImportFromUrlTabBtn"
+                                    Click="ImportFromUrlTabBtn_OnClick"
                                     Grid.Column="1"
                                     HorizontalAlignment="Stretch"
-                                    Click="ImportFromUrlTabBtn_OnClick">
+                                    Name="ImportFromUrlTabBtn">
                                     <Button.CommandParameter>
                                         <x:Int32>1</x:Int32>
                                     </Button.CommandParameter>
                                     <TextBlock
-                                        VerticalAlignment="Center"
                                         Text="{localization:Translate instance.create.import.source.url}"
-                                        TextAlignment="Center" />
+                                        TextAlignment="Center"
+                                        VerticalAlignment="Center" />
                                 </Button>
                             </Grid>
                         </Grid>
@@ -66,8 +66,8 @@
 
                     <!--  Import From File  -->
                     <Border
-                        Grid.Row="1"
                         Classes="SettingsCategoryBorder"
+                        Grid.Row="1"
                         IsVisible="{Binding Import.IsSourceFromFile}">
                         <Grid RowDefinitions="Auto, Auto, Auto">
                             <!--  Category Title  -->
@@ -75,21 +75,21 @@
 
                             <!--  Input  -->
                             <Grid
+                                ColumnDefinitions="*, Auto"
                                 Grid.Row="1"
-                                Margin="5,0,5,0"
-                                ColumnDefinitions="*, Auto">
+                                Margin="5,0,5,0">
                                 <!--  Input  -->
                                 <TextBox
-                                    Grid.Column="0"
                                     Classes="TextInput"
+                                    Grid.Column="0"
                                     IsReadOnly="True"
                                     PlaceholderText="{localization:Translate common.select.file}"
                                     Text="{Binding Import.ImportPath}" />
                                 <!--  Button  -->
                                 <Button
-                                    Grid.Column="1"
                                     Classes="IconBtn SuccessBtn"
-                                    Command="{Binding Import.SelectFileToImportCommand}">
+                                    Command="{Binding Import.SelectFileToImportCommand}"
+                                    Grid.Column="1">
                                     <TextBlock Classes="FontAwesome" Text="&#xf56f;" />
                                 </Button>
                             </Grid>
@@ -104,8 +104,8 @@
 
                     <!--  Import From URL  -->
                     <Border
-                        Grid.Row="1"
                         Classes="SettingsCategoryBorder"
+                        Grid.Row="1"
                         IsVisible="{Binding !Import.IsSourceFromFile}">
                         <Grid RowDefinitions="Auto, Auto, Auto">
                             <!--  Category Title  -->
@@ -113,9 +113,9 @@
 
                             <!--  Input  -->
                             <TextBox
+                                Classes="TextInput"
                                 Grid.Row="1"
                                 Margin="5,0,5,0"
-                                Classes="TextInput"
                                 PlaceholderText="e.g., https://example.com/my-modpack.mrpack"
                                 Text="{Binding Import.ImportPath, Delay=500}" />
 
@@ -182,21 +182,21 @@
         </ScrollViewer>
 
         <!--  Buttons  -->
-        <Border Grid.Row="1" Classes="InstanceButtonBorder">
+        <Border Classes="InstanceButtonBorder" Grid.Row="1">
             <StackPanel Classes="InstanceButtonWrapper">
                 <!--  Cancel Button  -->
                 <Button Classes="IconBtn ErrorBtn" Command="{Binding Custom.CustomCancelCreateCommand}">
                     <Grid Classes="IconBtnWrapper" ColumnDefinitions="Auto, Auto">
                         <TextBlock
-                            Grid.Column="0"
-                            VerticalAlignment="Center"
                             Classes="FontAwesome"
-                            Text="&#xf00d;" />
+                            Grid.Column="0"
+                            Text="&#xf00d;"
+                            VerticalAlignment="Center" />
                         <TextBlock
-                            Grid.Column="1"
-                            VerticalAlignment="Center"
                             FontWeight="500"
-                            Text="{localization:Translate common.cancel}" />
+                            Grid.Column="1"
+                            Text="{localization:Translate common.cancel}"
+                            VerticalAlignment="Center" />
                     </Grid>
                 </Button>
                 <!--  Create Instance Button  -->
@@ -206,19 +206,18 @@
                     IsEnabled="{Binding Import.HasImportPath}">
                     <Grid Classes="IconBtnWrapper" ColumnDefinitions="Auto, Auto">
                         <TextBlock
-                            Grid.Column="0"
-                            VerticalAlignment="Center"
                             Classes="FontAwesome"
-                            Text="&#xf0c7;" />
+                            Grid.Column="0"
+                            Text="&#xf0c7;"
+                            VerticalAlignment="Center" />
                         <TextBlock
-                            Grid.Column="1"
-                            VerticalAlignment="Center"
                             FontWeight="500"
-                            Text="{localization:Translate instance.create.button}" />
+                            Grid.Column="1"
+                            Text="{localization:Translate instance.create.button}"
+                            VerticalAlignment="Center" />
                     </Grid>
                 </Button>
             </StackPanel>
         </Border>
     </Grid>
 </UserControl>
-

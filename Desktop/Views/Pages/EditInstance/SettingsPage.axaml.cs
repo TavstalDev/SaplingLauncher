@@ -121,4 +121,3 @@ public partial class SettingsPage : UserControl
         _selectedSettingsTab.Classes.Add("SettingsTabBtnActive");
     }
 }
-

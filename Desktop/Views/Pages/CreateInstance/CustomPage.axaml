@@ -1,28 +1,28 @@
 <UserControl
+    d:DesignHeight="500"
+    d:DesignWidth="900"
+    mc:Ignorable="d"
     x:Class="Tavstal.SaplingLauncher.Desktop.Views.Pages.CreateInstance.CustomPage"
+    x:DataType="vm:CreateInstanceViewModel"
+    x:Name="Root"
     xmlns="https://github.com/avaloniaui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:enums="clr-namespace:Tavstal.BeaconSDK.Enums;assembly=BeaconSDK"
     xmlns:localization="clr-namespace:Tavstal.SaplingLauncher.Desktop.Localization"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:vm="clr-namespace:Tavstal.SaplingLauncher.Desktop.Views.Models"
-    x:Name="Root"
-    d:DesignHeight="500"
-    d:DesignWidth="900"
-    x:DataType="vm:CreateInstanceViewModel"
-    mc:Ignorable="d">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <Grid RowDefinitions="*, Auto">
         <!--  Content  -->
         <Grid
-            Margin="25,0"
             Classes="SettingsWrapper"
+            Margin="25,0"
             RowDefinitions="Auto, *">
             <!--  Icon, Name & Group  -->
             <Grid
-                Margin="0"
                 ColumnDefinitions="Auto,*,*"
-                ColumnSpacing="20">
+                ColumnSpacing="20"
+                Margin="0">
                 <!--  Icon  -->
                 <Button Command="{Binding Custom.CustomIconSelectorCommand}">
                     <Image Classes="InstanceIcon" Source="{Binding Custom.InstanceIcon.Value}" />
@@ -30,125 +30,138 @@
                 <!--  Name  -->
                 <Grid
                     Grid.Column="1"
-                    VerticalAlignment="Center"
                     RowDefinitions="Auto, Auto"
-                    RowSpacing="8">
+                    RowSpacing="8"
+                    VerticalAlignment="Center">
                     <!--  Text  -->
                     <TextBlock Classes="TextInput" Text="{localization:Translate instance.create.name}" />
                     <!--  Input  -->
                     <TextBox
-                        Grid.Row="1"
                         Classes="TextInput"
+                        Grid.Row="1"
                         PlaceholderText="My Instance"
                         Text="{Binding Custom.InstanceName, UpdateSourceTrigger=PropertyChanged}" />
                 </Grid>
                 <!--  Group  -->
                 <Grid
                     Grid.Column="2"
-                    VerticalAlignment="Center"
                     RowDefinitions="Auto, Auto"
-                    RowSpacing="8">
+                    RowSpacing="8"
+                    VerticalAlignment="Center">
                     <!--  Text  -->
                     <TextBlock Classes="TextInput" Text="{localization:Translate instance.create.group}" />
                     <!--  Input  -->
                     <ComboBox
-                        Grid.Row="1"
                         Classes="TextDropdown"
+                        Grid.Row="1"
                         SelectedIndex="0">
                         <ComboBoxItem Content="None" />
                     </ComboBox>
                 </Grid>
             </Grid>
 
-            <!-- Versions -->
-            <Grid Grid.Row="1" ColumnDefinitions="*, *" ColumnSpacing="20" Margin="0, 0, 0, 20">
+            <!--  Versions  -->
+            <Grid
+                ColumnDefinitions="*, *"
+                ColumnSpacing="20"
+                Grid.Row="1"
+                Margin="0,0,0,20">
                 <!--  Minecraft Version  -->
                 <Grid RowDefinitions="Auto, Auto, *" RowSpacing="10">
-                    <!-- Name & Search -->
-                   <Grid ColumnDefinitions="*, *">
-                       <!-- Name -->
-                       <TextBlock Classes="SettingsCategoryText"
-                                  Margin="0"
-                                  VerticalAlignment="Center"
-                                  Text="{localization:Translate instance.create.category.minecraft.version.title}" />
+                    <!--  Name & Search  -->
+                    <Grid ColumnDefinitions="*, *">
+                        <!--  Name  -->
+                        <TextBlock
+                            Classes="SettingsCategoryText"
+                            Margin="0"
+                            Text="{localization:Translate instance.create.category.minecraft.version.title}"
+                            VerticalAlignment="Center" />
 
-                       <!-- Search -->
-                       <TextBox Grid.Column="1"
-                           Classes="InstanceSearch"
-                           PlaceholderText="{localization:Translate common.search}"
-                           Text="{Binding Custom.SearchQuery, UpdateSourceTrigger=PropertyChanged}" />
-                   </Grid>
+                        <!--  Search  -->
+                        <TextBox
+                            Classes="InstanceSearch"
+                            Grid.Column="1"
+                            PlaceholderText="{localization:Translate common.search}"
+                            Text="{Binding Custom.SearchQuery, UpdateSourceTrigger=PropertyChanged}" />
+                    </Grid>
 
-                    <!-- Filters -->
-                    <Border Grid.Row="1" Classes="InstanceFilter">
+                    <!--  Filters  -->
+                    <Border Classes="InstanceFilter" Grid.Row="1">
                         <Grid ColumnDefinitions="Auto, Auto, Auto, Auto">
-                            <!-- Releases -->
-                            <Button Classes="InstanceFilter"
-                                    Command="{Binding Custom.ToggleReleasesCommand}"
-                                    Classes.InstanceFilterActive="{Binding Custom.ShowReleases, Mode=TwoWay}"
-                                    Content="{localization:Translate instance.create.releases}" />
-                            <!-- Snapshots -->
-                            <Button Grid.Column="1" Classes="InstanceFilter"
-                                    Command="{Binding Custom.ToggleSnapshotsCommand}"
-                                    Classes.InstanceFilterActive="{Binding Custom.ShowSnapshots, Mode=TwoWay}"
-                                    Content="{localization:Translate instance.create.snapshots}" />
-                            <!-- Betas -->
-                            <Button Grid.Column="2" Classes="InstanceFilter"
-                                    Command="{Binding Custom.ToggleBetasCommand}"
-                                    Classes.InstanceFilterActive="{Binding Custom.ShowBetas, Mode=TwoWay}"
-                                    Content="{localization:Translate instance.create.betas}" />
-                            <!-- Alphas -->
-                            <Button Grid.Column="3" Classes="InstanceFilter"
-                                    Command="{Binding Custom.ToggleAlphasCommand}"
-                                    Classes.InstanceFilterActive="{Binding Custom.ShowAlphas, Mode=TwoWay}"
-                                    Content="{localization:Translate instance.create.alphas}" />
+                            <!--  Releases  -->
+                            <Button
+                                Classes="InstanceFilter"
+                                Classes.InstanceFilterActive="{Binding Custom.ShowReleases, Mode=TwoWay}"
+                                Command="{Binding Custom.ToggleReleasesCommand}"
+                                Content="{localization:Translate instance.create.releases}" />
+                            <!--  Snapshots  -->
+                            <Button
+                                Classes="InstanceFilter"
+                                Classes.InstanceFilterActive="{Binding Custom.ShowSnapshots, Mode=TwoWay}"
+                                Command="{Binding Custom.ToggleSnapshotsCommand}"
+                                Content="{localization:Translate instance.create.snapshots}"
+                                Grid.Column="1" />
+                            <!--  Betas  -->
+                            <Button
+                                Classes="InstanceFilter"
+                                Classes.InstanceFilterActive="{Binding Custom.ShowBetas, Mode=TwoWay}"
+                                Command="{Binding Custom.ToggleBetasCommand}"
+                                Content="{localization:Translate instance.create.betas}"
+                                Grid.Column="2" />
+                            <!--  Alphas  -->
+                            <Button
+                                Classes="InstanceFilter"
+                                Classes.InstanceFilterActive="{Binding Custom.ShowAlphas, Mode=TwoWay}"
+                                Command="{Binding Custom.ToggleAlphasCommand}"
+                                Content="{localization:Translate instance.create.alphas}"
+                                Grid.Column="3" />
                         </Grid>
                     </Border>
 
-                    <!-- Table -->
-                    <Border Grid.Row="2" Classes="InstanceTable">
+                    <!--  Table  -->
+                    <Border Classes="InstanceTable" Grid.Row="2">
                         <Grid RowDefinitions="Auto, *">
-                            <Border Grid.Row="0" Classes="InstanceTableTitle">
+                            <Border Classes="InstanceTableTitle" Grid.Row="0">
                                 <Grid
-                                    Margin="10, 5"
+                                    ColumnDefinitions="*, *, *"
                                     ColumnSpacing="20"
-                                    ColumnDefinitions="*, *, *">
+                                    Margin="10,5">
                                     <TextBlock
-                                        Grid.Column="0"
                                         Classes="InstanceTableTitle"
+                                        Grid.Column="0"
                                         Text="{localization:Translate instance.create.table.version}" />
                                     <TextBlock
-                                        Grid.Column="1"
                                         Classes="InstanceTableTitle"
+                                        Grid.Column="1"
                                         Text="{localization:Translate instance.create.table.released}" />
                                     <TextBlock
-                                        Grid.Column="2"
                                         Classes="InstanceTableTitle"
+                                        Grid.Column="2"
                                         Text="{localization:Translate instance.create.table.type}" />
                                 </Grid>
                             </Border>
 
                             <!--  Input  -->
                             <ListBox
-                                Grid.Row="1"
                                 Classes="InstanceTable"
+                                Grid.Row="1"
                                 ItemsSource="{Binding Custom.MinecraftVersions}"
                                 SelectedItem="{Binding Custom.SelectedMinecraftVersion, Mode=TwoWay}">
                                 <ListBox.ItemTemplate>
                                     <DataTemplate>
-                                        <Grid ColumnSpacing="20" ColumnDefinitions="*, *, *">
+                                        <Grid ColumnDefinitions="*, *, *" ColumnSpacing="20">
                                             <TextBlock
                                                 Grid.Column="0"
-                                                VerticalAlignment="Center"
-                                                Text="{Binding Id}" />
+                                                Text="{Binding Id}"
+                                                VerticalAlignment="Center" />
                                             <TextBlock
                                                 Grid.Column="1"
-                                                VerticalAlignment="Center"
-                                                Text="{Binding ReleaseTime, StringFormat={}{0:d}}" />
+                                                Text="{Binding ReleaseTime, StringFormat={}{0:d}}"
+                                                VerticalAlignment="Center" />
                                             <TextBlock
                                                 Grid.Column="2"
-                                                VerticalAlignment="Center"
-                                                Text="{Binding Type}" />
+                                                Text="{Binding Type}"
+                                                VerticalAlignment="Center" />
                                         </Grid>
                                     </DataTemplate>
                                 </ListBox.ItemTemplate>
@@ -158,96 +171,100 @@
                 </Grid>
 
                 <!--  ModLoader  -->
-                <Grid Grid.Column="1" RowDefinitions="Auto, Auto, *" RowSpacing="10">
-                    <!-- Name & Search -->
-                   <Grid ColumnDefinitions="*, *">
-                       <!-- Name -->
-                       <TextBlock Classes="SettingsCategoryText"
-                                  Margin="0"
-                                  VerticalAlignment="Center"
-                                  Text="{localization:Translate instance.create.category.mod_loader.title}" />
+                <Grid
+                    Grid.Column="1"
+                    RowDefinitions="Auto, Auto, *"
+                    RowSpacing="10">
+                    <!--  Name & Search  -->
+                    <Grid ColumnDefinitions="*, *">
+                        <!--  Name  -->
+                        <TextBlock
+                            Classes="SettingsCategoryText"
+                            Margin="0"
+                            Text="{localization:Translate instance.create.category.mod_loader.title}"
+                            VerticalAlignment="Center" />
 
-                       <!-- Search -->
-                       <TextBox Grid.Column="1"
-                           Classes="InstanceSearch"
-                           PlaceholderText="{localization:Translate common.search}"
-                           Text="{Binding Custom.ModLoaderSearchQuery, UpdateSourceTrigger=PropertyChanged}" />
-                   </Grid>
+                        <!--  Search  -->
+                        <TextBox
+                            Classes="InstanceSearch"
+                            Grid.Column="1"
+                            PlaceholderText="{localization:Translate common.search}"
+                            Text="{Binding Custom.ModLoaderSearchQuery, UpdateSourceTrigger=PropertyChanged}" />
+                    </Grid>
 
-                    <!-- Filters -->
-                    <Border Grid.Row="1" Classes="InstanceFilter">
+                    <!--  Filters  -->
+                    <Border Classes="InstanceFilter" Grid.Row="1">
                         <Grid ColumnDefinitions="Auto, Auto, Auto, Auto, Auto">
-                            <!-- Vanilla -->
-                            <Button Classes="InstanceFilter"
-                                    Command="{Binding Custom.CustomModLoaderTypeCommand}"
-                                    CommandParameter="{x:Static enums:EMinecraftKind.VANILLA}"
-                                    Classes.InstanceFilterActive="{Binding Custom.ModLoaderType,
-                                        Converter={x:Static ObjectConverters.Equal},
-                                        ConverterParameter={x:Static enums:EMinecraftKind.VANILLA}}"
-                                    Content="{localization:Translate common.none}" />
-                            <!-- NeoForge -->
-                            <Button Grid.Column="1" Classes="InstanceFilter"
-                                    Command="{Binding Custom.CustomModLoaderTypeCommand}"
-                                    CommandParameter="{x:Static enums:EMinecraftKind.NEOFORGE}"
-                                    Classes.InstanceFilterActive="{Binding Custom.ModLoaderType,
-                                        Converter={x:Static ObjectConverters.Equal},
-                                        ConverterParameter={x:Static enums:EMinecraftKind.NEOFORGE}}"
-                                    Content="NeoFore" />
-                            <!-- Forge -->
-                            <Button Grid.Column="2" Classes="InstanceFilter"
-                                    Command="{Binding Custom.CustomModLoaderTypeCommand}"
-                                    CommandParameter="{x:Static enums:EMinecraftKind.FORGE}"
-                                    Classes.InstanceFilterActive="{Binding Custom.ModLoaderType,
-                                        Converter={x:Static ObjectConverters.Equal},
-                                        ConverterParameter={x:Static enums:EMinecraftKind.FORGE}}"
-                                    Content="Forge" />
-                            <!-- Fabric -->
-                            <Button Grid.Column="3" Classes="InstanceFilter"
-                                    Command="{Binding Custom.CustomModLoaderTypeCommand}"
-                                    CommandParameter="{x:Static enums:EMinecraftKind.FABRIC}"
-                                    Classes.InstanceFilterActive="{Binding Custom.ModLoaderType,
-                                        Converter={x:Static ObjectConverters.Equal},
-                                        ConverterParameter={x:Static enums:EMinecraftKind.FABRIC}}"
-                                    Content="Fabric" />
-                            <!-- Quilt -->
-                            <Button Grid.Column="4" Classes="InstanceFilter"
-                                    Command="{Binding Custom.CustomModLoaderTypeCommand}"
-                                    CommandParameter="{x:Static enums:EMinecraftKind.QUILT}"
-                                    Classes.InstanceFilterActive="{Binding Custom.ModLoaderType,
-                                        Converter={x:Static ObjectConverters.Equal},
-                                        ConverterParameter={x:Static enums:EMinecraftKind.QUILT}}"
-                                    Content="Quilt" />
+                            <!--  Vanilla  -->
+                            <Button
+                                Classes="InstanceFilter"
+                                Classes.InstanceFilterActive="{Binding Custom.ModLoaderType, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static enums:EMinecraftKind.VANILLA}}"
+                                Command="{Binding Custom.CustomModLoaderTypeCommand}"
+                                CommandParameter="{x:Static enums:EMinecraftKind.VANILLA}"
+                                Content="{localization:Translate common.none}" />
+                            <!--  NeoForge  -->
+                            <Button
+                                Classes="InstanceFilter"
+                                Classes.InstanceFilterActive="{Binding Custom.ModLoaderType, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static enums:EMinecraftKind.NEOFORGE}}"
+                                Command="{Binding Custom.CustomModLoaderTypeCommand}"
+                                CommandParameter="{x:Static enums:EMinecraftKind.NEOFORGE}"
+                                Content="NeoFore"
+                                Grid.Column="1" />
+                            <!--  Forge  -->
+                            <Button
+                                Classes="InstanceFilter"
+                                Classes.InstanceFilterActive="{Binding Custom.ModLoaderType, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static enums:EMinecraftKind.FORGE}}"
+                                Command="{Binding Custom.CustomModLoaderTypeCommand}"
+                                CommandParameter="{x:Static enums:EMinecraftKind.FORGE}"
+                                Content="Forge"
+                                Grid.Column="2" />
+                            <!--  Fabric  -->
+                            <Button
+                                Classes="InstanceFilter"
+                                Classes.InstanceFilterActive="{Binding Custom.ModLoaderType, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static enums:EMinecraftKind.FABRIC}}"
+                                Command="{Binding Custom.CustomModLoaderTypeCommand}"
+                                CommandParameter="{x:Static enums:EMinecraftKind.FABRIC}"
+                                Content="Fabric"
+                                Grid.Column="3" />
+                            <!--  Quilt  -->
+                            <Button
+                                Classes="InstanceFilter"
+                                Classes.InstanceFilterActive="{Binding Custom.ModLoaderType, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static enums:EMinecraftKind.QUILT}}"
+                                Command="{Binding Custom.CustomModLoaderTypeCommand}"
+                                CommandParameter="{x:Static enums:EMinecraftKind.QUILT}"
+                                Content="Quilt"
+                                Grid.Column="4" />
                         </Grid>
                     </Border>
 
-                    <!-- Table -->
-                    <Border Grid.Row="2" Classes="InstanceTable">
+                    <!--  Table  -->
+                    <Border Classes="InstanceTable" Grid.Row="2">
                         <Grid RowDefinitions="Auto, *">
-                            <Border Grid.Row="0" Classes="InstanceTableTitle">
+                            <Border Classes="InstanceTableTitle" Grid.Row="0">
                                 <Grid
-                                    Margin="10, 5"
+                                    ColumnDefinitions="*"
                                     ColumnSpacing="20"
-                                    ColumnDefinitions="*">
+                                    Margin="10,5">
                                     <TextBlock
-                                        Grid.Column="0"
                                         Classes="InstanceTableTitle"
+                                        Grid.Column="0"
                                         Text="{localization:Translate instance.create.table.version}" />
                                 </Grid>
                             </Border>
 
                             <!--  Input  -->
                             <ListBox
-                                Grid.Row="1"
                                 Classes="InstanceTable"
+                                Grid.Row="1"
                                 ItemsSource="{Binding Custom.ModLoaderVersionResult}"
                                 SelectedItem="{Binding Custom.SelectedModLoader}">
                                 <ListBox.ItemTemplate>
                                     <DataTemplate>
-                                        <Grid ColumnSpacing="20" ColumnDefinitions="*">
+                                        <Grid ColumnDefinitions="*" ColumnSpacing="20">
                                             <TextBlock
                                                 Grid.Column="0"
-                                                VerticalAlignment="Center"
-                                                Text="{Binding Version}" />
+                                                Text="{Binding Version}"
+                                                VerticalAlignment="Center" />
                                         </Grid>
                                     </DataTemplate>
                                 </ListBox.ItemTemplate>
@@ -259,21 +276,21 @@
         </Grid>
 
         <!--  Buttons  -->
-        <Border Grid.Row="1" Classes="InstanceButtonBorder">
+        <Border Classes="InstanceButtonBorder" Grid.Row="1">
             <StackPanel Classes="InstanceButtonWrapper">
                 <!--  Cancel Button  -->
                 <Button Classes="IconBtn ErrorBtn" Command="{Binding Custom.CustomCancelCreateCommand}">
                     <Grid Classes="IconBtnWrapper" ColumnDefinitions="Auto, Auto">
                         <TextBlock
-                            Grid.Column="0"
-                            VerticalAlignment="Center"
                             Classes="FontAwesome"
-                            Text="&#xf00d;" />
+                            Grid.Column="0"
+                            Text="&#xf00d;"
+                            VerticalAlignment="Center" />
                         <TextBlock
-                            Grid.Column="1"
-                            VerticalAlignment="Center"
                             FontWeight="500"
-                            Text="{localization:Translate common.cancel}" />
+                            Grid.Column="1"
+                            Text="{localization:Translate common.cancel}"
+                            VerticalAlignment="Center" />
                     </Grid>
                 </Button>
                 <!--  Create Instance Button  -->
@@ -283,19 +300,18 @@
                     IsEnabled="{Binding Custom.CanCreateCustomInstance}">
                     <Grid Classes="IconBtnWrapper" ColumnDefinitions="Auto, Auto">
                         <TextBlock
-                            Grid.Column="0"
-                            VerticalAlignment="Center"
                             Classes="FontAwesome"
-                            Text="&#xf0c7;" />
+                            Grid.Column="0"
+                            Text="&#xf0c7;"
+                            VerticalAlignment="Center" />
                         <TextBlock
-                            Grid.Column="1"
-                            VerticalAlignment="Center"
                             FontWeight="500"
-                            Text="{localization:Translate instance.create.button}" />
+                            Grid.Column="1"
+                            Text="{localization:Translate instance.create.button}"
+                            VerticalAlignment="Center" />
                     </Grid>
                 </Button>
             </StackPanel>
         </Border>
     </Grid>
 </UserControl>
-

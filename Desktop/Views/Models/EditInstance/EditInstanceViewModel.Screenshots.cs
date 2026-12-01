@@ -51,7 +51,8 @@ public partial class EditInstanceViewModelScreenshots : LauncherObservableObject
     /// <summary>
     ///     Gets or sets the selected screenshot.
     /// </summary>
-    [ObservableProperty] public partial ScreenshotModel? SelectedScreenshot { get; set; }
+    [ObservableProperty]
+    public partial ScreenshotModel? SelectedScreenshot { get; set; }
 
     /// <summary>
     ///     Releases the loaded images and clears the list.

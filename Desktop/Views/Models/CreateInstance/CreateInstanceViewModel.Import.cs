@@ -95,27 +95,32 @@ public partial class CreateInstanceViewModelImport : LauncherObservableObject
     /// <summary>
     ///     Gets or sets the file path or web address to import.
     /// </summary>
-    [ObservableProperty] public partial string? ImportPath { get; set; }
+    [ObservableProperty]
+    public partial string? ImportPath { get; set; }
 
     /// <summary>
     ///     Gets or sets a value that indicates whether an import path is available.
     /// </summary>
-    [ObservableProperty] public partial bool HasImportPath { get; set; }
+    [ObservableProperty]
+    public partial bool HasImportPath { get; set; }
 
     /// <summary>
     ///     Gets or sets the previewed name of the imported instance.
     /// </summary>
-    [ObservableProperty] public partial string ImportPreviewName { get; set; } = "---";
+    [ObservableProperty]
+    public partial string ImportPreviewName { get; set; } = "---";
 
     /// <summary>
     ///     Gets or sets the previewed Minecraft version of the imported instance.
     /// </summary>
-    [ObservableProperty] public partial string ImportPreviewVersion { get; set; } = "---";
+    [ObservableProperty]
+    public partial string ImportPreviewVersion { get; set; } = "---";
 
     /// <summary>
     ///     Gets or sets the previewed mod loader of the imported instance.
     /// </summary>
-    [ObservableProperty] public partial string ImportPreviewModLoader { get; set; } = "---";
+    [ObservableProperty]
+    public partial string ImportPreviewModLoader { get; set; } = "---";
 
     /// <summary>
     ///     Raised when the user wants to close the window.
@@ -181,7 +186,8 @@ public partial class CreateInstanceViewModelImport : LauncherObservableObject
             _progress.OpenReporter();
             IProgress<double> progress = new Progress<double>(p =>
             {
-                _progress.Report(p, "instance.download.file", "instance", p.ToString("0.00", CultureInfo.InvariantCulture));
+                _progress.Report(p, "instance.download.file", "instance",
+                    p.ToString("0.00", CultureInfo.InvariantCulture));
             });
 
             await _httpService.DownloadFileAsync(ImportPath, tempPath, null, progress, cancellationToken);

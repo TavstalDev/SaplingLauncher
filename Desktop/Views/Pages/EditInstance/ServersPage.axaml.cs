@@ -29,4 +29,3 @@ public partial class ServersPage : UserControl
         vm.Servers.SaveServers();
     }
 }
-

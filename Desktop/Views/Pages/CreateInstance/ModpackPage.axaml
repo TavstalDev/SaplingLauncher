@@ -1,21 +1,21 @@
 <UserControl
+    d:DesignHeight="450"
+    d:DesignWidth="800"
+    mc:Ignorable="d"
     x:Class="Tavstal.SaplingLauncher.Desktop.Views.Pages.CreateInstance.ModpackPage"
+    x:DataType="vm:CreateInstanceViewModel"
+    x:Name="Root"
     xmlns="https://github.com/avaloniaui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:avalonia="clr-namespace:LoadingIndicators.Avalonia;assembly=LoadingIndicators.Avalonia"
     xmlns:converters="clr-namespace:Tavstal.SaplingLauncher.Desktop.Models.Avalonia.Converters"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:localization="clr-namespace:Tavstal.SaplingLauncher.Desktop.Localization"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:md="clr-namespace:MarkView.Avalonia;assembly=MarkView.Avalonia"
     xmlns:models="clr-namespace:Tavstal.SaplingLauncher.Desktop.Models.Instance"
     xmlns:modpack="clr-namespace:Tavstal.SaplingLauncher.Desktop.Models.DTOs.Modpack"
     xmlns:vm="clr-namespace:Tavstal.SaplingLauncher.Desktop.Views.Models"
-    xmlns:localization="clr-namespace:Tavstal.SaplingLauncher.Desktop.Localization"
-    x:Name="Root"
-    d:DesignHeight="450"
-    d:DesignWidth="800"
-    x:DataType="vm:CreateInstanceViewModel"
-    mc:Ignorable="d">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <UserControl.Resources>
         <converters:BoolToOpacityConverter x:Key="BoolToOpacityConverter" />
     </UserControl.Resources>
@@ -23,9 +23,9 @@
     <Grid RowDefinitions="*, Auto">
         <!--  Content  -->
         <Grid
-            Margin="25,0,25,15"
             Classes="SettingsWrapper"
-            ColumnDefinitions="180, *">
+            ColumnDefinitions="180, *"
+            Margin="25,0,25,15">
             <!--  Filters  -->
             <Border Classes="SettingsCategoryBorder">
                 <ScrollViewer>
@@ -35,12 +35,12 @@
                         RowSpacing="10">
                         <!--  Search  -->
                         <TextBox
-                            MinHeight="30"
-                            Margin="0"
-                            HorizontalAlignment="Stretch"
                             Classes="TextInput"
                             FontSize="12"
+                            HorizontalAlignment="Stretch"
                             IsReadOnly="{Binding !Modpack.AllowScrollbarRefresh}"
+                            Margin="0"
+                            MinHeight="30"
                             PlaceholderText="{localization:Translate common.search}"
                             Text="{Binding Modpack.SearchQuery, Delay=500}" />
 
@@ -57,13 +57,13 @@
                                 Text="{localization:Translate instance.create.modpack.platform}" />
                             <!--  Input  -->
                             <ComboBox
-                                Grid.Row="1"
-                                MinHeight="30"
                                 Classes="TextDropdown"
                                 FontSize="12"
+                                Grid.Row="1"
                                 IsEnabled="False"
                                 IsHitTestVisible="{Binding Modpack.AllowScrollbarRefresh}"
                                 ItemsSource="{Binding Modpack.AvailablePlatforms}"
+                                MinHeight="30"
                                 SelectedItem="{Binding Modpack.SelectedPlatform}"
                                 SelectionChanged="ModPackFilter_OnSelectionChanged" />
                         </Grid>
@@ -81,11 +81,11 @@
                                 Text="{localization:Translate instance.create.modpack.mod.loader}" />
                             <!--  Input  -->
                             <ComboBox
-                                Grid.Row="1"
-                                MinHeight="30"
                                 Classes="TextDropdown"
                                 FontSize="12"
+                                Grid.Row="1"
                                 IsHitTestVisible="{Binding Modpack.AllowScrollbarRefresh}"
+                                MinHeight="30"
                                 SelectedIndex="0"
                                 SelectedValue="{Binding Modpack.ModLoader}"
                                 SelectionChanged="ModPackFilter_OnSelectionChanged">
@@ -110,12 +110,12 @@
                                 Text="{localization:Translate instance.create.modpack.minecraft.version}" />
                             <!--  Input  -->
                             <ComboBox
-                                Grid.Row="1"
-                                MinHeight="30"
                                 Classes="TextDropdown"
                                 FontSize="12"
+                                Grid.Row="1"
                                 IsHitTestVisible="{Binding Modpack.AllowScrollbarRefresh}"
                                 ItemsSource="{Binding Modpack.VersionFilterSource}"
+                                MinHeight="30"
                                 SelectedIndex="0"
                                 SelectedValue="{Binding Modpack.MinecraftVersion}"
                                 SelectionChanged="ModPackFilter_OnSelectionChanged" />
@@ -146,22 +146,22 @@
 
             <!--  Content  -->
             <Grid
-                Grid.Column="1"
                 ColumnDefinitions="*, Auto, *"
-                ColumnSpacing="10">
+                ColumnSpacing="10"
+                Grid.Column="1">
                 <!--  Modpack List  -->
                 <Border Classes="SettingsCategoryBorder">
                     <Grid>
                         <!--  Content  -->
                         <ListBox
-                            x:Name="ModpackList"
-                            Padding="0,0,10,0"
                             Background="Transparent"
                             ItemsSource="{Binding Modpack.Modpacks}"
                             Opacity="{Binding Modpack.AllowScrollbarRefresh, Converter={StaticResource BoolToOpacityConverter}}"
+                            Padding="0,0,10,0"
                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                             SelectedItem="{Binding Modpack.SelectedModpack}"
-                            SelectionMode="Single">
+                            SelectionMode="Single"
+                            x:Name="ModpackList">
                             <ListBox.ItemsPanel>
                                 <ItemsPanelTemplate>
                                     <VirtualizingStackPanel />
@@ -172,14 +172,14 @@
                                     <Border Classes="InstanceModCard">
                                         <Grid ColumnDefinitions="Auto, *" ColumnSpacing="10">
                                             <Image
-                                                Width="35"
                                                 Height="35"
-                                                Source="{Binding Icon.Value}" />
+                                                Source="{Binding Icon.Value}"
+                                                Width="35" />
                                             <Grid Grid.Column="1" RowDefinitions="Auto, Auto">
                                                 <TextBlock Classes="InstanceModTitle" Text="{Binding Name}" />
                                                 <TextBlock
-                                                    Grid.Row="1"
                                                     Classes="InstanceModDescription"
+                                                    Grid.Row="1"
                                                     MaxLines="2"
                                                     Text="{Binding Description}" />
                                             </Grid>
@@ -191,42 +191,42 @@
 
                         <Border Background="#99000000" IsVisible="{Binding !Modpack.AllowScrollbarRefresh}">
                             <avalonia:LoadingIndicator
-                                Height="150"
-                                VerticalAlignment="Center"
                                 Foreground="{DynamicResource primary-content}"
+                                Height="150"
                                 IsActive="True"
                                 Mode="Arc"
-                                SpeedRatio="1.2" />
+                                SpeedRatio="1.2"
+                                VerticalAlignment="Center" />
                         </Border>
                     </Grid>
                 </Border>
 
                 <!--  Grid Splitter  -->
-                <GridSplitter Grid.Column="1" Classes="InstanceSplitter" />
+                <GridSplitter Classes="InstanceSplitter" Grid.Column="1" />
 
                 <!--  Modpack preview  -->
                 <Border
+                    Classes="SettingsCategoryBorder"
                     Grid.Column="2"
-                    Padding="10,0"
-                    Classes="SettingsCategoryBorder">
-                    <ScrollViewer Padding="10,15" HorizontalScrollBarVisibility="Disabled">
-                        <md:MarkdownViewer x:Name="MarkdownPreview" Markdown="{Binding Modpack.SelectedModpackMarkdownBody}" />
+                    Padding="10,0">
+                    <ScrollViewer HorizontalScrollBarVisibility="Disabled" Padding="10,15">
+                        <md:MarkdownViewer Markdown="{Binding Modpack.SelectedModpackMarkdownBody}" x:Name="MarkdownPreview" />
                     </ScrollViewer>
                 </Border>
             </Grid>
         </Grid>
 
         <!--  Buttons  -->
-        <Border Grid.Row="1" Classes="InstanceButtonBorder">
+        <Border Classes="InstanceButtonBorder" Grid.Row="1">
             <Grid ColumnDefinitions="250, 200, *" ColumnSpacing="10">
                 <!--  Modpack Version  -->
                 <ComboBox
-                    Grid.Column="0"
-                    VerticalAlignment="Center"
                     Classes="TextDropdown"
+                    Grid.Column="0"
                     ItemsSource="{Binding Modpack.SelectedModpackVersions}"
                     PlaceholderText="{localization:Translate instance.create.modpack.select}"
-                    SelectedItem="{Binding Modpack.SelectedModpackSelectedVersion}">
+                    SelectedItem="{Binding Modpack.SelectedModpackSelectedVersion}"
+                    VerticalAlignment="Center">
                     <ComboBox.ItemTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding Name}" />
@@ -236,26 +236,26 @@
 
                 <!--  Instance Name  -->
                 <TextBox
-                    Grid.Column="1"
                     Classes="TextInput"
+                    Grid.Column="1"
                     PlaceholderText="My Instance Name"
                     Text="{Binding Modpack.InstanceName, UpdateSourceTrigger=PropertyChanged}" />
 
                 <!--  Action buttons  -->
-                <StackPanel Grid.Column="2" Classes="InstanceButtonWrapper">
+                <StackPanel Classes="InstanceButtonWrapper" Grid.Column="2">
                     <!--  Cancel Button  -->
                     <Button Classes="IconBtn ErrorBtn" Command="{Binding Custom.CustomCancelCreateCommand}">
                         <Grid Classes="IconBtnWrapper" ColumnDefinitions="Auto, Auto">
                             <TextBlock
-                                Grid.Column="0"
-                                VerticalAlignment="Center"
                                 Classes="FontAwesome"
-                                Text="&#xf00d;" />
+                                Grid.Column="0"
+                                Text="&#xf00d;"
+                                VerticalAlignment="Center" />
                             <TextBlock
-                                Grid.Column="1"
-                                VerticalAlignment="Center"
                                 FontWeight="500"
-                                Text="{localization:Translate common.cancel}" />
+                                Grid.Column="1"
+                                Text="{localization:Translate common.cancel}"
+                                VerticalAlignment="Center" />
                         </Grid>
                     </Button>
                     <!--  Create Instance Button  -->
@@ -265,15 +265,15 @@
                         IsEnabled="{Binding Modpack.CanCreateInstance}">
                         <Grid Classes="IconBtnWrapper" ColumnDefinitions="Auto, Auto">
                             <TextBlock
-                                Grid.Column="0"
-                                VerticalAlignment="Center"
                                 Classes="FontAwesome"
-                                Text="&#xf0c7;" />
+                                Grid.Column="0"
+                                Text="&#xf0c7;"
+                                VerticalAlignment="Center" />
                             <TextBlock
-                                Grid.Column="1"
-                                VerticalAlignment="Center"
                                 FontWeight="500"
-                                Text="{localization:Translate instance.create.button}" />
+                                Grid.Column="1"
+                                Text="{localization:Translate instance.create.button}"
+                                VerticalAlignment="Center" />
                         </Grid>
                     </Button>
                 </StackPanel>
@@ -282,4 +282,3 @@
     </Grid>
 
 </UserControl>
-

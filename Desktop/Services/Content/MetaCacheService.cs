@@ -61,7 +61,9 @@ public class MetaCacheService : IMetaCacheService, IHostedService
         _bitmapService = bitmapService;
         _modrinthApiClient = modrinthApiClient;
         _httpClient = httpClientFactory.CreateClient("default");
-        _metaCachePath = Path.Combine(updateService.IsPortable() ? Directory.GetCurrentDirectory() : Program.GetApplicationDir(), "meta.json");
+        _metaCachePath =
+            Path.Combine(updateService.IsPortable() ? Directory.GetCurrentDirectory() : Program.GetApplicationDir(),
+                "meta.json");
     }
 
     /// <inheritdoc />
@@ -192,7 +194,8 @@ public class MetaCacheService : IMetaCacheService, IHostedService
             if (_cache.TryGetValue(hash, out var cached))
             {
                 if (cached.IsValid())
-                    return await ReadCachedFileAsync<Project>(cached.Path, ModrinthJsonContext.Default.Project, GetCacheOptions(EMetaCacheType.PROJECT));
+                    return await ReadCachedFileAsync<Project>(cached.Path, ModrinthJsonContext.Default.Project,
+                        GetCacheOptions(EMetaCacheType.PROJECT));
                 _cache.TryRemove(hash, out _);
             }
 
@@ -656,7 +659,8 @@ public class MetaCacheService : IMetaCacheService, IHostedService
     /// <param name="typeInfo">Type information for JSON serialization and deserialization.</param>
     /// <param name="options">The caching options for the entry.</param>
     /// <returns>A task that represents the asynchronous operation. The result is the cached value if found, otherwise null.</returns>
-    private async Task<T?> ReadCachedFileAsync<T>(string path, JsonTypeInfo<T> typeInfo, MemoryCacheEntryOptions options)
+    private async Task<T?> ReadCachedFileAsync<T>(string path, JsonTypeInfo<T> typeInfo,
+        MemoryCacheEntryOptions options)
         where T : class
     {
         if (!File.Exists(path))

@@ -1,21 +1,21 @@
 <UserControl
-    x:Class="Tavstal.SaplingLauncher.Desktop.Views.Pages.EditInstance.ShaderPacksPage"
-    xmlns="https://github.com/avaloniaui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:vm="clr-namespace:Tavstal.SaplingLauncher.Desktop.Views.Models"
-    xmlns:localization="clr-namespace:Tavstal.SaplingLauncher.Desktop.Localization"
     d:DesignHeight="450"
     d:DesignWidth="800"
+    mc:Ignorable="d"
+    x:Class="Tavstal.SaplingLauncher.Desktop.Views.Pages.EditInstance.ShaderPacksPage"
     x:DataType="vm:EditInstanceViewModel"
-    mc:Ignorable="d">
-    <Border Margin="25,0,25,25" Classes="SettingsCategoryBorder">
+    xmlns="https://github.com/avaloniaui"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:localization="clr-namespace:Tavstal.SaplingLauncher.Desktop.Localization"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:vm="clr-namespace:Tavstal.SaplingLauncher.Desktop.Views.Models"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Border Classes="SettingsCategoryBorder" Margin="25,0,25,25">
         <Grid RowDefinitions="Auto, *, Auto">
             <!--  Title  -->
             <TextBlock
-                Margin="5,5,5,10"
                 Classes="SettingsCategoryText"
+                Margin="5,5,5,10"
                 Text="{localization:Translate instance.edit.subTitle.shaderPacks}" />
 
             <!--  Content  -->
@@ -28,25 +28,25 @@
                         <DataGrid.Columns>
                             <!--  Enabled  -->
                             <DataGridCheckBoxColumn
-                                Width="Auto"
                                 Binding="{Binding IsEnabled}"
                                 Header="{localization:Translate instance.edit.table.enabled}"
-                                IsReadOnly="False" />
+                                IsReadOnly="False"
+                                Width="Auto" />
                             <!--  Name  -->
                             <DataGridTextColumn
-                                Width="*"
                                 Binding="{Binding Name}"
-                                Header="{localization:Translate instance.edit.table.name}" />
+                                Header="{localization:Translate instance.edit.table.name}"
+                                Width="*" />
                             <!--  Provider  -->
                             <DataGridTextColumn
-                                Width="Auto"
                                 Binding="{Binding Platform}"
-                                Header="{localization:Translate instance.edit.table.provider}" />
+                                Header="{localization:Translate instance.edit.table.provider}"
+                                Width="Auto" />
                             <!--  Size  -->
                             <DataGridTextColumn
-                                Width="Auto"
                                 Binding="{Binding FormattedSize}"
-                                Header="{localization:Translate instance.edit.table.size}" />
+                                Header="{localization:Translate instance.edit.table.size}"
+                                Width="Auto" />
                         </DataGrid.Columns>
                         <DataGrid.ContextMenu>
                             <ContextMenu>
@@ -74,51 +74,50 @@
 
             <!--  Actions  -->
             <Grid
-                Grid.Row="2"
-                Margin="4,10,4,0"
                 ColumnDefinitions="*, Auto, Auto"
-                ColumnSpacing="5">
+                ColumnSpacing="5"
+                Grid.Row="2"
+                Margin="4,10,4,0">
                 <!--  Search bar  -->
                 <TextBox
-                    Grid.Column="0"
                     Classes="TextInput"
+                    Grid.Column="0"
                     PlaceholderText="{localization:Translate common.search}" />
                 <!--  Download  -->
                 <Button
-                    Grid.Column="1"
                     Classes="IconBtn"
-                    Command="{Binding ShaderPacks.DownloadCommand}">
+                    Command="{Binding ShaderPacks.DownloadCommand}"
+                    Grid.Column="1">
                     <Grid Classes="IconBtnWrapper" ColumnDefinitions="Auto, Auto">
                         <TextBlock
-                            Grid.Column="0"
-                            VerticalAlignment="Center"
                             Classes="FontAwesome"
-                            Text="&#xf0ed;" />
+                            Grid.Column="0"
+                            Text="&#xf0ed;"
+                            VerticalAlignment="Center" />
                         <TextBlock
                             Grid.Column="1"
-                            VerticalAlignment="Center"
-                            Text="{localization:Translate instance.edit.downloadPacks}" />
+                            Text="{localization:Translate instance.edit.downloadPacks}"
+                            VerticalAlignment="Center" />
                     </Grid>
                 </Button>
                 <!--  View Folder  -->
                 <Button
-                    Grid.Column="2"
                     Classes="IconBtn"
-                    Command="{Binding ShaderPacks.OpenDirCommand}">
+                    Command="{Binding ShaderPacks.OpenDirCommand}"
+                    Grid.Column="2">
                     <Grid Classes="IconBtnWrapper" ColumnDefinitions="Auto, Auto">
                         <TextBlock
-                            Grid.Column="0"
-                            VerticalAlignment="Center"
                             Classes="FontAwesome"
-                            Text="&#xf07c;" />
+                            Grid.Column="0"
+                            Text="&#xf07c;"
+                            VerticalAlignment="Center" />
                         <TextBlock
                             Grid.Column="1"
-                            VerticalAlignment="Center"
-                            Text="{localization:Translate common.open.directory}" />
+                            Text="{localization:Translate common.open.directory}"
+                            VerticalAlignment="Center" />
                     </Grid>
                 </Button>
             </Grid>
         </Grid>
     </Border>
 </UserControl>
-

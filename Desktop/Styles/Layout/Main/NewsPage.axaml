@@ -60,7 +60,7 @@
         <Setter Property="TextWrapping" Value="Wrap" />
     </Style>
 
-    <!-- News Filter -->
+    <!--  News Filter  -->
     <Style Selector="Border.NewsFilter">
         <Setter Property="Background" Value="{DynamicResource base-300}" />
         <Setter Property="BorderBrush" Value="{DynamicResource border-one}" />
@@ -74,9 +74,7 @@
         <Setter Property="BorderBrush" Value="Transparent" />
     </Style>
 
-    <Style Selector="Button.NewsFilterActive /template/ ContentPresenter#PART_ContentPresenter,
-        Button.NewsFilterActive:pointerover /template/ ContentPresenter#PART_ContentPresenter,
-        Button.NewsFilterActive:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Style Selector="Button.NewsFilterActive /template/ ContentPresenter#PART_ContentPresenter,         Button.NewsFilterActive:pointerover /template/ ContentPresenter#PART_ContentPresenter,         Button.NewsFilterActive:pressed /template/ ContentPresenter#PART_ContentPresenter">
         <Setter Property="Background" Value="{DynamicResource success}" />
         <Setter Property="Foreground" Value="{DynamicResource success-content}" />
         <Setter Property="BorderBrush" Value="{DynamicResource success-content}" />

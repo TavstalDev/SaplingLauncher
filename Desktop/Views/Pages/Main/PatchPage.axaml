@@ -1,44 +1,42 @@
 <UserControl
-    x:Class="Tavstal.SaplingLauncher.Desktop.Views.Pages.Main.PatchPage"
-    xmlns="https://github.com/avaloniaui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:dtOs="clr-namespace:Tavstal.SaplingLauncher.Desktop.Models.DTOs"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:md="clr-namespace:MarkView.Avalonia;assembly=MarkView.Avalonia"
-    xmlns:vm="clr-namespace:Tavstal.SaplingLauncher.Desktop.Views.Models"
-    xmlns:localization="clr-namespace:Tavstal.SaplingLauncher.Desktop.Localization"
-    xmlns:enums="clr-namespace:Tavstal.SaplingLauncher.Desktop.Models.Enums"
-    xmlns:patch="clr-namespace:Tavstal.SaplingLauncher.Desktop.Models.DTOs.Patch"
-    x:Name="Root"
     d:DesignHeight="450"
     d:DesignWidth="800"
+    mc:Ignorable="d"
+    x:Class="Tavstal.SaplingLauncher.Desktop.Views.Pages.Main.PatchPage"
     x:DataType="vm:MainViewModel"
-    mc:Ignorable="d">
+    x:Name="Root"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:dtOs="clr-namespace:Tavstal.SaplingLauncher.Desktop.Models.DTOs"
+    xmlns:enums="clr-namespace:Tavstal.SaplingLauncher.Desktop.Models.Enums"
+    xmlns:localization="clr-namespace:Tavstal.SaplingLauncher.Desktop.Localization"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:md="clr-namespace:MarkView.Avalonia;assembly=MarkView.Avalonia"
+    xmlns:patch="clr-namespace:Tavstal.SaplingLauncher.Desktop.Models.DTOs.Patch"
+    xmlns:vm="clr-namespace:Tavstal.SaplingLauncher.Desktop.Views.Models"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <UserControl.DataTemplates>
         <!--  Patch Card  -->
         <DataTemplate DataType="patch:PatchNote">
             <Border Classes="NewsInfoCard">
                 <Grid ColumnDefinitions="*" RowDefinitions="Auto, Auto">
                     <!--  News Card Title  -->
-                    <TextBlock Classes="NewsCardTitle"
-                               Text="{Binding Title}" />
-                    <TextBlock Grid.Row="1" Classes="NewsCardSubTitle"
-                               Text="{Binding CreatedAt, StringFormat={}{0:d}}" />
+                    <TextBlock Classes="NewsCardTitle" Text="{Binding Title}" />
+                    <TextBlock
+                        Classes="NewsCardSubTitle"
+                        Grid.Row="1"
+                        Text="{Binding CreatedAt, StringFormat={}{0:d}}" />
                 </Grid>
             </Border>
         </DataTemplate>
     </UserControl.DataTemplates>
 
-    <Grid
-        Classes="MainContentArea"
-        RowDefinitions="Auto, *">
+    <Grid Classes="MainContentArea" RowDefinitions="Auto, *">
 
-        <!-- Title -->
-        <Grid ColumnDefinitions="*, Auto" Margin="0, 0, 0, 10">
+        <!--  Title  -->
+        <Grid ColumnDefinitions="*, Auto" Margin="0,0,0,10">
             <!--  Title  -->
-            <TextBlock Classes="MainContentTitle"
-                       Text="{localization:Translate main.page.patch.title}" />
+            <TextBlock Classes="MainContentTitle" Text="{localization:Translate main.page.patch.title}" />
             <!--  Filter  -->
             <!--<Border Grid.Column="1" Classes="NewsFilter">
                 <Grid ColumnDefinitions="Auto, Auto, Auto">
@@ -71,88 +69,94 @@
         </Grid>
 
         <!--  Empty text  -->
-        <Grid Grid.Row="1" RowDefinitions="*, Auto, Auto, *"
-              RowSpacing="10"
-              IsVisible="{Binding !HasPatches}">
+        <Grid
+            Grid.Row="1"
+            IsVisible="{Binding !HasPatches}"
+            RowDefinitions="*, Auto, Auto, *"
+            RowSpacing="10">
             <TextBlock
-                Grid.Row="1"
                 Classes="FontAwesome"
                 FontSize="24"
                 Foreground="{DynamicResource text-faded}"
-                Text="&#xf01c;"
-                HorizontalAlignment="Center"/>
+                Grid.Row="1"
+                HorizontalAlignment="Center"
+                Text="&#xf01c;" />
             <TextBlock
-                Grid.Row="2"
                 Foreground="{DynamicResource text-faded}"
-                Text="{localization:Translate main.page.patch.empty}"
-                HorizontalAlignment="Center"/>
+                Grid.Row="2"
+                HorizontalAlignment="Center"
+                Text="{localization:Translate main.page.patch.empty}" />
         </Grid>
 
         <!--  News Grid  -->
-        <Grid Grid.Row="1" IsVisible="{Binding HasPatches}"
-              ColumnSpacing="10"
-              ColumnDefinitions="Auto, *">
+        <Grid
+            ColumnDefinitions="Auto, *"
+            ColumnSpacing="10"
+            Grid.Row="1"
+            IsVisible="{Binding HasPatches}">
 
-            <!-- Version List -->
+            <!--  Version List  -->
             <ListBox
-                Grid.Column="0"
                 Classes="NewsPageWrapper"
+                Grid.Column="0"
                 ItemsSource="{Binding Patches}"
-                SelectedItem="{Binding SelectedPatch}">
-            </ListBox>
+                SelectedItem="{Binding SelectedPatch}" />
 
-            <!-- Preview -->
-            <Border Grid.Column="1" Classes="NewsCard">
-                    <Grid ColumnDefinitions="*" RowDefinitions="Auto, *, Auto">
-                        <!-- Title  -->
-                        <Border Grid.Row="0"
-                                Padding="15"
-                                BorderThickness="0, 0, 0, 1"
-                                BorderBrush="{DynamicResource border-two}">
-                            <Grid RowDefinitions="Auto, Auto">
-                                <TextBlock Classes="NewsCardTitle"
-                                           Text="{Binding SelectedPatch.Title}" />
-                                <Grid Grid.Row="1" ColumnDefinitions="Auto, Auto, Auto"
-                                      ColumnSpacing="5">
-                                    <TextBlock Classes="NewsCardSubTitle"
-                                               Text="{Binding SelectedPatch.CreatedAt}" />
-                                    <TextBlock Grid.Column="1" Classes="NewsCardSubTitle"
-                                               Text="·" />
-                                    <TextBlock Grid.Column="2" Classes="NewsCardSubTitle"
-                                               Text="{Binding SelectedPatch.Author.Login}" />
-                                </Grid>
+            <!--  Preview  -->
+            <Border Classes="NewsCard" Grid.Column="1">
+                <Grid ColumnDefinitions="*" RowDefinitions="Auto, *, Auto">
+                    <!--  Title  -->
+                    <Border
+                        BorderBrush="{DynamicResource border-two}"
+                        BorderThickness="0,0,0,1"
+                        Grid.Row="0"
+                        Padding="15">
+                        <Grid RowDefinitions="Auto, Auto">
+                            <TextBlock Classes="NewsCardTitle" Text="{Binding SelectedPatch.Title}" />
+                            <Grid
+                                ColumnDefinitions="Auto, Auto, Auto"
+                                ColumnSpacing="5"
+                                Grid.Row="1">
+                                <TextBlock Classes="NewsCardSubTitle" Text="{Binding SelectedPatch.CreatedAt}" />
+                                <TextBlock
+                                    Classes="NewsCardSubTitle"
+                                    Grid.Column="1"
+                                    Text="·" />
+                                <TextBlock
+                                    Classes="NewsCardSubTitle"
+                                    Grid.Column="2"
+                                    Text="{Binding SelectedPatch.Author.Login}" />
                             </Grid>
-                        </Border>
+                        </Grid>
+                    </Border>
 
-                        <!-- Body -->
-                        <ScrollViewer Grid.Row="1" Padding="20,15">
-                            <md:MarkdownViewer Markdown="{Binding SelectedPatch.Content}" />
-                        </ScrollViewer>
+                    <!--  Body  -->
+                    <ScrollViewer Grid.Row="1" Padding="20,15">
+                        <md:MarkdownViewer Markdown="{Binding SelectedPatch.Content}" />
+                    </ScrollViewer>
 
-                        <!--  Read More Button  -->
-                        <Border Grid.Row="2"
-                                Padding="15"
-                                BorderThickness="0, 1, 0, 0"
-                                BorderBrush="{DynamicResource border-two}">
-                            <HyperlinkButton
-                                Classes="IconBtn InfoBtn"
-                                NavigateUri="{Binding SelectedPatch.Url}">
-                                <Grid Classes="IconBtnWrapper" ColumnDefinitions="Auto, Auto">
-                                    <TextBlock
-                                        Grid.Column="0"
-                                        VerticalAlignment="Center"
-                                        Classes="FontAwesome"
-                                        Text="&#xf02d;" />
-                                    <TextBlock
-                                        Grid.Column="1"
-                                        VerticalAlignment="Center"
-                                        Text="{localization:Translate main.page.patch.read}" />
-                                </Grid>
-                            </HyperlinkButton>
-                        </Border>
-                    </Grid>
+                    <!--  Read More Button  -->
+                    <Border
+                        BorderBrush="{DynamicResource border-two}"
+                        BorderThickness="0,1,0,0"
+                        Grid.Row="2"
+                        Padding="15">
+                        <HyperlinkButton Classes="IconBtn InfoBtn" NavigateUri="{Binding SelectedPatch.Url}">
+                            <Grid Classes="IconBtnWrapper" ColumnDefinitions="Auto, Auto">
+                                <TextBlock
+                                    Classes="FontAwesome"
+                                    Grid.Column="0"
+                                    Text="&#xf02d;"
+                                    VerticalAlignment="Center" />
+                                <TextBlock
+                                    Grid.Column="1"
+                                    Text="{localization:Translate main.page.patch.read}"
+                                    VerticalAlignment="Center" />
+                            </Grid>
+                        </HyperlinkButton>
+                    </Border>
+                </Grid>
             </Border>
         </Grid>
     </Grid>
 </UserControl>
-

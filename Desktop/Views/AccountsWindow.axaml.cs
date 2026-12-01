@@ -184,7 +184,8 @@ public partial class AccountsWindow : LauncherWindow<AccountsViewModel>, ILaunch
                 return;
             DataContext.Progress = progress;
             DataContext.ProgressText =
-                _translationService.Translate(TranslationHelper.GetProgressKey(kind), progress.ToString("0.00", CultureInfo.InvariantCulture));
+                _translationService.Translate(TranslationHelper.GetProgressKey(kind),
+                    progress.ToString("0.00", CultureInfo.InvariantCulture));
         });
     }
 

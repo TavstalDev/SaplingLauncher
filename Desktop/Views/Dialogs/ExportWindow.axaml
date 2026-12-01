@@ -1,33 +1,33 @@
 <Window
-    x:Class="Tavstal.SaplingLauncher.Desktop.Views.Dialogs.ExportWindow"
-    xmlns="https://github.com/avaloniaui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:avalonia="clr-namespace:LoadingIndicators.Avalonia;assembly=LoadingIndicators.Avalonia"
-    xmlns:converters="clr-namespace:Tavstal.SaplingLauncher.Desktop.Models.Avalonia.Converters"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:models="clr-namespace:Tavstal.SaplingLauncher.Desktop.Models"
-    xmlns:templates="clr-namespace:Tavstal.SaplingLauncher.Desktop.Styles.Templates"
-    xmlns:vm="clr-namespace:Tavstal.SaplingLauncher.Desktop.Views.Dialogs.Models"
-    xmlns:localization="clr-namespace:Tavstal.SaplingLauncher.Desktop.Localization"
-    Title="{localization:Translate instance.export.window}"
-    Width="600"
-    Height="500"
-    MinWidth="600"
-    MinHeight="500"
-    d:DesignHeight="500"
-    d:DesignWidth="600"
-    x:DataType="vm:ExportViewModel"
     Background="Transparent"
     CanResize="True"
     CornerRadius="14"
     ExtendClientAreaToDecorationsHint="True"
+    Height="500"
+    MinHeight="500"
+    MinWidth="600"
     ShowInTaskbar="False"
+    Title="{localization:Translate instance.export.window}"
     TransparencyLevelHint="Transparent"
     UseLayoutRounding="True"
+    Width="600"
     WindowDecorations="None"
     WindowStartupLocation="CenterScreen"
-    mc:Ignorable="d">
+    d:DesignHeight="500"
+    d:DesignWidth="600"
+    mc:Ignorable="d"
+    x:Class="Tavstal.SaplingLauncher.Desktop.Views.Dialogs.ExportWindow"
+    x:DataType="vm:ExportViewModel"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:avalonia="clr-namespace:LoadingIndicators.Avalonia;assembly=LoadingIndicators.Avalonia"
+    xmlns:converters="clr-namespace:Tavstal.SaplingLauncher.Desktop.Models.Avalonia.Converters"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:localization="clr-namespace:Tavstal.SaplingLauncher.Desktop.Localization"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:models="clr-namespace:Tavstal.SaplingLauncher.Desktop.Models"
+    xmlns:templates="clr-namespace:Tavstal.SaplingLauncher.Desktop.Styles.Templates"
+    xmlns:vm="clr-namespace:Tavstal.SaplingLauncher.Desktop.Views.Dialogs.Models"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <Window.Resources>
         <converters:FileIconConverter x:Key="FileIconConverter" />
@@ -67,23 +67,23 @@
 
                                         <!--  Name & Version  -->
                                         <Grid
-                                            Grid.Row="1"
-                                            Margin="5"
                                             ColumnDefinitions="*,*"
-                                            ColumnSpacing="20">
+                                            ColumnSpacing="20"
+                                            Grid.Row="1"
+                                            Margin="5">
 
                                             <!--  Name  -->
                                             <Grid
                                                 Grid.Column="0"
-                                                VerticalAlignment="Center"
                                                 RowDefinitions="Auto, Auto"
-                                                RowSpacing="8">
+                                                RowSpacing="8"
+                                                VerticalAlignment="Center">
                                                 <!--  Text  -->
                                                 <TextBlock Classes="TextInput" Text="{localization:Translate instance.export.name}" />
                                                 <!--  Input  -->
                                                 <TextBox
-                                                    Grid.Row="1"
                                                     Classes="TextInput"
+                                                    Grid.Row="1"
                                                     IsReadOnly="{Binding IsExporting}"
                                                     PlaceholderText="My Instance"
                                                     Text="{Binding InstanceName}" />
@@ -92,15 +92,15 @@
                                             <!--  Version  -->
                                             <Grid
                                                 Grid.Column="1"
-                                                VerticalAlignment="Center"
                                                 RowDefinitions="Auto, Auto"
-                                                RowSpacing="8">
+                                                RowSpacing="8"
+                                                VerticalAlignment="Center">
                                                 <!--  Text  -->
                                                 <TextBlock Classes="TextInput" Text="{localization:Translate instance.export.version}" />
                                                 <!--  Input  -->
                                                 <TextBox
-                                                    Grid.Row="1"
                                                     Classes="TextInput"
+                                                    Grid.Row="1"
                                                     IsReadOnly="{Binding IsExporting}"
                                                     PlaceholderText="1.0.0"
                                                     Text="{Binding InstanceVersion}" />
@@ -111,17 +111,17 @@
                                         <Grid
                                             Grid.Row="2"
                                             Margin="5"
-                                            VerticalAlignment="Center"
                                             RowDefinitions="Auto, Auto"
-                                            RowSpacing="8">
+                                            RowSpacing="8"
+                                            VerticalAlignment="Center">
                                             <!--  Text  -->
                                             <TextBlock Classes="TextInput" Text="{localization:Translate instance.export.summary}" />
                                             <!--  Input  -->
                                             <TextBox
                                                 Grid.Row="1"
-                                                MinHeight="128"
                                                 IsReadOnly="{Binding IsExporting}"
                                                 MaxLines="512"
+                                                MinHeight="128"
                                                 Text="{Binding InstanceSummary}"
                                                 TextWrapping="Wrap" />
                                         </Grid>
@@ -129,33 +129,33 @@
                                 </Border>
 
                                 <!--  Content selection  -->
-                                <Border Grid.Row="1" Classes="SettingsCategoryBorder">
+                                <Border Classes="SettingsCategoryBorder" Grid.Row="1">
                                     <Grid RowDefinitions="Auto, Auto, Auto">
                                         <!--  Category Title  -->
                                         <TextBlock Classes="SettingsCategoryText" Text="{localization:Translate instance.export.selection.title}" />
 
                                         <!--  Loading Indicator  -->
                                         <avalonia:LoadingIndicator
+                                            Foreground="{DynamicResource primary-content}"
                                             Grid.Row="1"
                                             Height="120"
-                                            VerticalAlignment="Center"
-                                            Foreground="{DynamicResource primary-content}"
                                             IsActive="{Binding !IsInitialized}"
                                             IsVisible="{Binding !IsInitialized}"
                                             Mode="Arc"
-                                            SpeedRatio="1.2" />
+                                            SpeedRatio="1.2"
+                                            VerticalAlignment="Center" />
 
                                         <!--  Tree View  -->
                                         <TreeView
                                             Grid.Row="1"
-                                            Margin="0,10"
                                             IsHitTestVisible="{Binding !IsExporting}"
                                             IsVisible="{Binding IsInitialized}"
-                                            ItemsSource="{Binding Items}">
+                                            ItemsSource="{Binding Items}"
+                                            Margin="0,10">
 
                                             <TreeView.ItemTemplate>
 
-                                                <TreeDataTemplate x:DataType="models:ObservableFileNode" ItemsSource="{Binding Children}">
+                                                <TreeDataTemplate ItemsSource="{Binding Children}" x:DataType="models:ObservableFileNode">
 
                                                     <StackPanel Orientation="Horizontal" Spacing="6">
 
@@ -173,7 +173,7 @@
                                                         </TextBlock>
 
                                                         <!--  Name  -->
-                                                        <TextBlock VerticalAlignment="Center" Text="{Binding Name}" />
+                                                        <TextBlock Text="{Binding Name}" VerticalAlignment="Center" />
 
                                                     </StackPanel>
                                                 </TreeDataTemplate>
@@ -185,14 +185,14 @@
                         </ScrollViewer>
 
                         <!--  Bottom Wrapper  -->
-                        <Border Grid.Row="1" Classes="InstanceButtonBorder">
+                        <Border Classes="InstanceButtonBorder" Grid.Row="1">
                             <Grid ColumnDefinitions="*, Auto">
 
                                 <!--  Size Estimate  -->
 
 
                                 <!--  Buttons  -->
-                                <StackPanel Grid.Column="1" Classes="InstanceButtonWrapper">
+                                <StackPanel Classes="InstanceButtonWrapper" Grid.Column="1">
                                     <!--  Cancel Button  -->
                                     <Button
                                         Classes="IconBtn ErrorBtn"
@@ -200,15 +200,15 @@
                                         IsVisible="{Binding !IsExporting}">
                                         <Grid Classes="IconBtnWrapper" ColumnDefinitions="Auto, Auto">
                                             <TextBlock
-                                                Grid.Column="0"
-                                                VerticalAlignment="Center"
                                                 Classes="FontAwesome"
-                                                Text="&#xf00d;" />
+                                                Grid.Column="0"
+                                                Text="&#xf00d;"
+                                                VerticalAlignment="Center" />
                                             <TextBlock
-                                                Grid.Column="1"
-                                                VerticalAlignment="Center"
                                                 FontWeight="500"
-                                                Text="{localization:Translate common.cancel}" />
+                                                Grid.Column="1"
+                                                Text="{localization:Translate common.cancel}"
+                                                VerticalAlignment="Center" />
                                         </Grid>
                                     </Button>
 
@@ -219,33 +219,33 @@
                                         IsVisible="{Binding !IsExporting}">
                                         <Grid Classes="IconBtnWrapper" ColumnDefinitions="Auto, Auto">
                                             <TextBlock
-                                                Grid.Column="0"
-                                                VerticalAlignment="Center"
                                                 Classes="FontAwesome"
-                                                Text="&#xf0c7;" />
+                                                Grid.Column="0"
+                                                Text="&#xf0c7;"
+                                                VerticalAlignment="Center" />
                                             <TextBlock
-                                                Grid.Column="1"
-                                                VerticalAlignment="Center"
                                                 FontWeight="500"
-                                                Text="{localization:Translate common.export}" />
+                                                Grid.Column="1"
+                                                Text="{localization:Translate common.export}"
+                                                VerticalAlignment="Center" />
                                         </Grid>
                                     </Button>
 
                                     <!--  Exporting Text  -->
                                     <TextBlock
-                                        VerticalAlignment="Center"
                                         IsVisible="{Binding IsExporting}"
-                                        Text="{localization:Translate instance.export.progress}" />
+                                        Text="{localization:Translate instance.export.progress}"
+                                        VerticalAlignment="Center" />
 
                                     <!--  Exporting Spinner  -->
                                     <avalonia:LoadingIndicator
-                                        Height="25"
-                                        VerticalAlignment="Center"
                                         Foreground="{DynamicResource primary-content}"
+                                        Height="25"
                                         IsActive="{Binding IsExporting}"
                                         IsVisible="{Binding IsExporting}"
                                         Mode="Arc"
-                                        SpeedRatio="1.2" />
+                                        SpeedRatio="1.2"
+                                        VerticalAlignment="Center" />
                                 </StackPanel>
                             </Grid>
                         </Border>

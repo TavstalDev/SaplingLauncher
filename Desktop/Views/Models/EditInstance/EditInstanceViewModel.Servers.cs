@@ -47,12 +47,14 @@ public partial class EditInstanceViewModelServers : LauncherObservableObject
     /// <summary>
     ///     Gets or sets the name of the server to add.
     /// </summary>
-    [ObservableProperty] public partial string ServerName { get; set; } = string.Empty;
+    [ObservableProperty]
+    public partial string ServerName { get; set; } = string.Empty;
 
     /// <summary>
     ///     Gets or sets the address of the server to add.
     /// </summary>
-    [ObservableProperty] public partial string ServerIp { get; set; } = string.Empty;
+    [ObservableProperty]
+    public partial string ServerIp { get; set; } = string.Empty;
 
     /// <summary>
     ///     Gets or sets the servers saved for the instance.
@@ -62,7 +64,8 @@ public partial class EditInstanceViewModelServers : LauncherObservableObject
     /// <summary>
     ///     Gets or sets the selected server.
     /// </summary>
-    [ObservableProperty] public partial ServerModel? SelectedServer { get; set; }
+    [ObservableProperty]
+    public partial ServerModel? SelectedServer { get; set; }
 
     /// <summary>
     ///     Releases the server icons and clears the list.

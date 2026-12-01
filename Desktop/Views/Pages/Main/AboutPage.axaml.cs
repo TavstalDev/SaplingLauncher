@@ -56,4 +56,3 @@ public partial class AboutPage : UserControl
         _selectedAboutTabButton.Classes.Add("SettingsTabBtnActive");
     }
 }
-

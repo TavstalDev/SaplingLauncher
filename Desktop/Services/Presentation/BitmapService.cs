@@ -57,6 +57,7 @@ public class BitmapService : IHostedService, IBitmapService
                 // Ignore exceptions during disposal
             }
         }
+
         _cache.Clear();
         foreach (var loc in _locks.Values)
         {
@@ -69,6 +70,7 @@ public class BitmapService : IHostedService, IBitmapService
                 // Ignore exceptions during disposal
             }
         }
+
         _locks.Clear();
         _refCounts.Clear();
         _logger.LogDebug("The service has stopped successfully.");
@@ -178,8 +180,7 @@ public class BitmapService : IHostedService, IBitmapService
             int originalResWidth = originalResBitmap.PixelSize.Width;
             stream.Position = 0;
             var finalResBitmap = originalResWidth > decodeWidth
-                ?
-                Bitmap.DecodeToWidth(stream, decodeWidth)
+                ? Bitmap.DecodeToWidth(stream, decodeWidth)
                 : new Bitmap(stream);
             return finalResBitmap;
         }
@@ -193,7 +194,6 @@ public class BitmapService : IHostedService, IBitmapService
         using var originalBitmap = new Bitmap(stream);
         int originalWidth = originalBitmap.PixelSize.Width;
         stream.Position = 0;
-        return originalWidth > decodeWidth ?
-            Bitmap.DecodeToWidth(stream, decodeWidth) : new Bitmap(stream);
+        return originalWidth > decodeWidth ? Bitmap.DecodeToWidth(stream, decodeWidth) : new Bitmap(stream);
     }
 }

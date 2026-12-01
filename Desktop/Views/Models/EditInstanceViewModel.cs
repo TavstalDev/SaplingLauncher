@@ -38,6 +38,7 @@ public partial class EditInstanceViewModel : LauncherObservableObject
     ///     The instance that is being edited.
     /// </summary>
     public readonly InstanceModel Instance = null!;
+
     private readonly IEncryptionService _encryptionService = null!;
     private readonly IEventService _eventService = null!;
     private readonly IFilePickerService _filePickerService = null!;
@@ -238,7 +239,8 @@ public partial class EditInstanceViewModel : LauncherObservableObject
 
         Accounts = [];
         foreach (var account in accountData.Accounts)
-            Accounts.Add(new AccountModel(account, account.Id == accountData.SelectedAccountId, _encryptionService,  _launcherStore, _bitmapService));
+            Accounts.Add(new AccountModel(account, account.Id == accountData.SelectedAccountId, _encryptionService,
+                _launcherStore, _bitmapService));
 
 
         // Logging setup
@@ -305,27 +307,32 @@ public partial class EditInstanceViewModel : LauncherObservableObject
     /// <summary>
     ///     Gets or sets the active tab in the edit instance window.
     /// </summary>
-    [ObservableProperty] public partial EEditInstanceTab EditInstanceTab { get; set; }
+    [ObservableProperty]
+    public partial EEditInstanceTab EditInstanceTab { get; set; }
 
     /// <summary>
     ///     Gets or sets the active tab on the instance settings page.
     /// </summary>
-    [ObservableProperty] public partial EInstanceSettingsTab InstanceSettingsTab { get; set; }
+    [ObservableProperty]
+    public partial EInstanceSettingsTab InstanceSettingsTab { get; set; }
 
     /// <summary>
     ///     Gets or sets the name of the instance.
     /// </summary>
-    [ObservableProperty] public partial string InstanceName { get; set; } = string.Empty;
+    [ObservableProperty]
+    public partial string InstanceName { get; set; } = string.Empty;
 
     /// <summary>
     ///     Gets or sets the game directory of the instance.
     /// </summary>
-    [ObservableProperty] public partial string? GameDirectory { get; set; }
+    [ObservableProperty]
+    public partial string? GameDirectory { get; set; }
 
     /// <summary>
     ///     Gets or sets a value that indicates whether the instance uses the vanilla game.
     /// </summary>
-    [ObservableProperty] public partial bool IsVanilla { get; set; }
+    [ObservableProperty]
+    public partial bool IsVanilla { get; set; }
 
     /// <summary>
     ///     Holds the log lines for this instance.

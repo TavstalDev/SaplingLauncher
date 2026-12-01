@@ -94,8 +94,8 @@ public partial class InstanceModel : ObservableObject, ILauncherProgress, IDispo
         Name = instance.Name;
         Group = instance.Group;
         IconPath = instance.IconPath;
-        Icon = !string.IsNullOrEmpty(IconPath) ?
-            _bitmapService.GetBitmap(IconPath, BitmapSizes.InstanceModel)
+        Icon = !string.IsNullOrEmpty(IconPath)
+            ? _bitmapService.GetBitmap(IconPath, BitmapSizes.InstanceModel)
             : bitmapService.GetBitmap("avares://SaplingLauncher/Assets/Icons/dirt.png", BitmapSizes.InstanceModel);
         MinecraftVersion = instance.MinecraftVersion;
         CustomVersion = instance.CustomVersion;

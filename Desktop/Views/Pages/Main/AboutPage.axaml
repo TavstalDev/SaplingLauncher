@@ -1,41 +1,41 @@
 <UserControl
-    x:Class="Tavstal.SaplingLauncher.Desktop.Views.Pages.Main.AboutPage"
-    xmlns="https://github.com/avaloniaui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:domain="clr-namespace:Tavstal.SaplingLauncher.Desktop.Models.Domain"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:vm="clr-namespace:Tavstal.SaplingLauncher.Desktop.Views.Models"
-    xmlns:localization="clr-namespace:Tavstal.SaplingLauncher.Desktop.Localization"
-    x:Name="Root"
     d:DesignHeight="450"
     d:DesignWidth="800"
+    mc:Ignorable="d"
+    x:Class="Tavstal.SaplingLauncher.Desktop.Views.Pages.Main.AboutPage"
     x:DataType="vm:MainViewModel"
-    mc:Ignorable="d">
+    x:Name="Root"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:domain="clr-namespace:Tavstal.SaplingLauncher.Desktop.Models.Domain"
+    xmlns:localization="clr-namespace:Tavstal.SaplingLauncher.Desktop.Localization"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:vm="clr-namespace:Tavstal.SaplingLauncher.Desktop.Views.Models"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <UserControl.DataTemplates>
-        <DataTemplate x:DataType="domain:InstanceModel" DataType="domain:InstanceModel" />
+        <DataTemplate DataType="domain:InstanceModel" x:DataType="domain:InstanceModel" />
     </UserControl.DataTemplates>
 
     <Grid Classes="MainContentArea" RowDefinitions="Auto, *">
         <!--  Tab Buttons  -->
-        <Border Grid.Row="0" Classes="SettingsTabBorder">
+        <Border Classes="SettingsTabBorder" Grid.Row="0">
             <WrapPanel Classes="SettingsTabWrapper">
                 <Button
-                    Name="AboutInfoBtn"
                     Classes="SettingsTabBtn SettingsTabBtnActive"
-                    Click="AboutInfoBtn_OnClick">
+                    Click="AboutInfoBtn_OnClick"
+                    Name="AboutInfoBtn">
                     <TextBlock Text="{localization:Translate about.tab.about}" />
                 </Button>
                 <Button
-                    Name="CreditsInfoBtn"
                     Classes="SettingsTabBtn"
-                    Click="CreditsInfoBtn_OnClick">
+                    Click="CreditsInfoBtn_OnClick"
+                    Name="CreditsInfoBtn">
                     <TextBlock Text="{localization:Translate about.tab.credits}" />
                 </Button>
                 <Button
-                    Name="LicenseInfoBtn"
                     Classes="SettingsTabBtn"
-                    Click="LicenseInfoBtn_OnClick">
+                    Click="LicenseInfoBtn_OnClick"
+                    Name="LicenseInfoBtn">
                     <TextBlock Text="{localization:Translate about.tab.license}" />
                 </Button>
             </WrapPanel>
@@ -44,11 +44,11 @@
         <!--  Content  -->
         <Carousel
             Grid.Row="1"
-            Margin="0, 15, 0, 0"
+            Margin="0,15,0,0"
             SelectedIndex="{Binding CurrentAboutTab}">
             <Carousel.PageTransition>
                 <CompositePageTransition>
-                    <PageSlide Orientation="Vertical" Duration="0:00:00.200" />
+                    <PageSlide Duration="0:00:00.200" Orientation="Vertical" />
                 </CompositePageTransition>
             </Carousel.PageTransition>
             <Carousel.Items>
@@ -59,8 +59,8 @@
                         <Image Classes="AboutLogo" Source="avares://SaplingLauncher/Assets/Images/Logos/logo.png" />
                         <!--  Description  -->
                         <TextBlock
-                            Grid.Row="1"
                             Classes="CreditText"
+                            Grid.Row="1"
                             Text="{localization:Translate about.description}" />
                         <!--  Github Link  -->
                         <HyperlinkButton
@@ -81,19 +81,19 @@
                             </TextBlock>
                         </HyperlinkButton>
                         <!--  Line  -->
-                        <Border Grid.Row="4" Classes="BreakLine" />
+                        <Border Classes="BreakLine" Grid.Row="4" />
                         <!--  Version  -->
-                        <WrapPanel Grid.Row="5" Classes="AboutVersionWrapper">
+                        <WrapPanel Classes="AboutVersionWrapper" Grid.Row="5">
                             <TextBlock Classes="CreditText" Text="{localization:Translate about.version}" />
                             <TextBlock Classes="CreditText" Text="{Binding About.Version}" />
                         </WrapPanel>
                         <!--  Build Date  -->
-                        <WrapPanel Grid.Row="6" Classes="AboutVersionWrapper">
+                        <WrapPanel Classes="AboutVersionWrapper" Grid.Row="6">
                             <TextBlock Classes="CreditText" Text="{localization:Translate about.buildDate}" />
                             <TextBlock Classes="CreditText" Text="{Binding About.BuildDate}" />
                         </WrapPanel>
                         <!--  Branch  -->
-                        <WrapPanel Grid.Row="7" Classes="AboutVersionWrapper">
+                        <WrapPanel Classes="AboutVersionWrapper" Grid.Row="7">
                             <TextBlock Classes="CreditText" Text="{localization:Translate about.branch}" />
                             <TextBlock Classes="CreditText" Text="{Binding About.Branch}" />
                         </WrapPanel>
@@ -112,9 +112,9 @@
                             </TextBlock>
                         </WrapPanel>
                         <!--  Line  -->
-                        <Border Grid.Row="1" Classes="BreakLine" />
+                        <Border Classes="BreakLine" Grid.Row="1" />
                         <!--  Contributors  -->
-                        <WrapPanel Grid.Row="2" Classes="CreditWrapper">
+                        <WrapPanel Classes="CreditWrapper" Grid.Row="2">
                             <!--  Subtitle  -->
                             <TextBlock Classes="AboutCategory" Text="{localization:Translate about.credits.contributors}" />
                             <TextBlock Classes="CreditText">
@@ -123,11 +123,11 @@
                         </WrapPanel>
                         <!--  Line  -->
                         <Border
+                            Classes="BreakLine"
                             Grid.Row="3"
-                            Height="1"
-                            Classes="BreakLine" />
+                            Height="1" />
                         <!--  Special Thanks  -->
-                        <WrapPanel Grid.Row="4" Classes="CreditWrapper">
+                        <WrapPanel Classes="CreditWrapper" Grid.Row="4">
                             <!--  Subtitle  -->
                             <TextBlock Classes="AboutCategory" Text="{localization:Translate about.credits.specialThanks}" />
                             <TextBlock Classes="CreditText">
@@ -136,11 +136,11 @@
                         </WrapPanel>
                         <!--  Line  -->
                         <Border
+                            Classes="BreakLine"
                             Grid.Row="5"
-                            Height="1"
-                            Classes="BreakLine" />
+                            Height="1" />
                         <!--  Third-Party  -->
-                        <WrapPanel Grid.Row="6" Classes="CreditWrapper">
+                        <WrapPanel Classes="CreditWrapper" Grid.Row="6">
                             <!--  Subtitle  -->
                             <TextBlock Classes="AboutCategory" Text="{localization:Translate about.credits.thirdParty}" />
                             <!--  AvaloniaUI  -->
@@ -204,4 +204,3 @@
         </Carousel>
     </Grid>
 </UserControl>
-

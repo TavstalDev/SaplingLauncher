@@ -109,6 +109,7 @@ internal static class Program
                     return;
                 }
             }
+
             keysData = localKeysData;
         }
 

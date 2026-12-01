@@ -31,7 +31,8 @@ public partial class MainViewModelAbout : LauncherObservableObject
     /// <summary>
     ///     Gets or sets the license text.
     /// </summary>
-    [ObservableProperty] public partial string License { get; set; } = string.Empty;
+    [ObservableProperty]
+    public partial string License { get; set; } = string.Empty;
 
     /// <summary>
     ///     Loads the license text from the application resources.

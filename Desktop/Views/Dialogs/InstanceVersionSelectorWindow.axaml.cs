@@ -31,7 +31,8 @@ public partial class InstanceVersionSelectorWindow : LauncherWindow<InstanceVers
     /// <param name="bitmapService">The service used to load bitmaps.</param>
     [RequiresUnreferencedCode(
         "Trimming may break this functionality if not configured to preserve the necessary members.")]
-    public InstanceVersionSelectorWindow(InstanceVersionSelectorViewModel viewModel, IBitmapService bitmapService) : base(bitmapService)
+    public InstanceVersionSelectorWindow(InstanceVersionSelectorViewModel viewModel, IBitmapService bitmapService) :
+        base(bitmapService)
     {
         InitializeComponent();
         DataContext = viewModel;

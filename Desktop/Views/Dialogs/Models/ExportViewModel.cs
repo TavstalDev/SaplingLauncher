@@ -113,27 +113,32 @@ public partial class ExportViewModel : LauncherObservableObject
     /// <summary>
     ///     Gets or sets a value that indicates whether the export view is ready.
     /// </summary>
-    [ObservableProperty] public partial bool IsInitialized { get; set; }
+    [ObservableProperty]
+    public partial bool IsInitialized { get; set; }
 
     /// <summary>
     ///     Gets or sets a value that indicates whether an export is running.
     /// </summary>
-    [ObservableProperty] public partial bool IsExporting { get; set; }
+    [ObservableProperty]
+    public partial bool IsExporting { get; set; }
 
     /// <summary>
     ///     Gets or sets the name of the instance.
     /// </summary>
-    [ObservableProperty] public partial string InstanceName { get; set; } = null!;
+    [ObservableProperty]
+    public partial string InstanceName { get; set; } = null!;
 
     /// <summary>
     ///     Gets or sets the version of the instance.
     /// </summary>
-    [ObservableProperty] public partial string InstanceVersion { get; set; } = null!;
+    [ObservableProperty]
+    public partial string InstanceVersion { get; set; } = null!;
 
     /// <summary>
     ///     Gets or sets the summary of the instance.
     /// </summary>
-    [ObservableProperty] public partial string InstanceSummary { get; set; } = null!;
+    [ObservableProperty]
+    public partial string InstanceSummary { get; set; } = null!;
 
     /// <summary>
     ///     The files and folders that the user can select for export.
@@ -183,10 +188,11 @@ public partial class ExportViewModel : LauncherObservableObject
             localItems.Add(node);
         }
 
-        localItems.OrderByDescending(x => x.IsDirectory).ThenBy(x => x.Name, StringComparer.Ordinal).ToList().ForEach(x =>
-        {
-            Items.Add(x);
-        });
+        localItems.OrderByDescending(x => x.IsDirectory).ThenBy(x => x.Name, StringComparer.Ordinal).ToList()
+            .ForEach(x =>
+            {
+                Items.Add(x);
+            });
 
         IsInitialized = true;
     }

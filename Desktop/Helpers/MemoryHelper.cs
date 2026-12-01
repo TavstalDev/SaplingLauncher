@@ -54,11 +54,11 @@ public static class MemoryHelper
                     Console.WriteLine("malloc failed");
                     // Fails silently on non-glibc distros (like Alpine Linux using musl)
                 }
+
                 break;
             }
             case EOperatingSystem.MACOS:
             {
-
                 break;
             }
         }

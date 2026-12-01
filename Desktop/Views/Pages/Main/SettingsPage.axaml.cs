@@ -74,4 +74,3 @@ public partial class SettingsPage : UserControl
         _selectedSettingsTabButton.Classes.Add("SettingsTabBtnActive");
     }
 }
-

@@ -64,7 +64,8 @@ public partial class MainViewModelConfig : LauncherObservableObject
     /// <summary>
     ///     Gets or sets the configuration model that is shown on the settings page.
     /// </summary>
-    [ObservableProperty] public partial CoreConfigModel CoreConfig { get; set; } = null!;
+    [ObservableProperty]
+    public partial CoreConfigModel CoreConfig { get; set; } = null!;
 
     /// <summary>
     ///     Loads the given configuration into the view model.

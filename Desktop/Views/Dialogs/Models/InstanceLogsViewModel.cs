@@ -141,6 +141,7 @@ public partial class InstanceLogsViewModel : LauncherObservableObject
     ///     Interaction that asks the view to close the window.
     /// </summary>
     public Interaction<Unit, Unit> CloseWindowInteraction { get; } = new();
+
     /// <summary>
     ///     Interaction that asks the view to scroll the logs to the end.
     /// </summary>
@@ -153,12 +154,14 @@ public partial class InstanceLogsViewModel : LauncherObservableObject
     /// <summary>
     ///     Gets or sets the name of the instance.
     /// </summary>
-    [ObservableProperty] public partial string InstanceName { get; set; } = null!;
+    [ObservableProperty]
+    public partial string InstanceName { get; set; } = null!;
 
     /// <summary>
     ///     Gets or sets the game directory of the instance.
     /// </summary>
-    [ObservableProperty] public partial string? GameDirectory { get; set; }
+    [ObservableProperty]
+    public partial string? GameDirectory { get; set; }
 
     /// <summary>
     ///     The log lines shown in the window.

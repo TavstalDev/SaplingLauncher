@@ -112,5 +112,6 @@ public partial class MainWindow : LauncherWindow<MainViewModel>
             return;
         DataContext.IsSideBarOpened = !DataContext.IsSideBarOpened;
     }
+
     #endregion
 }

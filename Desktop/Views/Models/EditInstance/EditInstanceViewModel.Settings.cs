@@ -88,7 +88,8 @@ public partial class EditInstanceViewModelSettings : LauncherObservableObject
     /// <summary>
     ///     Gets or sets the index of the account that overrides the global account.
     /// </summary>
-    [ObservableProperty] public partial int? OverridenAccountIndex { get; set; } = 0;
+    [ObservableProperty]
+    public partial int? OverridenAccountIndex { get; set; } = 0;
 
     /// <summary>
     ///     Gets a value that indicates whether the selected environment variable can be removed.

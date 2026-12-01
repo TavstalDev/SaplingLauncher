@@ -15,4 +15,3 @@ public partial class CustomPage : UserControl
         InitializeComponent();
     }
 }
-

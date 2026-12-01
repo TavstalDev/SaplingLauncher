@@ -1,58 +1,58 @@
 <UserControl
-    x:Class="Tavstal.SaplingLauncher.Desktop.Views.Pages.EditInstance.ScreenshotsPage"
-    xmlns="https://github.com/avaloniaui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:vm="clr-namespace:Tavstal.SaplingLauncher.Desktop.Views.Models"
-    xmlns:localization="clr-namespace:Tavstal.SaplingLauncher.Desktop.Localization"
     d:DesignHeight="450"
     d:DesignWidth="800"
+    mc:Ignorable="d"
+    x:Class="Tavstal.SaplingLauncher.Desktop.Views.Pages.EditInstance.ScreenshotsPage"
     x:DataType="vm:EditInstanceViewModel"
-    mc:Ignorable="d">
-    <Border Margin="25,0,25,25" Classes="SettingsCategoryBorder">
+    xmlns="https://github.com/avaloniaui"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:localization="clr-namespace:Tavstal.SaplingLauncher.Desktop.Localization"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:vm="clr-namespace:Tavstal.SaplingLauncher.Desktop.Views.Models"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Border Classes="SettingsCategoryBorder" Margin="25,0,25,25">
         <Grid RowDefinitions="Auto, *, Auto">
             <!--  Title  -->
             <TextBlock
-                Margin="5,5,5,10"
                 Classes="SettingsCategoryText"
+                Margin="5,5,5,10"
                 Text="{localization:Translate instance.edit.subTitle.screenshots}" />
 
             <!--  Content  -->
             <Border Grid.Row="1">
                 <ScrollViewer Classes="TableScrollViewer" HorizontalScrollBarVisibility="Disabled">
                     <DataGrid
-                        Name="ScreenshotsTable"
                         CellEditEnded="ScreenshotCell_OnEditEnded"
                         Classes="InstanceMultiTable"
                         IsReadOnly="False"
                         ItemsSource="{Binding Screenshots.Screenshots}"
+                        Name="ScreenshotsTable"
                         SelectedItem="{Binding Screenshots.SelectedScreenshot}">
                         <DataGrid.Columns>
                             <!--  Icon & Name  -->
                             <DataGridTemplateColumn
-                                Width="*"
                                 Header="{localization:Translate instance.edit.table.name}"
-                                IsReadOnly="False">
+                                IsReadOnly="False"
+                                Width="*">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal">
                                             <Image
                                                 Height="48"
-                                                MaxWidth="48"
                                                 Margin="5"
+                                                MaxWidth="48"
                                                 Source="{Binding Image}"
                                                 Stretch="UniformToFill" />
                                             <TextBlock
                                                 Margin="5,0,0,0"
-                                                VerticalAlignment="Center"
                                                 Text="{Binding Name}"
-                                                TextAlignment="Center" />
+                                                TextAlignment="Center"
+                                                VerticalAlignment="Center" />
                                             <TextBlock
                                                 Margin="0,0,25,0"
-                                                VerticalAlignment="Center"
                                                 Text="{Binding Extension}"
-                                                TextAlignment="Center" />
+                                                TextAlignment="Center"
+                                                VerticalAlignment="Center" />
                                         </StackPanel>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
@@ -60,17 +60,17 @@
                                     <DataTemplate>
                                         <TextBox
                                             Margin="5,0,25,0"
-                                            VerticalAlignment="Center"
-                                            Text="{Binding Name, Mode=TwoWay}" />
+                                            Text="{Binding Name, Mode=TwoWay}"
+                                            VerticalAlignment="Center" />
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </DataGridTemplateColumn>
                             <!--  Size  -->
                             <DataGridTextColumn
-                                Width="Auto"
                                 Binding="{Binding FormatedSize}"
                                 Header="{localization:Translate instance.edit.table.size}"
-                                IsReadOnly="True" />
+                                IsReadOnly="True"
+                                Width="Auto" />
                         </DataGrid.Columns>
                         <DataGrid.ContextMenu>
                             <ContextMenu>
@@ -102,4 +102,3 @@
         </Grid>
     </Border>
 </UserControl>
-

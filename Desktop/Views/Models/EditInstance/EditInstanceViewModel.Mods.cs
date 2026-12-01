@@ -107,12 +107,14 @@ public partial class EditInstanceViewModelMods : LauncherObservableObject
     /// <summary>
     ///     Gets or sets the selected mod.
     /// </summary>
-    [ObservableProperty] public partial ResourceBaseModel? SelectedMod { get; set; }
+    [ObservableProperty]
+    public partial ResourceBaseModel? SelectedMod { get; set; }
 
     /// <summary>
     ///     Gets or sets the text used to filter the mods.
     /// </summary>
-    [ObservableProperty] public partial string? SearchQuery { get; set; } = string.Empty;
+    [ObservableProperty]
+    public partial string? SearchQuery { get; set; } = string.Empty;
 
     /// <summary>
     ///     Raised after the mod list changes, with the resource type that changed.
