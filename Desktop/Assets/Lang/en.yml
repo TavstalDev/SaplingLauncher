@@ -125,6 +125,7 @@
   "select":
     "directory": "Select a directory..."
     "file": "Select a file..."
+    "files": "Select files..."
     # [renamed from "common.select"]
     "label": "Select"
   "ok": "OK"
@@ -170,6 +171,9 @@
     "file": "Select a File"
   "dialog":
     "rename": "Rename Dialog"
+  "move":
+    "up": "Move Up"
+    "down": "Move Down"
 
 # ---------------------------------------------------------------------
 # Region: Instance
@@ -369,6 +373,7 @@
     "joinServer": "Join"
     "tab":
       "logs": "Logs"
+      "jar-mods": "Jar Mods"
       "mods": "Mods"
       "resourcePacks": "Resource Packs"
       "shaderPacks": "Shader Packs"
@@ -383,6 +388,7 @@
       "window": "WINDOW"
       "console": "CONSOLE"
       "performance": "PERFORMANCE"
+      "jar-mods": "JAR MODS"
       "mods": "MODS"
       "resourcePacks": "RESOURCE PACKS"
       "shaderPacks": "SHADER PACKS"
