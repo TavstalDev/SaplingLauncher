@@ -32,6 +32,17 @@
         <GarbageCollectionAdaptationMode>1</GarbageCollectionAdaptationMode>
     </PropertyGroup>
 
+    <Target Name="SetDebugGitVersion" BeforeTargets="GetAssemblyVersion;GenerateAssemblyInfo" Condition="'$(Configuration)' == 'Debug'">
+        <Exec Command="git rev-parse --short HEAD" IgnoreExitCode="true">
+            <Output TaskParameter="ConsoleOutput" PropertyName="GitShortHash" />
+        </Exec>
+
+        <PropertyGroup Condition="'$(GitShortHash)' != ''">
+            <Version>2.0.0-$(GitShortHash)</Version>
+            <InformationalVersion>2.0.0-$(GitShortHash)</InformationalVersion>
+        </PropertyGroup>
+    </Target>
+
     <ItemGroup>
         <RuntimeHostConfigurationOption Include="System.GC.ConserveMemory" Value="7"/>
         <RuntimeHostConfigurationOption Include="System.GC.RetainVM" Value="false"/>

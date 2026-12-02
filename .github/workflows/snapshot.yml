@@ -1,0 +1,201 @@
+# GitHub Actions workflow for building and releasing
+name: Build and Release
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - 'snapshot'
+
+permissions:
+  contents: write
+  id-token: write
+
+env:
+  PROJECT_NAME: SaplingLauncher
+  SLN_NAME: SaplingLauncher.sln
+  CSPROJ_PATH: ./Desktop/Desktop.csproj
+  TEST_PROJECT: ./Tests/Tests.csproj
+  DOTNET_VERSION: 10.0.x
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.extract_version.outputs.version }}
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Restore Dependencies
+        run: dotnet restore ${{ env.SLN_NAME }}
+
+      - name: Build Solution
+        run: dotnet build ${{ env.SLN_NAME }} --configuration Debug --no-restore
+
+      - name: Run Tests
+        run: dotnet run --project ${{ env.TEST_PROJECT }} --configuration Debug
+
+      - name: Extract Version
+        id: extract_version
+        run: |
+          BASE_VERSION=$(grep -oE '<Version>[^<]+' "${{ env.CSPROJ_PATH }}" | head -1 | sed 's/<Version>//')
+          if [ -z "$BASE_VERSION" ]; then
+            BASE_VERSION=$(grep -oE '<FileVersion>[^<]+' "${{ env.CSPROJ_PATH }}" | head -1 | sed 's/<FileVersion>//')
+          fi
+          BASE_VERSION=${BASE_VERSION:-1.0.0}
+
+          SHORT_SHA=$(git rev-parse --short HEAD 2>/dev/null || true)
+          if [ -n "$SHORT_SHA" ]; then
+            VERSION="${BASE_VERSION}-${SHORT_SHA}"
+          else
+            VERSION="$BASE_VERSION"
+          fi
+
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: test
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            rid: win-x64
+            exe: SaplingLauncher.exe
+            artifact: windows
+          - os: ubuntu-latest
+            rid: linux-x64
+            exe: SaplingLauncher
+            artifact: linux
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    env:
+      VERSION: ${{ needs.test.outputs.version }}
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Publish (self-contained, single file)
+        run: |
+          dotnet publish ${{ env.CSPROJ_PATH }} \
+            --configuration Debug \
+            --runtime ${{ matrix.rid }} \
+            --self-contained true \
+            -p:PublishSingleFile=true \
+            -p:IncludeNativeLibrariesForSelfExtract=true \
+            -p:Version=$VERSION \
+            --output ./publish/${{ matrix.rid }}
+
+      - name: Install Velopack CLI
+        run: dotnet tool install -g vpk
+
+      - name: Download previous release (for delta packages)
+        run: |
+          vpk download github \
+            --repoUrl "https://github.com/${{ github.repository }}" \
+            --token "${{ secrets.GITHUB_TOKEN }}" \
+            --outputDir ./releases || echo "No previous release found, skipping deltas"
+
+      - name: Pack with Velopack
+        run: |
+          vpk pack \
+            --packId ${{ env.PROJECT_NAME }} \
+            --packVersion $VERSION \
+            --packDir ./publish/${{ matrix.rid }} \
+            --mainExe ${{ matrix.exe }} \
+            --outputDir ./releases
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: release-${{ matrix.artifact }}
+          path: ./releases/*
+          if-no-files-found: error
+
+  release:
+    needs: [test, build]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+
+      - name: Download all build artifacts
+        uses: actions/download-artifact@v8
+        with:
+          pattern: release-*
+          path: ./artifacts
+          merge-multiple: true
+
+      - name: Determine changelog range
+        id: range
+        run: |
+          PREV_TAG=$(git describe --tags --abbrev=0 2>/dev/null || true)
+          if [ -z "$PREV_TAG" ]; then
+            # No tags yet: start from the first commit
+            PREV_TAG=$(git rev-list --max-parents=0 HEAD | tail -n 1)
+          fi
+          echo "from=$PREV_TAG" >> "$GITHUB_OUTPUT"
+
+      - name: Generate Changelog
+        id: changelog
+        uses: mikepenz/release-changelog-builder-action@v6
+        continue-on-error: true
+        with:
+          mode: COMMIT
+          fromTag: ${{ steps.range.outputs.from }}
+          toTag: ${{ github.sha }}
+          configurationJson: |
+            {
+              "template": "#{{CHANGELOG}}\n\n## Other\n\n#{{UNCATEGORIZED}}",
+              "commit_template": "- #{{TITLE}}",
+              "categories": [
+                { "title": "## Features", "rules": [{ "pattern": "^feat(\\(.+\\))?!?:.*", "on_property": "title" }] },
+                { "title": "## Bug Fixes", "rules": [{ "pattern": "^fix(\\(.+\\))?!?:.*", "on_property": "title" }] },
+                { "title": "## Performance", "rules": [{ "pattern": "^perf(\\(.+\\))?!?:.*", "on_property": "title" }] },
+                { "title": "## Refactoring", "rules": [{ "pattern": "^refactor(\\(.+\\))?!?:.*", "on_property": "title" }] },
+                { "title": "## Documentation", "rules": [{ "pattern": "^docs(\\(.+\\))?!?:.*", "on_property": "title" }] },
+                { "title": "## Style", "rules": [{ "pattern": "^style(\\(.+\\))?!?:.*", "on_property": "title" }] },
+                { "title": "## Tests", "rules": [{ "pattern": "^test(\\(.+\\))?!?:.*", "on_property": "title" }] },
+                { "title": "## Build System", "rules": [{ "pattern": "^build(\\(.+\\))?!?:.*", "on_property": "title" }] },
+                { "title": "## CI", "rules": [{ "pattern": "^ci(\\(.+\\))?!?:.*", "on_property": "title" }] },
+                { "title": "## Chores", "rules": [{ "pattern": "^chore(\\(.+\\))?!?:.*", "on_property": "title" }] },
+                { "title": "## Reverts", "rules": [{ "pattern": "^revert(\\(.+\\))?!?:.*", "on_property": "title" }] },
+                { "title": "## Merges", "rules": [{ "pattern": "^Merge(\\(.+\\))?!?:.*", "on_property": "title" }] }
+              ]
+            }
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Create GitHub Release and Upload Assets
+        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3
+        with:
+          tag_name: v${{ needs.test.outputs.version }}
+          name: Build ${{ needs.test.outputs.version }}
+          draft: false
+          prerelease: false
+          body: |
+            ## 📜 Changelog
+            Changes pushed to `${{ github.ref_name }}`
+
+            > WARNING: Development build, might be unstable.
+
+            ${{ steps.changelog.outputs.changelog || 'No changelog available.' }}
+          files: |
+            ./artifacts/*
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
