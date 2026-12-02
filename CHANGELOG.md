@@ -25,6 +25,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   an improved instance creation flow.
 - **Instance management**: Instance import/export, an instance version selector dialog, an instance menu, and dedicated
   pages for Mods, ShaderPacks, Servers, ResourcePacks, Logs and Worlds.
+- **Jar mods**: A new "Jar Mods" tab in the instance editor with search, enable/disable, add, remove, move up/down and
+  open-folder actions. Jar mod state is saved in the instance `jar-mods/config.json` file, and English labels were added
+  for the tab and file selection.
 - **Custom window chrome**: `CustomTitleBar` and `WindowResizer` controls with theme styles.
 - **Markdown rendering**: `MarkdownViewer` (MarkView.Avalonia) replaces `HtmlLabel` for patch notes, modpack
   descriptions and resource details.
@@ -32,6 +35,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   and a new English locale.
 - **Ahead-of-time compilation**: `System.Text.Json` source-generated contexts, trimming annotations and AOT publish
   configuration.
+- **JSON serialization**: Registered `List<string>` and `Dictionary<string, bool>` in the common source-generated JSON
+  context.
 - **Caching**: Memory cache expiration, bitmap entry tracking and a centralized `IBitmapService` with configurable
   decode widths.
 - **Downloads**: Parallel file downloads with SHA1 integrity verification, byte/task progress reporting and
@@ -42,6 +47,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   custom asynchronous logger with exception details.
 - **Project infrastructure**: Build/test and release workflows, Dependabot configuration with labels, a label-sync
   workflow, and this changelog (added to the solution as a solution item).
+- **Snapshot builds**: A GitHub Actions workflow that builds Windows and Linux snapshot packages with Velopack and
+  publishes them as releases with generated release notes.
 - **Tests**: An NUnit test project (`Tests/Tests.csproj`) with coverlet and the NUnit adapter, registered in the
   solution.
 - **Portable detection**: `IUpdateService.IsPortable()` reports whether the launcher is installed, used to choose
@@ -51,6 +58,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Upgraded the target framework to **.NET 10** and Avalonia to the 12.x release line, along with related packages
   (ReactiveUI.Avalonia, MarkView, BeaconSDK, Velopack, Microsoft.Extensions.* 11.0 and others).
+- Updated BeaconSDK to 0.1.4 and refreshed the GitHub Actions used by the workflows.
+- Debug builds now use a version string that includes the short Git commit hash.
 - Split `MainWindow` into multiple pages and reorganized the main view into page containers; `PlayPage` now uses
   `ItemsRepeater` and a uniform grid layout.
 - Replaced `WrapPanel` button layouts with `Grid` for improved responsiveness, and applied updated button-wrapper,
@@ -102,6 +111,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Screenshot loading/disposal by using `FileInfo` for file sizes and the bitmap service for images.
 - Log path usage, Maven coordinate URL parsing, and escaped format strings in localized messages.
 - Design-time initialization warnings and nullability issues across models and view models.
+- Portable builds now use the Velopack portable flag instead of the installed state when update checks are performed.
 
 ### Security
 
