@@ -10,6 +10,7 @@ using System.Threading.Tasks;
 using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Tavstal.BeaconSDK.Enums;
+using Tavstal.BeaconSDK.Helpers.Serialization;
 using Tavstal.BeaconSDK.Instances;
 using Tavstal.BeaconSDK.Models;
 using Tavstal.BeaconSDK.Models.Config;
@@ -21,6 +22,7 @@ using Tavstal.SaplingLauncher.Desktop.Constants;
 using Tavstal.SaplingLauncher.Desktop.Models.DTOs;
 using Tavstal.SaplingLauncher.Desktop.Models.DTOs.InstanceConfig;
 using Tavstal.SaplingLauncher.Desktop.Models.Enums;
+using Tavstal.SaplingLauncher.Desktop.Serialization;
 using Tavstal.SaplingLauncher.Desktop.Services;
 using Tavstal.SaplingLauncher.Desktop.Services.Localization;
 using Tavstal.SaplingLauncher.Desktop.Services.Presentation.Abstractions;
@@ -314,6 +316,26 @@ public partial class InstanceModel : ObservableObject, ILauncherProgress, IDispo
                 throw new InvalidOperationException(
                     $"Minecraft version {gameDetails.MinecraftVersion} not found in manifest.");
 
+            var jarModsConfig = Path.Combine(gameDetails.CustomGameDirectory!, "jar-mods", "config.json");
+            List<string> jarMods = [];
+            if (File.Exists(jarModsConfig))
+            {
+                var jmc = await JsonHelper.ReadJsonFileAsync(jarModsConfig, CommonJsonContext.Default.DictionaryStringBoolean, cts) ?? [];
+                foreach (var entry in jmc)
+                {
+                    if (!entry.Value)
+                        continue;
+
+                    if (!File.Exists(entry.Key))
+                        continue;
+
+                    if (!(entry.Key.EndsWith(".jar") || entry.Key.EndsWith(".zip")))
+                        continue;
+
+                    jarMods.Add(entry.Key);
+                }
+            }
+
             var configuration = new InstanceConfiguration
             {
                 Version = minecraftVersion,
@@ -323,7 +345,8 @@ public partial class InstanceModel : ObservableObject, ILauncherProgress, IDispo
                     nativeLibraries),
                 Launcher = launcherDetails,
                 Client = clientDetails,
-                Resolution = resolution
+                Resolution = resolution,
+                JarMods = jarMods
             };
 
             gameInstance = Kind switch
