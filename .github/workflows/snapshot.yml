@@ -26,6 +26,8 @@ jobs:
     steps:
       - name: Checkout Code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
 
       - name: Setup .NET SDK
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73
@@ -50,12 +52,7 @@ jobs:
           fi
           BASE_VERSION=${BASE_VERSION:-1.0.0}
 
-          SHORT_SHA=$(git rev-parse --short HEAD 2>/dev/null || true)
-          if [ -n "$SHORT_SHA" ]; then
-            VERSION="${BASE_VERSION}-${SHORT_SHA}"
-          else
-            VERSION="$BASE_VERSION"
-          fi
+          VERSION="${BASE_VERSION}-snapshot.${{ github.run_number }}"
 
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
