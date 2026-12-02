@@ -1,4 +1,3 @@
-using System;
 using System.IO;
 using Tavstal.BeaconSDK.Models.Accounts;
 using Tavstal.BeaconSDK.Services.Abstractions;

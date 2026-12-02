@@ -10,38 +10,40 @@ public enum EEditInstanceTab
     /// </summary>
     Logs = 0,
 
+    JarMods = 1,
+
     /// <summary>
     ///     The "Mods" tab: lists installed mods and allows enabling/disabling, adding or removing mods.
     /// </summary>
-    Mods = 1,
+    Mods = 2,
 
     /// <summary>
     ///     The "Resource Packs" tab: lists available resource packs (textures, lang files, etc.) for the instance.
     /// </summary>
-    ResourcePacks = 2,
+    ResourcePacks = 3,
 
     /// <summary>
     ///     The "Shader Packs" tab: lists shader packs available to the instance and provides download/install controls.
     /// </summary>
-    ShaderPacks = 3,
+    ShaderPacks = 4,
 
     /// <summary>
     ///     The "Worlds" tab: shows saved worlds for the instance and provides actions such as open, delete or export.
     /// </summary>
-    Worlds = 4,
+    Worlds = 5,
 
     /// <summary>
     ///     The "Servers" tab: lists configured multiplayer servers for quick join or management.
     /// </summary>
-    Servers = 5,
+    Servers = 6,
 
     /// <summary>
     ///     The "Screenshots" tab: displays screenshots saved by the instance with options to view or remove.
     /// </summary>
-    Screenshots = 6,
+    Screenshots = 7,
 
     /// <summary>
     ///     The "Settings" tab: instance-specific settings such as JVM args, memory, window options, and launch options.
     /// </summary>
-    Settings = 7
+    Settings = 8
 }

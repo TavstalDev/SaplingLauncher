@@ -9,7 +9,6 @@ using ReactiveUI.Primitives;
 using Tavstal.SaplingLauncher.Desktop.Models.Avalonia;
 using Tavstal.SaplingLauncher.Desktop.Models.Enums;
 using Tavstal.SaplingLauncher.Desktop.Services.Presentation.Abstractions;
-using Button = Avalonia.Controls.Button;
 using MainViewModel = Tavstal.SaplingLauncher.Desktop.Views.Models.MainViewModel;
 
 namespace Tavstal.SaplingLauncher.Desktop.Views;

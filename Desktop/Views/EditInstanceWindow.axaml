@@ -70,7 +70,7 @@
                                 <ScrollViewer>
                                     <Grid
                                         Margin="25,0,15,0"
-                                        RowDefinitions="Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto"
+                                        RowDefinitions="Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto"
                                         RowSpacing="0">
                                         <Button
                                             Classes="SettingsTabBtn SettingsTabBtnActive"
@@ -83,8 +83,18 @@
                                         <Button
                                             Classes="SettingsTabBtn"
                                             Command="{Binding SwitchTabCommand}"
-                                            CommandParameter="{x:Static enums:EEditInstanceTab.Mods}"
+                                            CommandParameter="{x:Static enums:EEditInstanceTab.JarMods}"
                                             Grid.Row="1"
+                                            HorizontalAlignment="Stretch"
+                                            IsVisible="{Binding IsVanilla}"
+                                            Name="JarModsTabBtn">
+                                            <TextBlock Text="{localization:Translate instance.edit.tab.jar-mods}" />
+                                        </Button>
+                                        <Button
+                                            Classes="SettingsTabBtn"
+                                            Command="{Binding SwitchTabCommand}"
+                                            CommandParameter="{x:Static enums:EEditInstanceTab.Mods}"
+                                            Grid.Row="2"
                                             HorizontalAlignment="Stretch"
                                             IsVisible="{Binding !IsVanilla}"
                                             Name="ModsTabBtn">
@@ -94,7 +104,7 @@
                                             Classes="SettingsTabBtn"
                                             Command="{Binding SwitchTabCommand}"
                                             CommandParameter="{x:Static enums:EEditInstanceTab.ResourcePacks}"
-                                            Grid.Row="2"
+                                            Grid.Row="3"
                                             HorizontalAlignment="Stretch"
                                             Name="ResourcePacksTabBtn">
                                             <TextBlock Text="{localization:Translate instance.edit.tab.resourcePacks}" />
@@ -103,7 +113,7 @@
                                             Classes="SettingsTabBtn"
                                             Command="{Binding SwitchTabCommand}"
                                             CommandParameter="{x:Static enums:EEditInstanceTab.ShaderPacks}"
-                                            Grid.Row="3"
+                                            Grid.Row="4"
                                             HorizontalAlignment="Stretch"
                                             IsVisible="{Binding !IsVanilla}"
                                             Name="ShaderPacksTabBtn">
@@ -113,7 +123,7 @@
                                             Classes="SettingsTabBtn"
                                             Command="{Binding SwitchTabCommand}"
                                             CommandParameter="{x:Static enums:EEditInstanceTab.Worlds}"
-                                            Grid.Row="4"
+                                            Grid.Row="5"
                                             HorizontalAlignment="Stretch"
                                             Name="WorldsTabBtn">
                                             <TextBlock Text="{localization:Translate instance.edit.tab.worlds}" />
@@ -122,7 +132,7 @@
                                             Classes="SettingsTabBtn"
                                             Command="{Binding SwitchTabCommand}"
                                             CommandParameter="{x:Static enums:EEditInstanceTab.Servers}"
-                                            Grid.Row="5"
+                                            Grid.Row="6"
                                             HorizontalAlignment="Stretch"
                                             Name="ServersTabBtn">
                                             <TextBlock Text="{localization:Translate instance.edit.tab.servers}" />
@@ -131,7 +141,7 @@
                                             Classes="SettingsTabBtn"
                                             Command="{Binding SwitchTabCommand}"
                                             CommandParameter="{x:Static enums:EEditInstanceTab.Screenshots}"
-                                            Grid.Row="6"
+                                            Grid.Row="7"
                                             HorizontalAlignment="Stretch"
                                             Name="ScreenshotsTabBtn">
                                             <TextBlock Text="{localization:Translate instance.edit.tab.screenshots}" />
@@ -140,7 +150,7 @@
                                             Classes="SettingsTabBtn"
                                             Command="{Binding SwitchTabCommand}"
                                             CommandParameter="{x:Static enums:EEditInstanceTab.Settings}"
-                                            Grid.Row="7"
+                                            Grid.Row="8"
                                             HorizontalAlignment="Stretch"
                                             Name="SettingsTabBtn">
                                             <TextBlock Text="{localization:Translate instance.edit.tab.settings}" />
@@ -163,6 +173,9 @@
 
                                     <!--  Logs  -->
                                     <pages:LogsPage />
+
+                                    <!--  Jar Mods  -->
+                                    <pages:JarModsPage />
 
                                     <!--  Mods  -->
                                     <pages:ModsPage />

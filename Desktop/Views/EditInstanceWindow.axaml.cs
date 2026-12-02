@@ -109,6 +109,7 @@ public partial class EditInstanceWindow : LauncherWindow<EditInstanceViewModel>
         _selectedInstanceTab = tab switch
         {
             EEditInstanceTab.Logs => LogsTabBtn,
+            EEditInstanceTab.JarMods => JarModsTabBtn,
             EEditInstanceTab.Mods => ModsTabBtn,
             EEditInstanceTab.ResourcePacks => ResourcePacksTabBtn,
             EEditInstanceTab.ShaderPacks => ShaderPacksTabBtn,

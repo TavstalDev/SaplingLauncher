@@ -67,6 +67,7 @@ public partial class EditInstanceViewModel : LauncherObservableObject
     /// </summary>
     public EditInstanceViewModel()
     {
+        JarMods = new EditInstanceViewModelJarMods();
         Mods = new EditInstanceViewModelMods();
         ResourcePacks = new EditInstanceViewModelResourcePacks();
         Screenshots = new EditInstanceViewModelScreenshots();
@@ -108,6 +109,8 @@ public partial class EditInstanceViewModel : LauncherObservableObject
         Mods = new EditInstanceViewModelMods(instance, () => GameDirectory, launcherStore, bitmapService,
             dialogService);
         Mods.OnResourcesUpdated += OnResourcesUpdated;
+        JarMods = new  EditInstanceViewModelJarMods(instance, () => GameDirectory, translationService,
+            filePickerService);
         ResourcePacks = new EditInstanceViewModelResourcePacks(instance, () => GameDirectory,
             launcherStore, bitmapService, dialogService);
         ResourcePacks.OnResourcesUpdated += OnResourcesUpdated;
@@ -129,6 +132,11 @@ public partial class EditInstanceViewModel : LauncherObservableObject
                 _logger.LogError(t.Exception, "Error initializing EditInstanceViewModel");
         });
     }
+
+    /// <summary>
+    ///     Manages the jar mods of the instance.
+    /// </summary>
+    public EditInstanceViewModelJarMods JarMods { get; }
 
     /// <summary>
     ///     Manages the mods of the instance.
@@ -200,6 +208,7 @@ public partial class EditInstanceViewModel : LauncherObservableObject
         InstanceName = string.Empty;
         GameDirectory = null;
         Logs.Clear();
+        JarMods.Dispose();
         Mods.Dispose();
         ShaderPacks.Dispose();
         ResourcePacks.Dispose();
@@ -252,6 +261,7 @@ public partial class EditInstanceViewModel : LauncherObservableObject
 
         // TODO: Performance issue - initializing all tabs together can make the edit window open slowly.
         await Task.WhenAll(
+            JarMods.InitAsync(cancellationToken),
             Mods.InitAsync(cancellationToken),
             ResourcePacks.InitAsync(cancellationToken),
             Screenshots.InitAsync(cancellationToken),
