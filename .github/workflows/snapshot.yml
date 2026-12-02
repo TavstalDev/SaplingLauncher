@@ -68,10 +68,12 @@ jobs:
           - os: windows-latest
             rid: win-x64
             exe: SaplingLauncher.exe
+            icon: ./Desktop/Assets/Images/Logos/favicon.ico
             artifact: windows
           - os: ubuntu-latest
             rid: linux-x64
             exe: SaplingLauncher
+            icon: ./Desktop/Assets/Images/Logos/logo.png
             artifact: linux
     runs-on: ${{ matrix.os }}
     defaults:
@@ -114,6 +116,7 @@ jobs:
           vpk pack \
             --packId ${{ env.PROJECT_NAME }} \
             --packVersion $VERSION \
+            --icon ${{ matrix.icon }} \
             --packDir ./publish/${{ matrix.rid }} \
             --mainExe ${{ matrix.exe }} \
             --outputDir ./releases
