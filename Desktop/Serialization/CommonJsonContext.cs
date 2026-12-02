@@ -11,6 +11,8 @@ namespace Tavstal.SaplingLauncher.Desktop.Serialization;
 /// <summary>
 ///     Source generation context for JSON serialization/deserialization of common models.
 /// </summary>
+[JsonSerializable(typeof(List<string>))]
+[JsonSerializable(typeof(Dictionary<string, bool>))]
 [JsonSerializable(typeof(KeysData))]
 [JsonSerializable(typeof(CoreConfig))]
 [JsonSerializable(typeof(AccountData))]
