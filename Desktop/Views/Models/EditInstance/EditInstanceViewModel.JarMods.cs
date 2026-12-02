@@ -29,6 +29,9 @@ using Tavstal.SaplingLauncher.Desktop.Services.Storage;
 
 namespace Tavstal.SaplingLauncher.Desktop.Views.Models.EditInstance;
 
+/// <summary>
+///     Handles the jar mods tab of the instance editor.
+/// </summary>
 public partial class EditInstanceViewModelJarMods : LauncherObservableObject
 {
     private readonly IFilePickerService _filePickerService = null!;
@@ -39,6 +42,9 @@ public partial class EditInstanceViewModelJarMods : LauncherObservableObject
 
     private readonly SourceCache<ResourceBaseModel, string> _modsCache = new(x => x.Name);
 
+    /// <summary>
+    ///     Creates the view-model and sets up the jar mod filter.
+    /// </summary>
     [RequiresUnreferencedCode(
         "Trimming may break this functionality if not configured to preserve the necessary members.")]
     public EditInstanceViewModelJarMods()
@@ -71,6 +77,13 @@ public partial class EditInstanceViewModelJarMods : LauncherObservableObject
         FilteredMods = mods;
     }
 
+    /// <summary>
+    ///     Creates the view-model for one instance.
+    /// </summary>
+    /// <param name="instance">The instance being edited.</param>
+    /// <param name="getGameDirectory">Returns the game directory of the instance.</param>
+    /// <param name="translationService">The service used to translate text.</param>
+    /// <param name="filePickerService">The service used to choose mod files.</param>
     [RequiresUnreferencedCode(
         "Trimming may break this functionality if not configured to preserve the necessary members.")]
     public EditInstanceViewModelJarMods(InstanceModel instance, Func<string?> getGameDirectory, ITranslationService translationService,
@@ -83,14 +96,27 @@ public partial class EditInstanceViewModelJarMods : LauncherObservableObject
         _filePickerService = filePickerService;
     }
 
+    /// <summary>
+    ///     Gets the jar mods that match the current search text.
+    /// </summary>
     public ReadOnlyObservableCollection<ResourceBaseModel> FilteredMods { get; private set; }
 
+    /// <summary>
+    ///     Gets or sets the selected jar mod.
+    /// </summary>
     [ObservableProperty]
     public partial ResourceBaseModel? SelectedMod { get; set; }
 
+    /// <summary>
+    ///     Gets or sets the text used to filter the jar mods.
+    /// </summary>
     [ObservableProperty]
     public partial string? SearchQuery { get; set; } = string.Empty;
 
+    /// <summary>
+    ///     Clears the jar mod cache.
+    /// </summary>
+    /// <param name="disposing">True when the object is disposed by code.</param>
     protected override void Dispose(bool disposing)
     {
         base.Dispose(disposing);
@@ -99,6 +125,11 @@ public partial class EditInstanceViewModelJarMods : LauncherObservableObject
         SelectedMod = null;
     }
 
+    /// <summary>
+    ///     Loads the jar mods of the instance.
+    /// </summary>
+    /// <param name="cancellationToken">The token used to cancel the operation.</param>
+    /// <returns>A task that completes when the jar mods are loaded.</returns>
     public async Task InitAsync(CancellationToken cancellationToken = default)
     {
         if (_instance.IsModded)

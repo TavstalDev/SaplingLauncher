@@ -10,6 +10,9 @@ public enum EEditInstanceTab
     /// </summary>
     Logs = 0,
 
+    /// <summary>
+    ///     The "Jar Mods" tab: lists jar mods used by the instance.
+    /// </summary>
     JarMods = 1,
 
     /// <summary>

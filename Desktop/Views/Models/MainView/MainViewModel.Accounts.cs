@@ -157,6 +157,9 @@ public partial class MainViewModelAccounts : LauncherObservableObject
             ? "Guest"
             : _translationService.Translate("main.sidebar.accounts.guest");
 
+    /// <summary>
+    ///     Gets the avatar of the selected account, or a fallback image.
+    /// </summary>
     public BitmapEntry AccountAvatar => SelectedAccount?.Avatar.Value != null ? SelectedAccount.Avatar : field;
 
     /// <summary>
