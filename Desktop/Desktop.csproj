@@ -44,7 +44,7 @@
         <PackageReference Include="Avalonia.Desktop" Version="12.2.0"/>
         <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.0"/>
         <PackageReference Include="Avalonia.Fonts.Inter" Version="12.2.0"/>
-        <PackageReference Include="BeaconSDK" Version="0.1.3"/>
+        <PackageReference Include="BeaconSDK" Version="0.1.4" />
         <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2"/>
         <PackageReference Include="DiscordRichPresence" Version="1.6.1.70"/>
         <PackageReference Include="DynamicData" Version="9.5.0"/>
@@ -123,6 +123,10 @@
         <Compile Update="Views\Dialogs\InstanceVersionSelectorWindow.axaml.cs">
             <DependentUpon>InstanceVersionSelectorWindow.axaml</DependentUpon>
             <SubType>Code</SubType>
+        </Compile>
+        <Compile Update="Views\Pages\EditInstance\JarModsPage.axaml.cs">
+          <DependentUpon>JarModsPage.axaml</DependentUpon>
+          <SubType>Code</SubType>
         </Compile>
     </ItemGroup>
 
