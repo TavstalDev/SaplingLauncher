@@ -31,7 +31,7 @@ public class UpdateService : IUpdateService
     {
         try
         {
-            return _updateManager.IsPortable;
+            return !_updateManager.IsInstalled;
         }
         catch (Exception ex)
         {
