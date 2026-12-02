@@ -55,7 +55,10 @@ public partial class MainViewModelAccounts : LauncherObservableObject
     public MainViewModelAccounts()
     {
         if (!Design.IsDesignMode)
+        {
+            AccountAvatar ??= null!; // Does not execute ever, but fixes a warning CS9264 without pragma
             return;
+        }
         AccountAvatar =
             ImageHelper.LoadDesignTime("avares://SaplingLauncher/Assets/Images/Placeholders/steve_head.png");
     }
