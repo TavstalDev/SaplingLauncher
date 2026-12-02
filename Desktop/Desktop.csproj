@@ -14,6 +14,7 @@
         <FileVersion>2.0.0</FileVersion>
         <Version>2.0.0</Version>
 
+        <Configurations>Debug;Release;Snapshot</Configurations>
         <TargetFramework>net10.0</TargetFramework>
         <RootNamespace>Tavstal.SaplingLauncher.Desktop</RootNamespace>
         <OutputType>WinExe</OutputType>
@@ -32,7 +33,13 @@
         <GarbageCollectionAdaptationMode>1</GarbageCollectionAdaptationMode>
     </PropertyGroup>
 
-    <Target Name="SetDebugGitVersion" BeforeTargets="GetAssemblyVersion;GenerateAssemblyInfo" Condition="'$(Configuration)' == 'Debug'">
+    <PropertyGroup Condition="'$(Configuration)' == 'Snapshot'">
+        <Optimize>true</Optimize>
+        <DebugType>portable</DebugType>
+        <DefineConstants>$(DefineConstants);SNAPSHOT</DefineConstants>
+    </PropertyGroup>
+
+    <Target Name="SetDebugGitVersion" BeforeTargets="GetAssemblyVersion;GenerateAssemblyInfo" Condition="'$(Configuration)' == 'Snapshot' or '$(Configuration)' == 'Debug'">
         <Exec Command="git rev-parse --short HEAD" IgnoreExitCode="true">
             <Output TaskParameter="ConsoleOutput" PropertyName="GitShortHash" />
         </Exec>
