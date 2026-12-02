@@ -79,7 +79,7 @@ public partial class MainViewModel : LauncherObservableObject
         Config = new MainViewModelConfig(_launcherStore, eventService, filePickerService, dialogService,
             translationService);
         Instances = new MainViewModelInstances(_launcherStore, translationService, eventService,
-            instanceModelFactory, filePickerService, dialogService);
+            instanceModelFactory, dialogService);
 
         Initialization = InitAsync();
         Initialization.ContinueWith(task =>

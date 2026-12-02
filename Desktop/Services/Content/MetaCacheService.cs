@@ -139,7 +139,7 @@ public class MetaCacheService : IMetaCacheService, IHostedService
                 new MetaCache
                 {
                     Id = imageUrl,
-                    Type = EMetaCacheType.IMAGE,
+                    Type = EMetaCacheType.Image,
                     Path = cachedFilePath,
                     ValidUntil = DateTime.UtcNow.Add(_projectCacheDuration)
                 });
@@ -195,7 +195,7 @@ public class MetaCacheService : IMetaCacheService, IHostedService
             {
                 if (cached.IsValid())
                     return await ReadCachedFileAsync<Project>(cached.Path, ModrinthJsonContext.Default.Project,
-                        GetCacheOptions(EMetaCacheType.PROJECT));
+                        GetCacheOptions(EMetaCacheType.Project));
                 _cache.TryRemove(hash, out _);
             }
 
@@ -215,7 +215,7 @@ public class MetaCacheService : IMetaCacheService, IHostedService
                     new MetaCache
                     {
                         Id = hash,
-                        Type = EMetaCacheType.PROJECT,
+                        Type = EMetaCacheType.Project,
                         Path = cachedFilePath,
                         ValidUntil = DateTime.UtcNow.Add(_projectCacheDuration)
                     });
@@ -251,7 +251,7 @@ public class MetaCacheService : IMetaCacheService, IHostedService
                     if (cached.IsValid())
                     {
                         var cache = await ReadCachedFileAsync<Project>(cached.Path,
-                            ModrinthJsonContext.Default.Project, GetCacheOptions(EMetaCacheType.PROJECT));
+                            ModrinthJsonContext.Default.Project, GetCacheOptions(EMetaCacheType.Project));
                         if (cache != null)
                         {
                             projects.Add(cache);
@@ -289,7 +289,7 @@ public class MetaCacheService : IMetaCacheService, IHostedService
                         new MetaCache
                         {
                             Id = hash,
-                            Type = EMetaCacheType.PROJECT,
+                            Type = EMetaCacheType.Project,
                             Path = cachedFilePath,
                             ValidUntil = DateTime.UtcNow.Add(_projectCacheDuration)
                         });
@@ -330,7 +330,7 @@ public class MetaCacheService : IMetaCacheService, IHostedService
                     if (cached.IsValid())
                     {
                         var cache = await ReadCachedFileAsync<Version>(cached.Path,
-                            ModrinthJsonContext.Default.Version, GetCacheOptions(EMetaCacheType.VERSION));
+                            ModrinthJsonContext.Default.Version, GetCacheOptions(EMetaCacheType.Version));
                         if (cache != null)
                         {
                             versions.Add(cache);
@@ -368,7 +368,7 @@ public class MetaCacheService : IMetaCacheService, IHostedService
                         new MetaCache
                         {
                             Id = hash,
-                            Type = EMetaCacheType.VERSION,
+                            Type = EMetaCacheType.Version,
                             Path = cachedFilePath,
                             ValidUntil = DateTime.UtcNow.Add(_projectCacheDuration)
                         });
@@ -403,7 +403,7 @@ public class MetaCacheService : IMetaCacheService, IHostedService
                 if (cached.IsValid())
                 {
                     var cache = await ReadCachedFileAsync<Version>(cached.Path,
-                        ModrinthJsonContext.Default.Version, GetCacheOptions(EMetaCacheType.VERSION));
+                        ModrinthJsonContext.Default.Version, GetCacheOptions(EMetaCacheType.Version));
                     if (cache != null)
                         return cache;
                 }
@@ -428,7 +428,7 @@ public class MetaCacheService : IMetaCacheService, IHostedService
                     new MetaCache
                     {
                         Id = hash,
-                        Type = EMetaCacheType.VERSION,
+                        Type = EMetaCacheType.Version,
                         Path = cachedFilePath,
                         ValidUntil = DateTime.UtcNow.Add(_projectCacheDuration)
                     });
@@ -461,7 +461,7 @@ public class MetaCacheService : IMetaCacheService, IHostedService
             {
                 if (cached.IsValid())
                     return await ReadCachedFileAsync<SearchResponse>(cached.Path,
-                        ModrinthJsonContext.Default.SearchResponse, GetCacheOptions(EMetaCacheType.SEARCH_RESULT));
+                        ModrinthJsonContext.Default.SearchResponse, GetCacheOptions(EMetaCacheType.SearchResult));
                 _cache.TryRemove(hash, out _);
             }
 
@@ -489,7 +489,7 @@ public class MetaCacheService : IMetaCacheService, IHostedService
             {
                 if (cached.IsValid())
                     return await ReadCachedFileAsync<SearchResponse>(cached.Path,
-                        ModrinthJsonContext.Default.SearchResponse, GetCacheOptions(EMetaCacheType.SEARCH_RESULT));
+                        ModrinthJsonContext.Default.SearchResponse, GetCacheOptions(EMetaCacheType.SearchResult));
                 _cache.TryRemove(hash, out _);
             }
 
@@ -517,7 +517,7 @@ public class MetaCacheService : IMetaCacheService, IHostedService
             {
                 if (cached.IsValid())
                     return await ReadCachedFileAsync<SearchResponse>(cached.Path,
-                        ModrinthJsonContext.Default.SearchResponse, GetCacheOptions(EMetaCacheType.SEARCH_RESULT));
+                        ModrinthJsonContext.Default.SearchResponse, GetCacheOptions(EMetaCacheType.SearchResult));
                 _cache.TryRemove(hash, out _);
             }
 
@@ -545,7 +545,7 @@ public class MetaCacheService : IMetaCacheService, IHostedService
             {
                 if (cached.IsValid())
                     return await ReadCachedFileAsync<SearchResponse>(cached.Path,
-                        ModrinthJsonContext.Default.SearchResponse, GetCacheOptions(EMetaCacheType.SEARCH_RESULT));
+                        ModrinthJsonContext.Default.SearchResponse, GetCacheOptions(EMetaCacheType.SearchResult));
                 _cache.TryRemove(hash, out _);
             }
 
@@ -589,7 +589,7 @@ public class MetaCacheService : IMetaCacheService, IHostedService
             new MetaCache
             {
                 Id = hash,
-                Type = EMetaCacheType.SEARCH_RESULT,
+                Type = EMetaCacheType.SearchResult,
                 Path = cachedFilePath,
                 ValidUntil = DateTime.UtcNow.Add(_searchCacheDuration)
             });
@@ -696,25 +696,25 @@ public class MetaCacheService : IMetaCacheService, IHostedService
     {
         return type switch
         {
-            EMetaCacheType.IMAGE => new MemoryCacheEntryOptions()
+            EMetaCacheType.Image => new MemoryCacheEntryOptions()
             {
                 AbsoluteExpirationRelativeToNow = TimeSpan.FromHours(1),
                 SlidingExpiration = TimeSpan.FromMinutes(30),
                 Size = 1
             },
-            EMetaCacheType.SEARCH_RESULT => new MemoryCacheEntryOptions()
+            EMetaCacheType.SearchResult => new MemoryCacheEntryOptions()
             {
                 AbsoluteExpirationRelativeToNow = TimeSpan.FromHours(1),
                 SlidingExpiration = TimeSpan.FromMinutes(5),
                 Size = 1
             },
-            EMetaCacheType.PROJECT => new MemoryCacheEntryOptions()
+            EMetaCacheType.Project => new MemoryCacheEntryOptions()
             {
                 AbsoluteExpirationRelativeToNow = TimeSpan.FromHours(2),
                 SlidingExpiration = TimeSpan.FromMinutes(10),
                 Size = 3
             },
-            EMetaCacheType.VERSION => new MemoryCacheEntryOptions()
+            EMetaCacheType.Version => new MemoryCacheEntryOptions()
             {
                 AbsoluteExpirationRelativeToNow = TimeSpan.FromHours(1),
                 SlidingExpiration = TimeSpan.FromMinutes(10),

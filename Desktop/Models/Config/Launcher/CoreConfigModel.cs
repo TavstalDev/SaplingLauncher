@@ -13,7 +13,13 @@ public partial class CoreConfigModel : ObservableObject
     /// <summary>
     ///     Creates a new instance with default settings.
     /// </summary>
-    public CoreConfigModel() { }
+    public CoreConfigModel()
+    {
+        Launcher = new LauncherConfigModel();
+        Java = new JavaConfigModel();
+        Minecraft = new MinecraftConfigModel();
+        Misc = new  MiscConfigModel();
+    }
 
     /// <summary>
     ///     Creates a new instance with the given settings.

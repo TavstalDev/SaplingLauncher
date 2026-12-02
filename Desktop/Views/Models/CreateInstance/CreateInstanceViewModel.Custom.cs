@@ -528,7 +528,7 @@ public partial class CreateInstanceViewModelCustom : LauncherObservableObject
                 {
                     JvmArguments =
                         string.IsNullOrEmpty(settings.Java.JvmArguments)
-                            ? Instance.GetDefaultJVMArgs()
+                            ? Instance.GetDefaultJvmArgs()
                             : settings.Java.JvmArguments,
                     JavaPath = string.Empty,
                     MinMemory = settings.Java.MinMemory,

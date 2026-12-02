@@ -94,7 +94,7 @@ public class Instance
     ///     Gets the default JVM arguments with recommended garbage collector settings.
     /// </summary>
     /// <returns>The default JVM arguments as one string.</returns>
-    public static string GetDefaultJVMArgs()
+    public static string GetDefaultJvmArgs()
     {
         return
             "-XX:+UnlockExperimentalVMOptions -XX:+UseG1GC -XX:G1NewSizePercent=20 -XX:G1ReservePercent=20 -XX:MaxGCPauseMillis=50 -XX:G1HeapRegionSize=16M -Djava.net.preferIPv4Stack=true";

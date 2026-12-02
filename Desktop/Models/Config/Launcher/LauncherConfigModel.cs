@@ -11,7 +11,19 @@ public partial class LauncherConfigModel : ObservableObject
     /// <summary>
     ///     Creates a new instance with default settings.
     /// </summary>
-    public LauncherConfigModel() { }
+    public LauncherConfigModel()
+    {
+        Language = "en";
+        AssetsDirectoryPath = string.Empty;
+        CacheDirectoryPath = string.Empty;
+        IconsDirectoryPath = string.Empty;
+        InstancesDirectoryPath = string.Empty;
+        JavaDirectoryPath = string.Empty;
+        LibrariesDirectoryPath = string.Empty;
+        ManifestsDirectoryPath = string.Empty;
+        TranslationsDirectoryPath = string.Empty;
+        VersionsDirectoryPath = string.Empty;
+    }
 
     /// <summary>
     ///     Creates a new instance with the given settings.

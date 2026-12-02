@@ -126,7 +126,7 @@ public partial class InstanceModel : ObservableObject, ILauncherProgress, IDispo
     ///     Converts this model into instance data.
     /// </summary>
     /// <returns>A new <see cref="DTOs.Instance" /> with the values of this model.</returns>
-    public DTOs.Instance getInstance()
+    public DTOs.Instance GetInstance()
     {
         return new DTOs.Instance
         {
@@ -266,8 +266,8 @@ public partial class InstanceModel : ObservableObject, ILauncherProgress, IDispo
             List<string> nativeLibraries = [];
             if (ConfigModel.Misc.UseCustomGlfw && File.Exists(ConfigModel.Misc.CustomGlfwPath))
                 nativeLibraries.Add(ConfigModel.Misc.CustomGlfwPath);
-            if (ConfigModel.Misc.UseCustomOpenAL && File.Exists(ConfigModel.Misc.CustomOpenALPath))
-                nativeLibraries.Add(ConfigModel.Misc.CustomOpenALPath);
+            if (ConfigModel.Misc.UseCustomOpenAl && File.Exists(ConfigModel.Misc.CustomOpenAlPath))
+                nativeLibraries.Add(ConfigModel.Misc.CustomOpenAlPath);
 
             // Set up the game instance with the provided details
             MinecraftInstance? gameInstance = null;

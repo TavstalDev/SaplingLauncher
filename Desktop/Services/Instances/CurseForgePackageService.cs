@@ -85,7 +85,7 @@ public class CurseForgePackageService : IPackageService
                     {
                         JvmArguments =
                             string.IsNullOrEmpty(settings.Java.JvmArguments)
-                                ? Instance.GetDefaultJVMArgs()
+                                ? Instance.GetDefaultJvmArgs()
                                 : settings.Java.JvmArguments,
                         JavaPath = string.Empty,
                         MinMemory = settings.Java.MinMemory,
@@ -231,7 +231,7 @@ public class CurseForgePackageService : IPackageService
             if (instance.Kind != EMinecraftKind.VANILLA)
                 curseForgeManifest.Minecraft.ModLoaders.Add(new CurseForgeModLoader
                 {
-                    Id = instance.Kind.ToString().ToLower() + "-" + instance.CustomVersion, IsPrimary = true
+                    Id = instance.Kind.ToString().ToLowerInvariant() + "-" + instance.CustomVersion, IsPrimary = true
                 });
 
             // Write manifest json

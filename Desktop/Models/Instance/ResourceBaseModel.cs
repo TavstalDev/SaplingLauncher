@@ -131,7 +131,7 @@ public partial class ResourceBaseModel : ObservableObject
     {
         var fallback = Task.FromResult(new BitmapEntry(null, null));
         var iconTask = project.IconUrl != null
-            ? await metaCacheService.GetImageAsync(project.IconUrl)!
+            ? await metaCacheService.GetImageAsync(project.IconUrl)
             : await fallback;
 
         var type = project.ProjectType switch

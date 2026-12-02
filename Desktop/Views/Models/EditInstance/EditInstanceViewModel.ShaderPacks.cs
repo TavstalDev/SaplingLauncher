@@ -199,7 +199,7 @@ public partial class EditInstanceViewModelShaderPacks : LauncherObservableObject
         var shaderPacksDir = Path.Combine(gameDir, "shaderpacks");
         Directory.CreateDirectory(shaderPacksDir);
 
-        var instanceResources = await _instance.getInstance().GetInstanceResourcesAsync() ?? [];
+        var instanceResources = await _instance.GetInstance().GetInstanceResourcesAsync() ?? [];
 
         _shaderPackCache.Edit(innerCache =>
         {
@@ -280,7 +280,7 @@ public partial class EditInstanceViewModelShaderPacks : LauncherObservableObject
             return;
         }
 
-        var instance = _instance.getInstance();
+        var instance = _instance.GetInstance();
         var resources = await instance.GetInstanceResourcesAsync();
         var targetResource =
             resources?.FirstOrDefault(x => x.Name == shader.Name && x.Type == EResourceType.ShaderPack);
@@ -297,7 +297,7 @@ public partial class EditInstanceViewModelShaderPacks : LauncherObservableObject
     private async Task Download()
     {
         var result =
-            await _dialogService.ShowResourceDownloaderAsync(_instance.getInstance(), EResourceType.ShaderPack);
+            await _dialogService.ShowResourceDownloaderAsync(_instance.GetInstance(), EResourceType.ShaderPack);
         if (result == null)
             return;
         if (result.Value)

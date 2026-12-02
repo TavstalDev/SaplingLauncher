@@ -10,7 +10,11 @@ public partial class JavaConfigModel : ObservableObject
     /// <summary>
     ///     Creates a new instance with default settings.
     /// </summary>
-    public JavaConfigModel() { }
+    public JavaConfigModel()
+    {
+        DefaultJavaPath = string.Empty;
+        JvmArguments = string.Empty;
+    }
 
     /// <summary>
     ///     Creates a new instance with the given settings.

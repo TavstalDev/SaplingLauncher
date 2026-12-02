@@ -10,7 +10,14 @@ public partial class MiscConfigModel : ObservableObject
     /// <summary>
     ///     Creates a new instance with default settings.
     /// </summary>
-    public MiscConfigModel() { }
+    public MiscConfigModel()
+    {
+        PreLaunchCommand = string.Empty;
+        WrapperCommand = string.Empty;
+        PostExitCommand = string.Empty;
+        CustomGlfwPath = string.Empty;
+        CustomOpenAlPath = string.Empty;
+    }
 
     /// <summary>
     ///     Creates a new instance with the given settings.

@@ -30,7 +30,6 @@ public partial class MainViewModelInstances : LauncherObservableObject
 {
     private readonly IDialogService _dialogService = null!;
     private readonly IEventService _eventService = null!;
-    private readonly IFilePickerService _filePickerService = null!;
     private readonly IInstanceModelFactory _instanceModelFactory = null!;
     private readonly ILauncherStore _launcherStore = null!;
     private readonly IBeaconLogger _logger = null!;
@@ -50,11 +49,9 @@ public partial class MainViewModelInstances : LauncherObservableObject
     /// <param name="translationService">The service that translates text.</param>
     /// <param name="eventService">The service that raises launcher events.</param>
     /// <param name="instanceModelFactory">The factory that creates instance models.</param>
-    /// <param name="filePickerService">The service that opens file pickers.</param>
     /// <param name="dialogService">The service that shows dialogs.</param>
     public MainViewModelInstances(ILauncherStore launcherStore, ITranslationService translationService,
-        IEventService eventService, IInstanceModelFactory instanceModelFactory,
-        IFilePickerService filePickerService, IDialogService dialogService)
+        IEventService eventService, IInstanceModelFactory instanceModelFactory, IDialogService dialogService)
     {
         if (Design.IsDesignMode)
             return;
@@ -64,7 +61,6 @@ public partial class MainViewModelInstances : LauncherObservableObject
         _translationService = translationService;
         _eventService = eventService;
         _instanceModelFactory = instanceModelFactory;
-        _filePickerService = filePickerService;
         _dialogService = dialogService;
 
         _eventService.OnInstanceAdded += OnInstanceAdded;
@@ -370,7 +366,7 @@ public partial class MainViewModelInstances : LauncherObservableObject
     {
         if (instance == null)
             return;
-        await _dialogService.ShowInstanceVersionSelectorAsync(instance.getInstance());
+        await _dialogService.ShowInstanceVersionSelectorAsync(instance.GetInstance());
     }
 
     [RelayCommand]
@@ -414,7 +410,7 @@ public partial class MainViewModelInstances : LauncherObservableObject
         if (instance == null)
             return;
 
-        await _dialogService.ShowInstanceExportAsync(instance.getInstance(), EInstanceProvider.Modrinth);
+        await _dialogService.ShowInstanceExportAsync(instance.GetInstance(), EInstanceProvider.Modrinth);
     }
 
     [RelayCommand]
@@ -423,7 +419,7 @@ public partial class MainViewModelInstances : LauncherObservableObject
         if (instance == null)
             return;
 
-        await _dialogService.ShowInstanceExportAsync(instance.getInstance(), EInstanceProvider.CurseForge);
+        await _dialogService.ShowInstanceExportAsync(instance.GetInstance(), EInstanceProvider.CurseForge);
     }
 
     [RelayCommand]

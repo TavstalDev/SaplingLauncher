@@ -230,8 +230,8 @@ public partial class EditInstanceViewModelSettings : LauncherObservableObject
             {
                 UseCustomGlfw = newValue.Misc.UseCustomGlfw,
                 CustomGlfwPath = newValue.Misc.CustomGlfwPath,
-                UseCustomOpenAL = newValue.Misc.UseCustomOpenAL,
-                CustomOpenALPath = newValue.Misc.CustomOpenALPath,
+                UseCustomOpenAl = newValue.Misc.UseCustomOpenAl,
+                CustomOpenAlPath = newValue.Misc.CustomOpenAlPath,
                 AccountId = newValue.Misc.AccountId,
                 OverrideAccount = newValue.Misc.OverrideAccount,
                 JoinServerOnLaunch = newValue.Misc.JoinServerOnLaunch,

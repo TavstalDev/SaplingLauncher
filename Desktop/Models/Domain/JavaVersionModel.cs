@@ -11,7 +11,12 @@ public partial class JavaVersionModel : ObservableObject
     /// <summary>
     ///     Creates an empty Java version model.
     /// </summary>
-    public JavaVersionModel() { }
+    public JavaVersionModel()
+    {
+        Version = string.Empty;
+        Architecture = string.Empty;
+        Path = string.Empty;
+    }
 
     /// <summary>
     ///     Creates a Java version model with the given values.

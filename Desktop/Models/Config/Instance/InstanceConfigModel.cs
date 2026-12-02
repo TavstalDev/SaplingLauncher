@@ -82,8 +82,8 @@ public partial class InstanceConfigModel : ObservableObject
         {
             UseCustomGlfw = config.Misc.UseCustomGlfw,
             CustomGlfwPath = config.Misc.CustomGlfwPath,
-            UseCustomOpenAL = config.Misc.UseCustomOpenAL,
-            CustomOpenALPath = config.Misc.CustomOpenALPath,
+            UseCustomOpenAl = config.Misc.UseCustomOpenAl,
+            CustomOpenAlPath = config.Misc.CustomOpenAlPath,
             OverrideAccount = config.Misc.OverrideAccount,
             AccountId = config.Misc.AccountId,
             JoinServerOnLaunch = config.Misc.JoinServerOnLaunch,

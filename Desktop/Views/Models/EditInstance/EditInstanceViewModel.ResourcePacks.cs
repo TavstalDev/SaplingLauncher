@@ -202,7 +202,7 @@ public partial class EditInstanceViewModelResourcePacks : LauncherObservableObje
         var resourcePacksDir = Path.Combine(gameDir, "resourcepacks");
         Directory.CreateDirectory(resourcePacksDir);
 
-        var instanceResources = await _instance.getInstance().GetInstanceResourcesAsync() ?? [];
+        var instanceResources = await _instance.GetInstance().GetInstanceResourcesAsync() ?? [];
 
         _resourcePackCache.Edit(innerCache =>
         {
@@ -297,7 +297,7 @@ public partial class EditInstanceViewModelResourcePacks : LauncherObservableObje
             return;
         }
 
-        var instance = _instance.getInstance();
+        var instance = _instance.GetInstance();
         var resources = await instance.GetInstanceResourcesAsync();
         var targetResource =
             resources?.FirstOrDefault(x => x.Name == resourcePack.Name && x.Type == EResourceType.ResourcePack);
@@ -314,7 +314,7 @@ public partial class EditInstanceViewModelResourcePacks : LauncherObservableObje
     private async Task Download()
     {
         var result =
-            await _dialogService.ShowResourceDownloaderAsync(_instance.getInstance(), EResourceType.ResourcePack);
+            await _dialogService.ShowResourceDownloaderAsync(_instance.GetInstance(), EResourceType.ResourcePack);
         if (result == null)
             return;
         if (result.Value)

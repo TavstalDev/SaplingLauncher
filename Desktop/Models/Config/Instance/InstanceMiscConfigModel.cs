@@ -14,8 +14,8 @@ public partial class InstanceMiscConfigModel : ObservableObject
     {
         UseCustomGlfw = false;
         CustomGlfwPath = string.Empty;
-        UseCustomOpenAL = false;
-        CustomOpenALPath = string.Empty;
+        UseCustomOpenAl = false;
+        CustomOpenAlPath = string.Empty;
         OverrideAccount = false;
         AccountId = string.Empty;
         JoinServerOnLaunch = false;
@@ -38,8 +38,8 @@ public partial class InstanceMiscConfigModel : ObservableObject
     {
         UseCustomGlfw = useCustomGlfw;
         CustomGlfwPath = customGlfwPath;
-        UseCustomOpenAL = useCustomOpenAl;
-        CustomOpenALPath = customOpenAlPath;
+        UseCustomOpenAl = useCustomOpenAl;
+        CustomOpenAlPath = customOpenAlPath;
         OverrideAccount = overrideAccount;
         AccountId = accountId;
         JoinServerOnLaunch = joinServerOnLaunch;
@@ -62,13 +62,13 @@ public partial class InstanceMiscConfigModel : ObservableObject
     ///     Gets or sets a value that indicates whether a custom OpenAL library is used.
     /// </summary>
     [ObservableProperty]
-    public partial bool UseCustomOpenAL { get; set; }
+    public partial bool UseCustomOpenAl { get; set; }
 
     /// <summary>
     ///     Gets or sets the path to the custom OpenAL library.
     /// </summary>
     [ObservableProperty]
-    public partial string CustomOpenALPath { get; set; }
+    public partial string CustomOpenAlPath { get; set; }
 
     /// <summary>
     ///     Gets or sets a value that indicates whether another account is used.

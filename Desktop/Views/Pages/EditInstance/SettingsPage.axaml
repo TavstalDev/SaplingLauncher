@@ -466,7 +466,7 @@
                                 <ToggleSwitch
                                     Classes="SettingsSwitch"
                                     Grid.Column="1"
-                                    IsChecked="{Binding Settings.InstanceConfig.Misc.UseCustomOpenAL, Mode=TwoWay}" />
+                                    IsChecked="{Binding Settings.InstanceConfig.Misc.UseCustomOpenAl, Mode=TwoWay}" />
                             </Grid>
 
                             <!--  OpenAL library path  -->
@@ -475,9 +475,9 @@
                                 <TextBox
                                     Classes="TextInput"
                                     Grid.Column="1"
-                                    IsEnabled="{Binding Settings.InstanceConfig.Misc.UseCustomOpenAL}"
+                                    IsEnabled="{Binding Settings.InstanceConfig.Misc.UseCustomOpenAl}"
                                     PlaceholderText="{localization:Translate common.select.file}"
-                                    Text="{Binding Settings.InstanceConfig.Misc.CustomOpenALPath, Mode=TwoWay}" />
+                                    Text="{Binding Settings.InstanceConfig.Misc.CustomOpenAlPath, Mode=TwoWay}" />
                             </Grid>
                         </StackPanel>
                     </Border>

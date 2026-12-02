@@ -14,8 +14,8 @@ public class InstanceMiscConfig
     {
         UseCustomGlfw = false;
         CustomGlfwPath = string.Empty;
-        UseCustomOpenAL = false;
-        CustomOpenALPath = string.Empty;
+        UseCustomOpenAl = false;
+        CustomOpenAlPath = string.Empty;
         OverrideAccount = false;
         AccountId = string.Empty;
         JoinServerOnLaunch = false;
@@ -38,8 +38,8 @@ public class InstanceMiscConfig
     {
         UseCustomGlfw = useCustomGlfw;
         CustomGlfwPath = customGlfwPath;
-        UseCustomOpenAL = useCustomOpenAl;
-        CustomOpenALPath = customOpenAlPath;
+        UseCustomOpenAl = useCustomOpenAl;
+        CustomOpenAlPath = customOpenAlPath;
         OverrideAccount = overrideAccount;
         AccountId = accountId;
         JoinServerOnLaunch = joinServerOnLaunch;
@@ -62,13 +62,13 @@ public class InstanceMiscConfig
     ///     Gets or sets a value that indicates whether a custom OpenAL library is used.
     /// </summary>
     [JsonPropertyName("useCustomOpenAL")]
-    public bool UseCustomOpenAL { get; set; }
+    public bool UseCustomOpenAl { get; set; }
 
     /// <summary>
     ///     Gets or sets the path to the custom OpenAL library.
     /// </summary>
     [JsonPropertyName("customOpenALPath")]
-    public string CustomOpenALPath { get; set; }
+    public string CustomOpenAlPath { get; set; }
 
     /// <summary>
     ///     Gets or sets a value that indicates whether another account is used.

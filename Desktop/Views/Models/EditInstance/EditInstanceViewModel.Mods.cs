@@ -199,7 +199,7 @@ public partial class EditInstanceViewModelMods : LauncherObservableObject
         var modsDir = Path.Combine(gameDir, "mods");
         Directory.CreateDirectory(modsDir);
 
-        var instanceResources = await _instance.getInstance().GetInstanceResourcesAsync() ?? [];
+        var instanceResources = await _instance.GetInstance().GetInstanceResourcesAsync() ?? [];
 
         _modsCache.Edit(innerCache =>
         {
@@ -276,7 +276,7 @@ public partial class EditInstanceViewModelMods : LauncherObservableObject
             return;
         }
 
-        var instance = _instance.getInstance();
+        var instance = _instance.GetInstance();
         var resources = await instance.GetInstanceResourcesAsync();
         var targetResource =
             resources?.FirstOrDefault(x => x.Name == mod.Name && x.Type == EResourceType.Mod);
@@ -292,7 +292,7 @@ public partial class EditInstanceViewModelMods : LauncherObservableObject
     [RelayCommand]
     private async Task Download()
     {
-        var result = await _dialogService.ShowResourceDownloaderAsync(_instance.getInstance(), EResourceType.Mod);
+        var result = await _dialogService.ShowResourceDownloaderAsync(_instance.GetInstance(), EResourceType.Mod);
         if (result == null)
             return;
         if (result.Value)
