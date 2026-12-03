@@ -4,7 +4,13 @@
         <Setter Property="FontSize" Value="20" />
         <Setter Property="FontWeight" Value="600" />
         <Setter Property="Foreground" Value="{DynamicResource default-content}" />
-        <Setter Property="Margin" Value="0, 0, 0, 20" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="TextAlignment" Value="Center" />
+    </Style>
+
+    <!--  SubTitle Style  -->
+    <Style Selector="TextBlock.InstanceSubTitle">
+        <Setter Property="Foreground" Value="{DynamicResource text-faded}" />
         <Setter Property="HorizontalAlignment" Value="Center" />
         <Setter Property="TextAlignment" Value="Center" />
     </Style>
