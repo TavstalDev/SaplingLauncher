@@ -182,10 +182,17 @@
         <Setter Property="VerticalAlignment" Value="Center" />
         <Setter Property="Foreground" Value="{DynamicResource base-content}" />
     </Style>
+    <Style Selector="TextBlock.TextInput /template/ Border">
+        <Setter Property="BorderBrush" Value="{DynamicResource border-two}" />
+    </Style>
+
     <Style Selector="TextBox.TextInput">
         <Setter Property="VerticalAlignment" Value="Center" />
         <Setter Property="Margin" Value="0,0,10,0" />
         <Setter Property="IsReadOnly" Value="False" />
         <Setter Property="Foreground" Value="{DynamicResource base-content}" />
+    </Style>
+    <Style Selector="TextBox.TextInput /template/ Border">
+        <Setter Property="BorderBrush" Value="{DynamicResource border-two}" />
     </Style>
 </Styles>
