@@ -97,6 +97,19 @@ public partial class EditInstanceViewModel : LauncherObservableObject
         ITranslationService translationService, IEncryptionService encryptionService,
         IScreenService screenService, IDialogService dialogService, IFilePickerService filePickerService)
     {
+        if (Design.IsDesignMode)
+        {
+            JarMods = new EditInstanceViewModelJarMods();
+            Mods = new EditInstanceViewModelMods();
+            ResourcePacks = new EditInstanceViewModelResourcePacks();
+            Screenshots = new EditInstanceViewModelScreenshots();
+            Servers = new EditInstanceViewModelServers();
+            Settings = new EditInstanceViewModelSettings();
+            ShaderPacks = new EditInstanceViewModelShaderPacks();
+            Worlds = new EditInstanceViewModelWorlds();
+            return;
+        }
+
         Instance = instance;
         _logger = logger;
         _launcherStore = launcherStore;
@@ -330,7 +343,7 @@ public partial class EditInstanceViewModel : LauncherObservableObject
     ///     Gets or sets the name of the instance.
     /// </summary>
     [ObservableProperty]
-    public partial string InstanceName { get; set; } = string.Empty;
+    public partial string InstanceName { get; set; } = Design.IsDesignMode ? "1.8.8" : string.Empty;
 
     /// <summary>
     ///     Gets or sets the game directory of the instance.
