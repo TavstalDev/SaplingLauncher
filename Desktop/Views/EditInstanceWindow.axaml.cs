@@ -21,7 +21,6 @@ public partial class EditInstanceWindow : LauncherWindow<EditInstanceViewModel>
     private readonly IDiscordPresenceService _discordPresenceService = null!;
     private readonly IEventService _eventService = null!;
     private readonly string _instanceId = null!;
-    private Button _selectedInstanceTab;
 
     /// <summary>
     ///     Initializes a new instance of the <see cref="EditInstanceWindow" /> class.
@@ -29,7 +28,6 @@ public partial class EditInstanceWindow : LauncherWindow<EditInstanceViewModel>
     public EditInstanceWindow()
     {
         InitializeComponent();
-        _selectedInstanceTab = LogsTabBtn;
     }
 
     /// <summary>
@@ -47,7 +45,6 @@ public partial class EditInstanceWindow : LauncherWindow<EditInstanceViewModel>
         IBitmapService bitmapService) : base(bitmapService)
     {
         InitializeComponent();
-        _selectedInstanceTab = LogsTabBtn;
 
         if (Design.IsDesignMode)
             return;
@@ -81,6 +78,8 @@ public partial class EditInstanceWindow : LauncherWindow<EditInstanceViewModel>
     protected override void OnOpened(EventArgs e)
     {
         base.OnOpened(e);
+        if (Design.IsDesignMode)
+            return;
         _discordPresenceService.Update(ERpcState.Editing);
     }
 
@@ -104,22 +103,5 @@ public partial class EditInstanceWindow : LauncherWindow<EditInstanceViewModel>
             return;
 
         viewModel.EditInstanceTab = tab;
-        _selectedInstanceTab.Classes.Remove("SettingsTabBtnActive");
-
-        _selectedInstanceTab = tab switch
-        {
-            EEditInstanceTab.Logs => LogsTabBtn,
-            EEditInstanceTab.JarMods => JarModsTabBtn,
-            EEditInstanceTab.Mods => ModsTabBtn,
-            EEditInstanceTab.ResourcePacks => ResourcePacksTabBtn,
-            EEditInstanceTab.ShaderPacks => ShaderPacksTabBtn,
-            EEditInstanceTab.Worlds => WorldsTabBtn,
-            EEditInstanceTab.Servers => ServersTabBtn,
-            EEditInstanceTab.Screenshots => ScreenshotsTabBtn,
-            EEditInstanceTab.Settings => SettingsTabBtn,
-            _ => _selectedInstanceTab
-        };
-
-        _selectedInstanceTab.Classes.Add("SettingsTabBtnActive");
     }
 }
