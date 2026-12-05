@@ -25,6 +25,7 @@ using Tavstal.SaplingLauncher.Desktop.Models.Enums;
 using Tavstal.SaplingLauncher.Desktop.Models.Instance;
 using Tavstal.SaplingLauncher.Desktop.Services.Presentation.Abstractions;
 using Tavstal.SaplingLauncher.Desktop.Services.Storage;
+using Tavstal.SaplingLauncher.Desktop.Services.Storage.Abstractions;
 
 namespace Tavstal.SaplingLauncher.Desktop.Views.Models.EditInstance;
 

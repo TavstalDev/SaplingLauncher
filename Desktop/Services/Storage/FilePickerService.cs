@@ -6,6 +6,7 @@ using Avalonia.Input.Platform;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform.Storage;
 using Tavstal.SaplingLauncher.Desktop.Services.Presentation.Abstractions;
+using Tavstal.SaplingLauncher.Desktop.Services.Storage.Abstractions;
 
 namespace Tavstal.SaplingLauncher.Desktop.Services.Storage;
 

@@ -18,7 +18,9 @@ using Tavstal.SaplingLauncher.Desktop.Models.DTOs.Package;
 using Tavstal.SaplingLauncher.Desktop.Models.DTOs.Package.CurseForge;
 using Tavstal.SaplingLauncher.Desktop.Models.Enums;
 using Tavstal.SaplingLauncher.Desktop.Serialization;
+using Tavstal.SaplingLauncher.Desktop.Services.Instances.Abstractions;
 using Tavstal.SaplingLauncher.Desktop.Services.Storage;
+using Tavstal.SaplingLauncher.Desktop.Services.Storage.Abstractions;
 using CurseForgeJsonContext = Tavstal.SaplingLauncher.Desktop.Serialization.CurseForgeJsonContext;
 
 namespace Tavstal.SaplingLauncher.Desktop.Services.Instances;

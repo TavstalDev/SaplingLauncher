@@ -9,6 +9,7 @@ using Tavstal.BeaconSDK.Helpers.IO;
 using Tavstal.SaplingLauncher.Desktop.Models.DTOs;
 using Tavstal.SaplingLauncher.Desktop.Models.Enums;
 using Tavstal.SaplingLauncher.Desktop.Services.Content;
+using Tavstal.SaplingLauncher.Desktop.Services.Content.Abstractions;
 using Version = Modrinth.Models.Version;
 
 namespace Tavstal.SaplingLauncher.Desktop.Models.Instance;

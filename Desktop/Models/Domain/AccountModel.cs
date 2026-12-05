@@ -5,6 +5,7 @@ using Tavstal.SaplingLauncher.Desktop.Constants;
 using Tavstal.SaplingLauncher.Desktop.Models.DTOs;
 using Tavstal.SaplingLauncher.Desktop.Services.Presentation.Abstractions;
 using Tavstal.SaplingLauncher.Desktop.Services.Storage;
+using Tavstal.SaplingLauncher.Desktop.Services.Storage.Abstractions;
 
 namespace Tavstal.SaplingLauncher.Desktop.Models.Domain;
 

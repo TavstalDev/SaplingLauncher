@@ -1,6 +1,7 @@
 using System.Threading.Tasks;
 using Modrinth.Models;
 using Tavstal.SaplingLauncher.Desktop.Services.Content;
+using Tavstal.SaplingLauncher.Desktop.Services.Content.Abstractions;
 using Tavstal.SaplingLauncher.Desktop.Services.Presentation.Abstractions;
 
 namespace Tavstal.SaplingLauncher.Desktop.Models.DTOs.Modpack;

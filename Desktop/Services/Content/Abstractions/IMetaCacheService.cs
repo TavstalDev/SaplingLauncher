@@ -5,7 +5,7 @@ using Modrinth.Models;
 using Tavstal.SaplingLauncher.Desktop.Models.DTOs;
 using Version = Modrinth.Models.Version;
 
-namespace Tavstal.SaplingLauncher.Desktop.Services.Content;
+namespace Tavstal.SaplingLauncher.Desktop.Services.Content.Abstractions;
 
 /// <summary>
 ///     Provides metadata caching for Modrinth API data including projects, versions, images, and search results.

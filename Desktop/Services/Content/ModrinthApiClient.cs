@@ -7,6 +7,7 @@ using Modrinth.Models;
 using Modrinth.Models.Enums.Project;
 using Tavstal.BeaconSDK.Models.Logging;
 using Tavstal.BeaconSDK.Services.Abstractions;
+using Tavstal.SaplingLauncher.Desktop.Services.Content.Abstractions;
 using ModrinthJsonContext = Tavstal.SaplingLauncher.Desktop.Serialization.ModrinthJsonContext;
 using Version = Modrinth.Models.Version;
 

@@ -13,6 +13,7 @@ using Tavstal.SaplingLauncher.Desktop.Models.DTOs;
 using Tavstal.SaplingLauncher.Desktop.Models.DTOs.Config;
 using Tavstal.SaplingLauncher.Desktop.Models.DTOs.Patch;
 using Tavstal.SaplingLauncher.Desktop.Serialization;
+using Tavstal.SaplingLauncher.Desktop.Services.Storage.Abstractions;
 using Tavstal.SaplingLauncher.Desktop.Services.Update;
 
 namespace Tavstal.SaplingLauncher.Desktop.Services.Storage;

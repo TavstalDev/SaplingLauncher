@@ -7,6 +7,7 @@ using CommunityToolkit.Mvvm.Input;
 using ReactiveUI.Binding;
 using Tavstal.BeaconSDK.Services.Abstractions;
 using Tavstal.SaplingLauncher.Desktop.Services.Storage;
+using Tavstal.SaplingLauncher.Desktop.Services.Storage.Abstractions;
 using JavaVersionModel = Tavstal.SaplingLauncher.Desktop.Models.Domain.JavaVersionModel;
 
 namespace Tavstal.SaplingLauncher.Desktop.Views.Dialogs.Models;

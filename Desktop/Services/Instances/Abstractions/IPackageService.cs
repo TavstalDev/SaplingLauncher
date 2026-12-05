@@ -6,7 +6,7 @@ using Tavstal.SaplingLauncher.Desktop.Models;
 using Tavstal.SaplingLauncher.Desktop.Models.DTOs;
 using Tavstal.SaplingLauncher.Desktop.Models.DTOs.Package;
 
-namespace Tavstal.SaplingLauncher.Desktop.Services.Instances;
+namespace Tavstal.SaplingLauncher.Desktop.Services.Instances.Abstractions;
 
 /// <summary>
 ///     Imports and exports launcher instances as package files.

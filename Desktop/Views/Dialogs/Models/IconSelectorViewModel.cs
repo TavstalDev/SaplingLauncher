@@ -17,6 +17,7 @@ using Tavstal.SaplingLauncher.Desktop.Models.Avalonia;
 using Tavstal.SaplingLauncher.Desktop.Services.Localization;
 using Tavstal.SaplingLauncher.Desktop.Services.Presentation.Abstractions;
 using Tavstal.SaplingLauncher.Desktop.Services.Storage;
+using Tavstal.SaplingLauncher.Desktop.Services.Storage.Abstractions;
 using IconDataModel = Tavstal.SaplingLauncher.Desktop.Models.Domain.IconDataModel;
 
 namespace Tavstal.SaplingLauncher.Desktop.Views.Dialogs.Models;

@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using Avalonia.Media.Imaging;
 
-namespace Tavstal.SaplingLauncher.Desktop.Services.Storage;
+namespace Tavstal.SaplingLauncher.Desktop.Services.Storage.Abstractions;
 
 /// <summary>
 ///     Defines clipboard and file picker operations for the launcher.
