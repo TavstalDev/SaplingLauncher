@@ -10,107 +10,104 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:vm="clr-namespace:Tavstal.SaplingLauncher.Desktop.Views.Models"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <Border Classes="SettingsCategoryBorder" Margin="25,0,25,25">
-        <Grid RowDefinitions="Auto, *, Auto">
-            <!--  Title  -->
-            <TextBlock
-                Classes="SettingsCategoryText"
-                Margin="5,5,5,10"
-                Text="{localization:Translate instance.edit.subTitle.servers}" />
-
-            <!--  Content  -->
-            <Border Grid.Row="1">
-                <ScrollViewer Classes="TableScrollViewer" HorizontalScrollBarVisibility="Disabled">
-                    <DataGrid
-                        Classes="InstanceMultiTable"
-                        IsReadOnly="False"
-                        ItemsSource="{Binding Servers.Servers}"
-                        RowEditEnded="ServersDataGrid_OnRowEditEnded"
-                        SelectedItem="{Binding Servers.SelectedServer}">
-                        <DataGrid.Columns>
-                            <!--  Icon & Name  -->
-                            <DataGridTemplateColumn Header="{localization:Translate instance.edit.table.name}" Width="*">
-                                <DataGridTemplateColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <StackPanel Orientation="Horizontal" Spacing="5">
-                                            <Image
-                                                Height="48"
-                                                Margin="5"
-                                                MaxWidth="48"
-                                                Source="{Binding Image.Value}"
-                                                Stretch="UniformToFill" />
-                                            <TextBlock
-                                                Margin="0,0,25,0"
-                                                Text="{Binding Name}"
-                                                TextAlignment="Center"
-                                                VerticalAlignment="Center" />
-                                        </StackPanel>
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellTemplate>
-                                <DataGridTemplateColumn.CellEditingTemplate>
-                                    <DataTemplate>
-                                        <TextBox
-                                            Margin="5,0,25,0"
-                                            Text="{Binding Name, Mode=TwoWay}"
-                                            VerticalAlignment="Center" />
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellEditingTemplate>
-                            </DataGridTemplateColumn>
-                            <!--  Address  -->
-                            <DataGridTextColumn
-                                Binding="{Binding Ip}"
-                                Header="{localization:Translate instance.edit.table.ipAddress}"
-                                Width="*" />
-                        </DataGrid.Columns>
-                        <DataGrid.ContextMenu>
-                            <ContextMenu>
-                                <!--  Remove  -->
-                                <MenuItem
-                                    Command="{Binding Servers.RemoveCommand}"
-                                    CommandParameter="{Binding Servers.SelectedServer}"
-                                    Header="{localization:Translate common.remove}" />
-                            </ContextMenu>
-                        </DataGrid.ContextMenu>
-                    </DataGrid>
-                </ScrollViewer>
-            </Border>
-
-            <!--  Actions  -->
-            <Grid
-                ColumnDefinitions="*, *, Auto"
-                ColumnSpacing="5"
-                Grid.Row="2"
-                Margin="4,10,4,0">
-                <!--  Name bar  -->
-                <TextBox
-                    Classes="TextInput"
-                    Grid.Column="0"
-                    PlaceholderText="Minecraft Server"
-                    Text="{Binding Servers.ServerName}" />
-                <!--  Address bar  -->
-                <TextBox
-                    Classes="TextInput"
-                    Grid.Column="1"
-                    PlaceholderText="192.168.1.0:25565"
-                    Text="{Binding Servers.ServerIp}" />
-                <!--  Add  -->
-                <Button
-                    Classes="IconBtn"
-                    Command="{Binding Servers.AddCommand}"
-                    Grid.Column="2">
-                    <Grid Classes="IconBtnWrapper" ColumnDefinitions="Auto, Auto">
-                        <TextBlock
-                            Classes="FontAwesome"
-                            Grid.Column="0"
-                            Text="&#x2b;"
-                            VerticalAlignment="Center" />
-                        <TextBlock
-                            Grid.Column="1"
-                            Text="{localization:Translate common.add}"
-                            VerticalAlignment="Center" />
-                    </Grid>
-                </Button>
-            </Grid>
+    <Grid
+        Margin="0"
+        RowDefinitions="Auto, *"
+        RowSpacing="20">
+        <!--  Actions  -->
+        <Grid
+            ColumnDefinitions="Auto, Auto, *, Auto"
+            ColumnSpacing="5"
+            Grid.Row="0">
+            <!--  Name bar  -->
+            <TextBox
+                Classes="TextInput"
+                Grid.Column="0"
+                PlaceholderText="Minecraft Server"
+                Text="{Binding Servers.ServerName}"
+                Width="200" />
+            <!--  Address bar  -->
+            <TextBox
+                Classes="TextInput"
+                Grid.Column="1"
+                PlaceholderText="192.168.1.0:25565"
+                Text="{Binding Servers.ServerIp}"
+                Width="200" />
+            <!--  Add  -->
+            <Button
+                Classes="IconBtn"
+                Command="{Binding Servers.AddCommand}"
+                Grid.Column="3">
+                <Grid Classes="IconBtnWrapper" ColumnDefinitions="Auto, Auto">
+                    <TextBlock
+                        Classes="FontAwesome"
+                        Grid.Column="0"
+                        Text="&#x2b;"
+                        VerticalAlignment="Center" />
+                    <TextBlock
+                        Grid.Column="1"
+                        Text="{localization:Translate common.add}"
+                        VerticalAlignment="Center" />
+                </Grid>
+            </Button>
         </Grid>
-    </Border>
+
+        <ScrollViewer
+            Classes="TableScrollViewer"
+            Grid.Row="1"
+            HorizontalScrollBarVisibility="Disabled">
+            <DataGrid
+                Background="{DynamicResource base-100}"
+                Classes="InstanceMultiTable"
+                IsReadOnly="False"
+                ItemsSource="{Binding Servers.Servers}"
+                RowEditEnded="ServersDataGrid_OnRowEditEnded"
+                SelectedItem="{Binding Servers.SelectedServer}">
+                <DataGrid.Columns>
+                    <!--  Icon & Name  -->
+                    <DataGridTemplateColumn Header="{localization:Translate instance.edit.table.name}" Width="*">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal" Spacing="5">
+                                    <Image
+                                        Height="48"
+                                        Margin="5"
+                                        MaxWidth="48"
+                                        Source="{Binding Image.Value}"
+                                        Stretch="UniformToFill" />
+                                    <TextBlock
+                                        Margin="0,0,25,0"
+                                        Text="{Binding Name}"
+                                        TextAlignment="Center"
+                                        VerticalAlignment="Center" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                        <DataGridTemplateColumn.CellEditingTemplate>
+                            <DataTemplate>
+                                <TextBox
+                                    Margin="5,0,25,0"
+                                    Text="{Binding Name, Mode=TwoWay}"
+                                    VerticalAlignment="Center" />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellEditingTemplate>
+                    </DataGridTemplateColumn>
+                    <!--  Address  -->
+                    <DataGridTextColumn
+                        Binding="{Binding Ip}"
+                        Header="{localization:Translate instance.edit.table.ipAddress}"
+                        Width="*" />
+                </DataGrid.Columns>
+                <DataGrid.ContextMenu>
+                    <ContextMenu>
+                        <!--  Remove  -->
+                        <MenuItem
+                            Command="{Binding Servers.RemoveCommand}"
+                            CommandParameter="{Binding Servers.SelectedServer}"
+                            Header="{localization:Translate common.remove}" />
+                    </ContextMenu>
+                </DataGrid.ContextMenu>
+            </DataGrid>
+        </ScrollViewer>
+    </Grid>
 </UserControl>

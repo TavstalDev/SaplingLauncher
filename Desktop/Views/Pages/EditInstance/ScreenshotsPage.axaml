@@ -10,95 +10,86 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:vm="clr-namespace:Tavstal.SaplingLauncher.Desktop.Views.Models"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <Border Classes="SettingsCategoryBorder" Margin="25,0,25,25">
-        <Grid RowDefinitions="Auto, *, Auto">
-            <!--  Title  -->
-            <TextBlock
-                Classes="SettingsCategoryText"
-                Margin="5,5,5,10"
-                Text="{localization:Translate instance.edit.subTitle.screenshots}" />
-
-            <!--  Content  -->
-            <Border Grid.Row="1">
-                <ScrollViewer Classes="TableScrollViewer" HorizontalScrollBarVisibility="Disabled">
-                    <DataGrid
-                        CellEditEnded="ScreenshotCell_OnEditEnded"
-                        Classes="InstanceMultiTable"
-                        IsReadOnly="False"
-                        ItemsSource="{Binding Screenshots.Screenshots}"
-                        Name="ScreenshotsTable"
-                        SelectedItem="{Binding Screenshots.SelectedScreenshot}">
-                        <DataGrid.Columns>
-                            <!--  Icon & Name  -->
-                            <DataGridTemplateColumn
-                                Header="{localization:Translate instance.edit.table.name}"
-                                IsReadOnly="False"
-                                Width="*">
-                                <DataGridTemplateColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <StackPanel Orientation="Horizontal">
-                                            <Image
-                                                Height="48"
-                                                Margin="5"
-                                                MaxWidth="48"
-                                                Source="{Binding Image}"
-                                                Stretch="UniformToFill" />
-                                            <TextBlock
-                                                Margin="5,0,0,0"
-                                                Text="{Binding Name}"
-                                                TextAlignment="Center"
-                                                VerticalAlignment="Center" />
-                                            <TextBlock
-                                                Margin="0,0,25,0"
-                                                Text="{Binding Extension}"
-                                                TextAlignment="Center"
-                                                VerticalAlignment="Center" />
-                                        </StackPanel>
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellTemplate>
-                                <DataGridTemplateColumn.CellEditingTemplate>
-                                    <DataTemplate>
-                                        <TextBox
-                                            Margin="5,0,25,0"
-                                            Text="{Binding Name, Mode=TwoWay}"
-                                            VerticalAlignment="Center" />
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellEditingTemplate>
-                            </DataGridTemplateColumn>
-                            <!--  Size  -->
-                            <DataGridTextColumn
-                                Binding="{Binding FormatedSize}"
-                                Header="{localization:Translate instance.edit.table.size}"
-                                IsReadOnly="True"
-                                Width="Auto" />
-                        </DataGrid.Columns>
-                        <DataGrid.ContextMenu>
-                            <ContextMenu>
-                                <!--  Copy  -->
-                                <MenuItem
-                                    Command="{Binding Screenshots.CopyToClipboardCommand}"
-                                    CommandParameter="{Binding Screenshots.SelectedScreenshot}"
-                                    Header="{localization:Translate common.copy}" />
-                                <!--  Delete  -->
-                                <MenuItem
-                                    Command="{Binding Screenshots.DeleteCommand}"
-                                    CommandParameter="{Binding Screenshots.SelectedScreenshot}"
-                                    Header="{localization:Translate common.delete}" />
-                                <!--  Rename  -->
-                                <MenuItem
-                                    Command="{Binding RenameScreenshotCommand}"
-                                    CommandParameter="{Binding Screenshots.SelectedScreenshot}"
-                                    Header="{localization:Translate common.rename}" />
-                                <!--  Open Directory  -->
-                                <MenuItem
-                                    Command="{Binding Screenshots.OpenDirCommand}"
-                                    CommandParameter="{Binding Screenshots.SelectedScreenshot}"
-                                    Header="{localization:Translate common.open.directory}" />
-                            </ContextMenu>
-                        </DataGrid.ContextMenu>
-                    </DataGrid>
-                </ScrollViewer>
-            </Border>
-        </Grid>
-    </Border>
+    <ScrollViewer
+        Classes="TableScrollViewer"
+        HorizontalScrollBarVisibility="Disabled"
+        Margin="0">
+        <DataGrid
+            Background="{DynamicResource base-100}"
+            CellEditEnded="ScreenshotCell_OnEditEnded"
+            Classes="InstanceMultiTable"
+            IsReadOnly="False"
+            ItemsSource="{Binding Screenshots.Screenshots}"
+            Name="ScreenshotsTable"
+            SelectedItem="{Binding Screenshots.SelectedScreenshot}">
+            <DataGrid.Columns>
+                <!--  Icon & Name  -->
+                <DataGridTemplateColumn
+                    Header="{localization:Translate instance.edit.table.name}"
+                    IsReadOnly="False"
+                    Width="*">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal">
+                                <Image
+                                    Height="48"
+                                    Margin="5"
+                                    MaxWidth="48"
+                                    Source="{Binding Image}"
+                                    Stretch="UniformToFill" />
+                                <TextBlock
+                                    Margin="5,0,0,0"
+                                    Text="{Binding Name}"
+                                    TextAlignment="Center"
+                                    VerticalAlignment="Center" />
+                                <TextBlock
+                                    Margin="0,0,25,0"
+                                    Text="{Binding Extension}"
+                                    TextAlignment="Center"
+                                    VerticalAlignment="Center" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                    <DataGridTemplateColumn.CellEditingTemplate>
+                        <DataTemplate>
+                            <TextBox
+                                Margin="5,0,25,0"
+                                Text="{Binding Name, Mode=TwoWay}"
+                                VerticalAlignment="Center" />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellEditingTemplate>
+                </DataGridTemplateColumn>
+                <!--  Size  -->
+                <DataGridTextColumn
+                    Binding="{Binding FormatedSize}"
+                    Header="{localization:Translate instance.edit.table.size}"
+                    IsReadOnly="True"
+                    Width="Auto" />
+            </DataGrid.Columns>
+            <DataGrid.ContextMenu>
+                <ContextMenu>
+                    <!--  Copy  -->
+                    <MenuItem
+                        Command="{Binding Screenshots.CopyToClipboardCommand}"
+                        CommandParameter="{Binding Screenshots.SelectedScreenshot}"
+                        Header="{localization:Translate common.copy}" />
+                    <!--  Delete  -->
+                    <MenuItem
+                        Command="{Binding Screenshots.DeleteCommand}"
+                        CommandParameter="{Binding Screenshots.SelectedScreenshot}"
+                        Header="{localization:Translate common.delete}" />
+                    <!--  Rename  -->
+                    <MenuItem
+                        Command="{Binding RenameScreenshotCommand}"
+                        CommandParameter="{Binding Screenshots.SelectedScreenshot}"
+                        Header="{localization:Translate common.rename}" />
+                    <!--  Open Directory  -->
+                    <MenuItem
+                        Command="{Binding Screenshots.OpenDirCommand}"
+                        CommandParameter="{Binding Screenshots.SelectedScreenshot}"
+                        Header="{localization:Translate common.open.directory}" />
+                </ContextMenu>
+            </DataGrid.ContextMenu>
+        </DataGrid>
+    </ScrollViewer>
 </UserControl>

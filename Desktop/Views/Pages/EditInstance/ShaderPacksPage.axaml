@@ -10,114 +10,110 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:vm="clr-namespace:Tavstal.SaplingLauncher.Desktop.Views.Models"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <Border Classes="SettingsCategoryBorder" Margin="25,0,25,25">
-        <Grid RowDefinitions="Auto, *, Auto">
-            <!--  Title  -->
-            <TextBlock
-                Classes="SettingsCategoryText"
-                Margin="5,5,5,10"
-                Text="{localization:Translate instance.edit.subTitle.shaderPacks}" />
-
-            <!--  Content  -->
-            <Border Grid.Row="1">
-                <ScrollViewer Classes="TableScrollViewer" HorizontalScrollBarVisibility="Disabled">
-                    <DataGrid
-                        Classes="InstanceMultiTable"
-                        ItemsSource="{Binding ShaderPacks.FilteredShaderPacks}"
-                        SelectedItem="{Binding ShaderPacks.SelectedShaderPack}">
-                        <DataGrid.Columns>
-                            <!--  Enabled  -->
-                            <DataGridCheckBoxColumn
-                                Binding="{Binding IsEnabled}"
-                                Header="{localization:Translate instance.edit.table.enabled}"
-                                IsReadOnly="False"
-                                Width="Auto" />
-                            <!--  Name  -->
-                            <DataGridTextColumn
-                                Binding="{Binding Name}"
-                                Header="{localization:Translate instance.edit.table.name}"
-                                Width="*" />
-                            <!--  Provider  -->
-                            <DataGridTextColumn
-                                Binding="{Binding Platform}"
-                                Header="{localization:Translate instance.edit.table.provider}"
-                                Width="Auto" />
-                            <!--  Size  -->
-                            <DataGridTextColumn
-                                Binding="{Binding FormattedSize}"
-                                Header="{localization:Translate instance.edit.table.size}"
-                                Width="Auto" />
-                        </DataGrid.Columns>
-                        <DataGrid.ContextMenu>
-                            <ContextMenu>
-                                <!--  Toggle  -->
-                                <MenuItem
-                                    Command="{Binding ShaderPacks.ToggleCommand}"
-                                    CommandParameter="{Binding ShaderPacks.SelectedShaderPack}"
-                                    Header="{localization:Translate common.toggle}" />
-                                <Separator />
-                                <!--  Remove  -->
-                                <MenuItem
-                                    Command="{Binding ShaderPacks.RemoveCommand}"
-                                    CommandParameter="{Binding ShaderPacks.SelectedShaderPack}"
-                                    Header="{localization:Translate common.remove}" />
-                                <Separator />
-                                <!--  Download Packs  -->
-                                <MenuItem Command="{Binding ShaderPacks.DownloadCommand}" Header="{localization:Translate instance.download.shaders}" />
-                                <!--  Open Folder  -->
-                                <MenuItem Command="{Binding ShaderPacks.OpenDirCommand}" Header="{localization:Translate common.open.directory}" />
-                            </ContextMenu>
-                        </DataGrid.ContextMenu>
-                    </DataGrid>
-                </ScrollViewer>
-            </Border>
-
-            <!--  Actions  -->
-            <Grid
-                ColumnDefinitions="*, Auto, Auto"
-                ColumnSpacing="5"
-                Grid.Row="2"
-                Margin="4,10,4,0">
-                <!--  Search bar  -->
-                <TextBox
-                    Classes="TextInput"
-                    Grid.Column="0"
-                    PlaceholderText="{localization:Translate common.search}" />
-                <!--  Download  -->
-                <Button
-                    Classes="IconBtn"
-                    Command="{Binding ShaderPacks.DownloadCommand}"
-                    Grid.Column="1">
-                    <Grid Classes="IconBtnWrapper" ColumnDefinitions="Auto, Auto">
-                        <TextBlock
-                            Classes="FontAwesome"
-                            Grid.Column="0"
-                            Text="&#xf0ed;"
-                            VerticalAlignment="Center" />
-                        <TextBlock
-                            Grid.Column="1"
-                            Text="{localization:Translate instance.edit.downloadPacks}"
-                            VerticalAlignment="Center" />
-                    </Grid>
-                </Button>
-                <!--  View Folder  -->
-                <Button
-                    Classes="IconBtn"
-                    Command="{Binding ShaderPacks.OpenDirCommand}"
-                    Grid.Column="2">
-                    <Grid Classes="IconBtnWrapper" ColumnDefinitions="Auto, Auto">
-                        <TextBlock
-                            Classes="FontAwesome"
-                            Grid.Column="0"
-                            Text="&#xf07c;"
-                            VerticalAlignment="Center" />
-                        <TextBlock
-                            Grid.Column="1"
-                            Text="{localization:Translate common.open.directory}"
-                            VerticalAlignment="Center" />
-                    </Grid>
-                </Button>
-            </Grid>
+    <Grid
+        Margin="0"
+        RowDefinitions="Auto, *"
+        RowSpacing="20">
+        <!--  Actions  -->
+        <Grid
+            ColumnDefinitions="Auto, *, Auto, Auto"
+            ColumnSpacing="5"
+            Grid.Row="0">
+            <!--  Search bar  -->
+            <TextBox
+                Classes="TextInput"
+                Grid.Column="0"
+                PlaceholderText="{localization:Translate common.search}"
+                Width="200" />
+            <!--  Download  -->
+            <Button
+                Classes="IconBtn"
+                Command="{Binding ShaderPacks.DownloadCommand}"
+                Grid.Column="2">
+                <Grid Classes="IconBtnWrapper" ColumnDefinitions="Auto, Auto">
+                    <TextBlock
+                        Classes="FontAwesome"
+                        Grid.Column="0"
+                        Text="&#xf0ed;"
+                        VerticalAlignment="Center" />
+                    <TextBlock
+                        Grid.Column="1"
+                        Text="{localization:Translate instance.edit.downloadPacks}"
+                        VerticalAlignment="Center" />
+                </Grid>
+            </Button>
+            <!--  View Folder  -->
+            <Button
+                Classes="IconBtn"
+                Command="{Binding ShaderPacks.OpenDirCommand}"
+                Grid.Column="3">
+                <Grid Classes="IconBtnWrapper" ColumnDefinitions="Auto, Auto">
+                    <TextBlock
+                        Classes="FontAwesome"
+                        Grid.Column="0"
+                        Text="&#xf07c;"
+                        VerticalAlignment="Center" />
+                    <TextBlock
+                        Grid.Column="1"
+                        Text="{localization:Translate common.open.directory}"
+                        VerticalAlignment="Center" />
+                </Grid>
+            </Button>
         </Grid>
-    </Border>
+
+        <ScrollViewer
+            Classes="TableScrollViewer"
+            Grid.Row="1"
+            HorizontalScrollBarVisibility="Disabled">
+            <DataGrid
+                Background="{DynamicResource base-100}"
+                Classes="InstanceMultiTable"
+                ItemsSource="{Binding ShaderPacks.FilteredShaderPacks}"
+                SelectedItem="{Binding ShaderPacks.SelectedShaderPack}">
+                <DataGrid.Columns>
+                    <!--  Enabled  -->
+                    <DataGridCheckBoxColumn
+                        Binding="{Binding IsEnabled}"
+                        Header="{localization:Translate instance.edit.table.enabled}"
+                        IsReadOnly="False"
+                        Width="Auto" />
+                    <!--  Name  -->
+                    <DataGridTextColumn
+                        Binding="{Binding Name}"
+                        Header="{localization:Translate instance.edit.table.name}"
+                        Width="*" />
+                    <!--  Provider  -->
+                    <DataGridTextColumn
+                        Binding="{Binding Platform}"
+                        Header="{localization:Translate instance.edit.table.provider}"
+                        Width="Auto" />
+                    <!--  Size  -->
+                    <DataGridTextColumn
+                        Binding="{Binding FormattedSize}"
+                        Header="{localization:Translate instance.edit.table.size}"
+                        Width="Auto" />
+                </DataGrid.Columns>
+                <DataGrid.ContextMenu>
+                    <ContextMenu>
+                        <!--  Toggle  -->
+                        <MenuItem
+                            Command="{Binding ShaderPacks.ToggleCommand}"
+                            CommandParameter="{Binding ShaderPacks.SelectedShaderPack}"
+                            Header="{localization:Translate common.toggle}" />
+                        <Separator />
+                        <!--  Remove  -->
+                        <MenuItem
+                            Command="{Binding ShaderPacks.RemoveCommand}"
+                            CommandParameter="{Binding ShaderPacks.SelectedShaderPack}"
+                            Header="{localization:Translate common.remove}" />
+                        <Separator />
+                        <!--  Download Packs  -->
+                        <MenuItem Command="{Binding ShaderPacks.DownloadCommand}" Header="{localization:Translate instance.download.shaders}" />
+                        <!--  Open Folder  -->
+                        <MenuItem Command="{Binding ShaderPacks.OpenDirCommand}" Header="{localization:Translate common.open.directory}" />
+                    </ContextMenu>
+                </DataGrid.ContextMenu>
+            </DataGrid>
+        </ScrollViewer>
+    </Grid>
 </UserControl>

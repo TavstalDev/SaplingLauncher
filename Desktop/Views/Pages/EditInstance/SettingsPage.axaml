@@ -10,7 +10,7 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:vm="clr-namespace:Tavstal.SaplingLauncher.Desktop.Views.Models"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <Grid Margin="25,0,25,25" RowDefinitions="Auto, *">
+    <Grid Margin="0" RowDefinitions="Auto, *">
         <!--  Settings Buttons  -->
         <Border Classes="SettingsTabBorder">
             <WrapPanel Classes="SettingsTabWrapper">
