@@ -217,7 +217,7 @@ internal static class Program
     /// <returns>The path of the application folder.</returns>
     public static string GetApplicationDir()
     {
-        switch (OSHelper.GetOperatingSystem())
+        switch (OsHelper.GetOperatingSystem())
         {
             case EOperatingSystem.WINDOWS:
             {
@@ -226,12 +226,12 @@ internal static class Program
             }
             case EOperatingSystem.LINUX:
             {
-                string homeDir = OSHelper.GetHomeDirectory();
+                string homeDir = OsHelper.GetHomeDirectory();
                 return Path.Combine(homeDir, ".local", "share", ".saplingLauncher");
             }
             case EOperatingSystem.MACOS:
             {
-                string homeDir = OSHelper.GetHomeDirectory();
+                string homeDir = OsHelper.GetHomeDirectory();
                 return Path.Combine(homeDir, "Library", "Application Support", "saplingLauncher");
             }
             case EOperatingSystem.UNKNOWN:

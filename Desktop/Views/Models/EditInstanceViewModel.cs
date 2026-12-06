@@ -21,7 +21,6 @@ using Tavstal.SaplingLauncher.Desktop.Models.Instance;
 using Tavstal.SaplingLauncher.Desktop.Services;
 using Tavstal.SaplingLauncher.Desktop.Services.Localization;
 using Tavstal.SaplingLauncher.Desktop.Services.Presentation.Abstractions;
-using Tavstal.SaplingLauncher.Desktop.Services.Storage;
 using Tavstal.SaplingLauncher.Desktop.Services.Storage.Abstractions;
 using Tavstal.SaplingLauncher.Desktop.Views.Models.EditInstance;
 
@@ -190,7 +189,7 @@ public partial class EditInstanceViewModel : LauncherObservableObject
     /// <summary>
     ///     Gets a value that indicates whether the launcher runs on Linux.
     /// </summary>
-    public bool IsLinux => OSHelper.GetOperatingSystem() == EOperatingSystem.LINUX;
+    public bool IsLinux => OsHelper.GetOperatingSystem() == EOperatingSystem.LINUX;
 
     /// <summary>
     ///     Gets the width of the screen.

@@ -11,7 +11,6 @@ using Tavstal.BeaconSDK.Models.Logging;
 using Tavstal.BeaconSDK.Services.Abstractions;
 using Tavstal.SaplingLauncher.Desktop.Models.Enums;
 using Tavstal.SaplingLauncher.Desktop.Services;
-using Tavstal.SaplingLauncher.Desktop.Services.Storage;
 using Tavstal.SaplingLauncher.Desktop.Services.Storage.Abstractions;
 using Tavstal.SaplingLauncher.Desktop.Views;
 

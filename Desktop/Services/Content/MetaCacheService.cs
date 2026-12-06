@@ -21,7 +21,6 @@ using Tavstal.SaplingLauncher.Desktop.Models.DTOs.MetaCache;
 using Tavstal.SaplingLauncher.Desktop.Serialization;
 using Tavstal.SaplingLauncher.Desktop.Services.Content.Abstractions;
 using Tavstal.SaplingLauncher.Desktop.Services.Presentation.Abstractions;
-using Tavstal.SaplingLauncher.Desktop.Services.Storage;
 using Tavstal.SaplingLauncher.Desktop.Services.Storage.Abstractions;
 using Tavstal.SaplingLauncher.Desktop.Services.Update;
 using File = System.IO.File;

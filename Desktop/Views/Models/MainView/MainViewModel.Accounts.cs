@@ -28,7 +28,6 @@ using Tavstal.SaplingLauncher.Desktop.Models.Enums;
 using Tavstal.SaplingLauncher.Desktop.Services;
 using Tavstal.SaplingLauncher.Desktop.Services.Localization;
 using Tavstal.SaplingLauncher.Desktop.Services.Presentation.Abstractions;
-using Tavstal.SaplingLauncher.Desktop.Services.Storage;
 using Tavstal.SaplingLauncher.Desktop.Services.Storage.Abstractions;
 using ImageHelper = Tavstal.SaplingLauncher.Desktop.Helpers.ImageHelper;
 

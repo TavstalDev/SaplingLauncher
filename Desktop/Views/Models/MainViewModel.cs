@@ -17,11 +17,9 @@ using Tavstal.SaplingLauncher.Desktop.Models.Avalonia;
 using Tavstal.SaplingLauncher.Desktop.Models.DTOs.Patch;
 using Tavstal.SaplingLauncher.Desktop.Models.Enums;
 using Tavstal.SaplingLauncher.Desktop.Services;
-using Tavstal.SaplingLauncher.Desktop.Services.Instances;
 using Tavstal.SaplingLauncher.Desktop.Services.Instances.Abstractions;
 using Tavstal.SaplingLauncher.Desktop.Services.Localization;
 using Tavstal.SaplingLauncher.Desktop.Services.Presentation.Abstractions;
-using Tavstal.SaplingLauncher.Desktop.Services.Storage;
 using Tavstal.SaplingLauncher.Desktop.Services.Storage.Abstractions;
 using Tavstal.SaplingLauncher.Desktop.Views.Models.MainView;
 
@@ -120,7 +118,7 @@ public partial class MainViewModel : LauncherObservableObject
     /// <summary>
     ///     Gets a value that indicates whether the launcher runs on Linux.
     /// </summary>
-    public bool IsLinux { get; } = OSHelper.GetOperatingSystem() == EOperatingSystem.LINUX;
+    public bool IsLinux { get; } = OsHelper.GetOperatingSystem() == EOperatingSystem.LINUX;
 
     /// <summary>
     ///     Gets the time of the next cache refresh.

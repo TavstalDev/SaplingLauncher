@@ -6,7 +6,6 @@ using Tavstal.BeaconSDK.Services.Abstractions;
 using Tavstal.SaplingLauncher.Desktop.Models.Enums;
 using Tavstal.SaplingLauncher.Desktop.Services.Localization;
 using Tavstal.SaplingLauncher.Desktop.Services.Presentation.Abstractions;
-using Tavstal.SaplingLauncher.Desktop.Services.Storage;
 using Tavstal.SaplingLauncher.Desktop.Services.Storage.Abstractions;
 
 namespace Tavstal.SaplingLauncher.Desktop.Services.Presentation;

@@ -14,7 +14,6 @@ using Tavstal.SaplingLauncher.Desktop.Models.DTOs.Config;
 using Tavstal.SaplingLauncher.Desktop.Services;
 using Tavstal.SaplingLauncher.Desktop.Services.Localization;
 using Tavstal.SaplingLauncher.Desktop.Services.Presentation.Abstractions;
-using Tavstal.SaplingLauncher.Desktop.Services.Storage;
 using Tavstal.SaplingLauncher.Desktop.Services.Storage.Abstractions;
 
 namespace Tavstal.SaplingLauncher.Desktop.Views.Models.MainView;
@@ -37,7 +36,7 @@ public partial class MainViewModelConfig : LauncherObservableObject
     public MainViewModelConfig()
     {
         CoreConfig = new CoreConfigModel(new LauncherConfigModel(), new JavaConfigModel(),
-            new MinecraftConfigModel(), new MiscConfigModel());
+            new MinecraftConfigModel(), new SandboxConfigModel(), new MiscConfigModel());
     }
 
     /// <summary>

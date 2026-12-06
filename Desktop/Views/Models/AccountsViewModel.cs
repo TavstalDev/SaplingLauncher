@@ -23,7 +23,6 @@ using Tavstal.SaplingLauncher.Desktop.Services;
 using Tavstal.SaplingLauncher.Desktop.Services.Accounts;
 using Tavstal.SaplingLauncher.Desktop.Services.Localization;
 using Tavstal.SaplingLauncher.Desktop.Services.Presentation.Abstractions;
-using Tavstal.SaplingLauncher.Desktop.Services.Storage;
 using Tavstal.SaplingLauncher.Desktop.Services.Storage.Abstractions;
 
 namespace Tavstal.SaplingLauncher.Desktop.Views.Models;
@@ -223,7 +222,7 @@ public partial class AccountsViewModel : LauncherObservableObject
             return;
         }
 
-        var uuid = GameHelper.GetOfflinePlayerUUID(OfflineUsername);
+        var uuid = GameHelper.GetOfflinePlayerUuid(OfflineUsername);
         var accountData = await _launcherStore.GetAccountDataAsync(cancellationToken);
         var account = accountData.Accounts.FirstOrDefault(x => x.Uuid == uuid);
         if (account != null)
@@ -361,7 +360,7 @@ public partial class AccountsViewModel : LauncherObservableObject
     [RelayCommand]
     private void MicrosoftOpenCodeLink()
     {
-        OSHelper.OpenUrl(DeviceData!.VerificationUri);
+        OsHelper.OpenUrl(DeviceData!.VerificationUri);
     }
 
     /// <summary>

@@ -16,11 +16,9 @@ using Tavstal.SaplingLauncher.Desktop.Models.Avalonia;
 using Tavstal.SaplingLauncher.Desktop.Models.Domain;
 using Tavstal.SaplingLauncher.Desktop.Models.Enums;
 using Tavstal.SaplingLauncher.Desktop.Services;
-using Tavstal.SaplingLauncher.Desktop.Services.Instances;
 using Tavstal.SaplingLauncher.Desktop.Services.Instances.Abstractions;
 using Tavstal.SaplingLauncher.Desktop.Services.Localization;
 using Tavstal.SaplingLauncher.Desktop.Services.Presentation.Abstractions;
-using Tavstal.SaplingLauncher.Desktop.Services.Storage;
 using Tavstal.SaplingLauncher.Desktop.Services.Storage.Abstractions;
 
 namespace Tavstal.SaplingLauncher.Desktop.Views.Models.MainView;
@@ -290,7 +288,7 @@ public partial class MainViewModelInstances : LauncherObservableObject
             return;
         }
 
-        instance.GameProcess.Kill();
+        instance.GameProcess.Close();
     }
 
     [RelayCommand]

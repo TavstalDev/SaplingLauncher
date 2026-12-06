@@ -20,7 +20,6 @@ using Tavstal.SaplingLauncher.Desktop.Models.DTOs.InstanceConfig;
 using Tavstal.SaplingLauncher.Desktop.Services;
 using Tavstal.SaplingLauncher.Desktop.Services.Localization;
 using Tavstal.SaplingLauncher.Desktop.Services.Presentation.Abstractions;
-using Tavstal.SaplingLauncher.Desktop.Services.Storage;
 using Tavstal.SaplingLauncher.Desktop.Services.Storage.Abstractions;
 
 namespace Tavstal.SaplingLauncher.Desktop.Views.Models.EditInstance;
@@ -257,7 +256,7 @@ public partial class EditInstanceViewModelSettings : LauncherObservableObject
             return;
 
         InstanceConfig.Java.DefaultJavaPath = Path.Combine(result,
-            OSHelper.GetOperatingSystem() == EOperatingSystem.WINDOWS ? "javaw.exe" : "java");
+            OsHelper.GetOperatingSystem() == EOperatingSystem.WINDOWS ? "javaw.exe" : "java");
     }
 
     [RelayCommand]

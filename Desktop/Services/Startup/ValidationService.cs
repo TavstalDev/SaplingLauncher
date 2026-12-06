@@ -15,7 +15,6 @@ using Tavstal.BeaconSDK.Services.Abstractions.Auth;
 using Tavstal.SaplingLauncher.Desktop.Models;
 using Tavstal.SaplingLauncher.Desktop.Services.Accounts;
 using Tavstal.SaplingLauncher.Desktop.Services.Presentation.Abstractions;
-using Tavstal.SaplingLauncher.Desktop.Services.Storage;
 using Tavstal.SaplingLauncher.Desktop.Services.Storage.Abstractions;
 
 namespace Tavstal.SaplingLauncher.Desktop.Services.Startup;
