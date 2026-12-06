@@ -56,13 +56,13 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Avalonia" Version="12.2.0"/>
+        <PackageReference Include="Avalonia" Version="12.2.1" />
         <PackageReference Include="Avalonia.Controls.DataGrid" Version="12.1.2"/>
         <PackageReference Include="Avalonia.Controls.ItemsRepeater" Version="12.0.0"/>
-        <PackageReference Include="Avalonia.Desktop" Version="12.2.0"/>
-        <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.0"/>
-        <PackageReference Include="Avalonia.Fonts.Inter" Version="12.2.0"/>
-        <PackageReference Include="BeaconSDK" Version="0.1.4" />
+        <PackageReference Include="Avalonia.Desktop" Version="12.2.1" />
+        <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.1" />
+        <PackageReference Include="Avalonia.Fonts.Inter" Version="12.2.1" />
+        <PackageReference Include="BeaconSDK" Version="0.1.5" />
         <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2"/>
         <PackageReference Include="DiscordRichPresence" Version="1.6.1.70"/>
         <PackageReference Include="DynamicData" Version="9.5.0"/>
@@ -78,7 +78,7 @@
         <PackageReference Include="QRCoder" Version="1.9.0"/>
         <PackageReference Include="ReactiveUI.Avalonia" Version="12.1.9"/>
         <PackageReference Include="Velopack" Version="1.2.161"/>
-        <PackageReference Include="YamlDotNet" Version="18.1.0"/>
+        <PackageReference Include="YamlDotNet" Version="18.1.1" />
     </ItemGroup>
 
     <ItemGroup Condition="'$(Configuration)' == 'Debug'">
