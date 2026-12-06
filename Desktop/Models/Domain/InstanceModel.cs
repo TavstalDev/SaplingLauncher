@@ -26,7 +26,6 @@ using Tavstal.SaplingLauncher.Desktop.Serialization;
 using Tavstal.SaplingLauncher.Desktop.Services;
 using Tavstal.SaplingLauncher.Desktop.Services.Localization;
 using Tavstal.SaplingLauncher.Desktop.Services.Presentation.Abstractions;
-using Tavstal.SaplingLauncher.Desktop.Services.Storage;
 using Tavstal.SaplingLauncher.Desktop.Services.Storage.Abstractions;
 using Tavstal.SaplingLauncher.Desktop.Views.Dialogs;
 
@@ -115,7 +114,7 @@ public partial class InstanceModel : ObservableObject, ILauncherProgress, IDispo
         _watcher?.Dispose();
         _cancellationTokenSource.Dispose();
         Icon.Dispose(_bitmapService);
-        GameProcess?.Dispose();
+        //GameProcess?.Dispose();
     }
 
     /// <summary>
@@ -174,21 +173,11 @@ public partial class InstanceModel : ObservableObject, ILauncherProgress, IDispo
         if (GameProcess == null)
             return;
 
-        GameProcess.Exited += (_, _) =>
+        GameProcess.OnExited += (_) =>
         {
             Dispatcher.UIThread.Post(() =>
             {
                 _logger.LogDebug("The instance has exited.");
-                GameProcess = null;
-                IsGameRunning = false;
-            });
-        };
-
-        GameProcess.Disposed += (_, _) =>
-        {
-            Dispatcher.UIThread.Post(() =>
-            {
-                _logger.LogDebug("The instance process has been disposed.");
                 GameProcess = null;
                 IsGameRunning = false;
             });
@@ -274,6 +263,7 @@ public partial class InstanceModel : ObservableObject, ILauncherProgress, IDispo
             MinecraftInstance? gameInstance = null;
             var settings = await _launcherStore.GetSettingsAsync(cancellationToken: cts);
             var gameDetails = new GameDetails(
+                settings.Sandbox.Enable,
                 ConfigModel.Java.JavaPath,
                 ConfigModel.Java.MinMemory,
                 ConfigModel.Java.MaxMemory,
@@ -341,9 +331,9 @@ public partial class InstanceModel : ObservableObject, ILauncherProgress, IDispo
             {
                 Version = minecraftVersion,
                 Game = gameDetails,
-                Path = new PathDetails(settings.Launcher.AssetsDirectoryPath, settings.Launcher.CacheDirectoryPath,
-                    settings.Launcher.LibrariesDirectoryPath, settings.Launcher.VersionsDirectoryPath,
-                    nativeLibraries),
+                Path = new PathDetails( settings.Launcher.AssetsDirectoryPath, settings.Launcher.CacheDirectoryPath,
+                    settings.Launcher.LibrariesDirectoryPath, settings.Launcher.JavaDirectoryPath,
+                    settings.Launcher.VersionsDirectoryPath, nativeLibraries),
                 Launcher = launcherDetails,
                 Client = clientDetails,
                 Resolution = resolution,
@@ -458,12 +448,12 @@ public partial class InstanceModel : ObservableObject, ILauncherProgress, IDispo
                 return;
             }
 
-            GameProcess.Exited += (_, _) =>
+            GameProcess.OnExited += (exitCode) =>
             {
                 if (settings.Minecraft.CloseLauncherOnGameExit)
                     Dispatcher.UIThread.Invoke<Task>(async () =>
                     {
-                        if (ConfigModel.Game.ShowConsoleWhenGameCrashes && GameProcess?.ExitCode != 0)
+                        if (ConfigModel.Game.ShowConsoleWhenGameCrashes && exitCode != 0)
                             await _dialogService.ShowInstanceLogsAsync(Id);
                         else if (ConfigModel.Game.CloseConsoleOnGameExit)
                             await _dialogService.CloseInstanceLogsAsync(Id);
@@ -604,7 +594,7 @@ public partial class InstanceModel : ObservableObject, ILauncherProgress, IDispo
     /// </summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsGameRunning))]
-    public partial Process? GameProcess { get; set; }
+    public partial BeaconProcess? GameProcess { get; set; }
 
     /// <summary>
     ///     Gets or sets a value indicating whether the game is currently running.
