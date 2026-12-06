@@ -16,6 +16,7 @@ public class CoreConfig
         Launcher = new LauncherConfig();
         Java = new JavaConfig();
         Minecraft = new MinecraftConfig();
+        Sandbox = new SandboxConfig();
         Misc = new MiscConfig();
         CacheRefreshDate = DateTime.UtcNow;
     }
@@ -29,6 +30,7 @@ public class CoreConfig
         Launcher = new LauncherConfig(workDir);
         Java = new JavaConfig();
         Minecraft = new MinecraftConfig();
+        Sandbox = new SandboxConfig();
         Misc = new MiscConfig();
         CacheRefreshDate = DateTime.UtcNow;
     }
@@ -41,12 +43,13 @@ public class CoreConfig
     /// <param name="minecraft">The Minecraft settings.</param>
     /// <param name="misc">The other settings.</param>
     /// <param name="cacheRefreshDate">The date when the cache was last refreshed.</param>
-    public CoreConfig(LauncherConfig launcher, JavaConfig java, MinecraftConfig minecraft, MiscConfig misc,
-        DateTime cacheRefreshDate)
+    public CoreConfig(LauncherConfig launcher, JavaConfig java, MinecraftConfig minecraft,
+        SandboxConfig sandbox, MiscConfig misc, DateTime cacheRefreshDate)
     {
         Launcher = launcher;
         Java = java;
         Minecraft = minecraft;
+        Sandbox = sandbox;
         Misc = misc;
         CacheRefreshDate = cacheRefreshDate;
     }
@@ -68,6 +71,9 @@ public class CoreConfig
     /// </summary>
     [JsonPropertyName("minecraft")]
     public MinecraftConfig Minecraft { get; set; }
+
+    [JsonPropertyName("sandbox")]
+    public SandboxConfig Sandbox { get; set; }
 
     /// <summary>
     ///     Gets or sets the other settings.

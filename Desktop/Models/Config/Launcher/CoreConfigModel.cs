@@ -18,6 +18,7 @@ public partial class CoreConfigModel : ObservableObject
         Launcher = new LauncherConfigModel();
         Java = new JavaConfigModel();
         Minecraft = new MinecraftConfigModel();
+        Sandbox = new SandboxConfigModel();
         Misc = new  MiscConfigModel();
     }
 
@@ -29,11 +30,12 @@ public partial class CoreConfigModel : ObservableObject
     /// <param name="minecraft">The Minecraft settings.</param>
     /// <param name="misc">The other settings.</param>
     public CoreConfigModel(LauncherConfigModel launcher, JavaConfigModel java, MinecraftConfigModel minecraft,
-        MiscConfigModel misc)
+        SandboxConfigModel sandbox, MiscConfigModel misc)
     {
         Launcher = launcher;
         Java = java;
         Minecraft = minecraft;
+        Sandbox = sandbox;
         Misc = misc;
     }
 
@@ -76,6 +78,13 @@ public partial class CoreConfigModel : ObservableObject
             CloseLauncherOnGameStart = config.Minecraft.CloseLauncherOnGameStart,
             CloseLauncherOnGameExit = config.Minecraft.CloseLauncherOnGameExit
         };
+        Sandbox = new SandboxConfigModel
+        {
+            Enable = config.Sandbox.Enable,
+            AllowDocumentsDirAccess =  config.Sandbox.AllowDocumentsDirAccess,
+            AllowDownloadDirAccess =  config.Sandbox.AllowDownloadDirAccess,
+            CustomPaths = [.. config.Sandbox.CustomPaths]
+        };
         Misc = new MiscConfigModel
         {
             PreLaunchCommand = config.Misc.PreLaunchCommand,
@@ -108,6 +117,9 @@ public partial class CoreConfigModel : ObservableObject
     /// </summary>
     [ObservableProperty]
     public partial MinecraftConfigModel Minecraft { get; set; }
+
+    [ObservableProperty]
+    public partial SandboxConfigModel Sandbox { get; set; }
 
     /// <summary>
     ///     Gets or sets the other settings.
