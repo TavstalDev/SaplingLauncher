@@ -168,7 +168,7 @@ public partial class InstanceModel : ObservableObject, ILauncherProgress, IDispo
     /// <summary>
     ///     Adds handlers to the game process for exit and disposal, and starts watching the game log.
     /// </summary>
-    public void AttachProcessEvent()
+    private void AttachProcessEvent()
     {
         if (GameProcess == null)
             return;
@@ -441,12 +441,6 @@ public partial class InstanceModel : ObservableObject, ILauncherProgress, IDispo
 
             if (ConfigModel.Game.ShowConsoleWhileGameRunning)
                 await _dialogService.ShowInstanceLogsAsync(Id);
-
-            if (settings.Minecraft.CloseLauncherOnGameStart)
-            {
-                await _dialogService.CloseAsync();
-                return;
-            }
 
             GameProcess.OnExited += (exitCode) =>
             {

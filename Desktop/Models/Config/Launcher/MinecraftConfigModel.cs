@@ -18,15 +18,12 @@ public partial class MinecraftConfigModel : ObservableObject
     /// <param name="startMaximized">Whether the game starts maximized.</param>
     /// <param name="windowWidth">The width of the game window.</param>
     /// <param name="windowHeight">The height of the game window.</param>
-    /// <param name="closeLauncherOnGameStart">Whether the launcher closes when the game starts.</param>
     /// <param name="closeLauncherOnGameExit">Whether the launcher closes when the game exits.</param>
-    public MinecraftConfigModel(bool startMaximized, uint windowWidth, uint windowHeight, bool closeLauncherOnGameStart,
-        bool closeLauncherOnGameExit)
+    public MinecraftConfigModel(bool startMaximized, uint windowWidth, uint windowHeight, bool closeLauncherOnGameExit)
     {
         StartMaximized = startMaximized;
         WindowWidth = windowWidth;
         WindowHeight = windowHeight;
-        CloseLauncherOnGameStart = closeLauncherOnGameStart;
         CloseLauncherOnGameExit = closeLauncherOnGameExit;
     }
 
@@ -47,12 +44,6 @@ public partial class MinecraftConfigModel : ObservableObject
     /// </summary>
     [ObservableProperty]
     public partial uint WindowHeight { get; set; }
-
-    /// <summary>
-    ///     Gets or sets a value that indicates whether the launcher closes when the game starts.
-    /// </summary>
-    [ObservableProperty]
-    public partial bool CloseLauncherOnGameStart { get; set; }
 
     /// <summary>
     ///     Gets or sets a value that indicates whether the launcher closes when the game exits.

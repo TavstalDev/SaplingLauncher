@@ -288,7 +288,6 @@ public partial class MainViewModelConfig : LauncherObservableObject
                     StartMaximized = newValue.Minecraft.StartMaximized,
                     WindowHeight = newValue.Minecraft.WindowHeight,
                     WindowWidth = newValue.Minecraft.WindowWidth,
-                    CloseLauncherOnGameStart = newValue.Minecraft.CloseLauncherOnGameStart,
                     CloseLauncherOnGameExit = newValue.Minecraft.CloseLauncherOnGameExit
                 },
             Sandbox = new SandboxConfig

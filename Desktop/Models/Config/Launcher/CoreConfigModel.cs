@@ -76,7 +76,6 @@ public partial class CoreConfigModel : ObservableObject
             StartMaximized = config.Minecraft.StartMaximized,
             WindowWidth = config.Minecraft.WindowWidth,
             WindowHeight = config.Minecraft.WindowHeight,
-            CloseLauncherOnGameStart = config.Minecraft.CloseLauncherOnGameStart,
             CloseLauncherOnGameExit = config.Minecraft.CloseLauncherOnGameExit
         };
         Sandbox = new SandboxConfigModel

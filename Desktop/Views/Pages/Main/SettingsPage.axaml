@@ -351,15 +351,6 @@
                                     Value="{Binding Config.CoreConfig.Minecraft.WindowHeight, Mode=TwoWay}" />
                             </Grid>
 
-                            <!--  Close Launcher after game opens  -->
-                            <Grid Classes="SettingsContentGrid" ColumnDefinitions="*, 150">
-                                <TextBlock Classes="SettingsName" Text="{localization:Translate settings.minecraft.closeOpen}" />
-                                <ToggleSwitch
-                                    Classes="SettingsSwitch"
-                                    Grid.Column="1"
-                                    IsChecked="{Binding Config.CoreConfig.Minecraft.CloseLauncherOnGameStart, Mode=TwoWay}" />
-                            </Grid>
-
                             <!--  Close Launcher after game closes  -->
                             <Grid Classes="SettingsContentGrid" ColumnDefinitions="*, 150">
                                 <TextBlock Classes="SettingsName" Text="{localization:Translate settings.minecraft.closeExit}" />
