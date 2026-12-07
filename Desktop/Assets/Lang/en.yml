@@ -482,6 +482,7 @@
     "game": "Game"
     "customCommands": "Custom Commands"
     "environment": "Environment"
+    "sandbox": "Sandbox"
     "misc": "Misc"
   "launcher":
     "discordRPC": "Enable Discord RPC"
@@ -514,6 +515,10 @@
     "permaGen": "PermaGen"
     "path": "Java path"
     "jvmArgs": "JVM ARGUMENTS"
+  "sandbox":
+    "allowDownDir": "Allow Downloads Dir Access"
+    "allowDocsDir": "Allow Documents Dir Access"
+    "customPaths": "Custom Paths"
   "misc":
     "subtitle":
       "customCommands": "CUSTOM COMMANDS"
