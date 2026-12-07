@@ -41,6 +41,7 @@ public class CoreConfig
     /// <param name="launcher">The launcher settings.</param>
     /// <param name="java">The Java settings.</param>
     /// <param name="minecraft">The Minecraft settings.</param>
+    /// <param name="sandbox">The sandbox settings.</param>
     /// <param name="misc">The other settings.</param>
     /// <param name="cacheRefreshDate">The date when the cache was last refreshed.</param>
     public CoreConfig(LauncherConfig launcher, JavaConfig java, MinecraftConfig minecraft,
@@ -72,6 +73,9 @@ public class CoreConfig
     [JsonPropertyName("minecraft")]
     public MinecraftConfig Minecraft { get; set; }
 
+    /// <summary>
+    ///     Gets or sets the sandbox settings.
+    /// </summary>
     [JsonPropertyName("sandbox")]
     public SandboxConfig Sandbox { get; set; }
 

@@ -28,6 +28,7 @@ public partial class CoreConfigModel : ObservableObject
     /// <param name="launcher">The launcher settings.</param>
     /// <param name="java">The Java settings.</param>
     /// <param name="minecraft">The Minecraft settings.</param>
+    /// <param name="sandbox">The sandbox settings.</param>
     /// <param name="misc">The other settings.</param>
     public CoreConfigModel(LauncherConfigModel launcher, JavaConfigModel java, MinecraftConfigModel minecraft,
         SandboxConfigModel sandbox, MiscConfigModel misc)
@@ -118,6 +119,9 @@ public partial class CoreConfigModel : ObservableObject
     [ObservableProperty]
     public partial MinecraftConfigModel Minecraft { get; set; }
 
+    /// <summary>
+    ///     Gets or sets the sandbox settings.
+    /// </summary>
     [ObservableProperty]
     public partial SandboxConfigModel Sandbox { get; set; }
 

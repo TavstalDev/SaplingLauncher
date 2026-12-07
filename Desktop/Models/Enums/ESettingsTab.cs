@@ -20,6 +20,9 @@ public enum ESettingsTab
     /// </summary>
     Java = 2,
 
+    /// <summary>
+    ///     Sandbox settings (file access limits for launched instances).
+    /// </summary>
     Sandbox = 3,
 
     /// <summary>
