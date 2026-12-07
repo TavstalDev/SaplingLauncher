@@ -1,5 +1,6 @@
 using System;
 using System.ComponentModel;
+using System.Linq;
 using System.Threading.Tasks;
 using Avalonia.Controls;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -170,6 +171,7 @@ public partial class MainViewModelConfig : LauncherObservableObject
         config.Launcher.PropertyChanged += OnChildConfigPropertyChanged;
         config.Java.PropertyChanged += OnChildConfigPropertyChanged;
         config.Minecraft.PropertyChanged += OnChildConfigPropertyChanged;
+        config.Sandbox.PropertyChanged += OnChildConfigPropertyChanged;
         config.Misc.PropertyChanged += OnChildConfigPropertyChanged;
     }
 
@@ -184,6 +186,7 @@ public partial class MainViewModelConfig : LauncherObservableObject
         config.Launcher.PropertyChanged -= OnChildConfigPropertyChanged;
         config.Java.PropertyChanged -= OnChildConfigPropertyChanged;
         config.Minecraft.PropertyChanged -= OnChildConfigPropertyChanged;
+        config.Sandbox.PropertyChanged -= OnChildConfigPropertyChanged;
         config.Misc.PropertyChanged -= OnChildConfigPropertyChanged;
     }
 
@@ -288,6 +291,13 @@ public partial class MainViewModelConfig : LauncherObservableObject
                     CloseLauncherOnGameStart = newValue.Minecraft.CloseLauncherOnGameStart,
                     CloseLauncherOnGameExit = newValue.Minecraft.CloseLauncherOnGameExit
                 },
+            Sandbox = new SandboxConfig
+            {
+                Enable = newValue.Sandbox.Enable,
+                AllowDocumentsDirAccess =  newValue.Sandbox.AllowDocumentsDirAccess,
+                AllowDownloadDirAccess =   newValue.Sandbox.AllowDownloadDirAccess,
+                CustomPaths = newValue.Sandbox.CustomPaths.ToList()
+            },
             Misc = new MiscConfig
             {
                 PreLaunchCommand = newValue.Misc.PreLaunchCommand,

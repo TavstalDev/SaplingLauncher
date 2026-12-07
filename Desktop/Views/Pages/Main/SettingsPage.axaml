@@ -8,6 +8,7 @@
     xmlns="https://github.com/avaloniaui"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:domain="clr-namespace:Tavstal.SaplingLauncher.Desktop.Models.Domain"
+    xmlns:enums="clr-namespace:Tavstal.SaplingLauncher.Desktop.Models.Enums"
     xmlns:localization="clr-namespace:Tavstal.SaplingLauncher.Desktop.Localization"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:vm="clr-namespace:Tavstal.SaplingLauncher.Desktop.Views.Models"
@@ -22,24 +23,35 @@
             <WrapPanel Classes="SettingsTabWrapper">
                 <Button
                     Classes="SettingsTabBtn SettingsTabBtnActive"
+                    Classes.SettingsTabBtnActive="{Binding CurrentSettingsTab, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static enums:ESettingsTab.Launcher}}"
                     Click="LauncherSettingsBtn_OnClick"
                     Name="LauncherSettingsBtn">
                     <TextBlock Text="{localization:Translate settings.tab.launcher}" />
                 </Button>
                 <Button
                     Classes="SettingsTabBtn"
+                    Classes.SettingsTabBtnActive="{Binding CurrentSettingsTab, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static enums:ESettingsTab.Minecraft}}"
                     Click="MinecraftSettingsBtn_OnClick"
                     Name="MinecraftSettingsBtn">
                     <TextBlock Text="{localization:Translate settings.tab.minecraft}" />
                 </Button>
                 <Button
                     Classes="SettingsTabBtn"
+                    Classes.SettingsTabBtnActive="{Binding CurrentSettingsTab, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static enums:ESettingsTab.Java}}"
                     Click="JavaSettingsBtn_OnClick"
                     Name="JavaSettingsBtn">
                     <TextBlock Text="{localization:Translate settings.tab.java}" />
                 </Button>
                 <Button
                     Classes="SettingsTabBtn"
+                    Classes.SettingsTabBtnActive="{Binding CurrentSettingsTab, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static enums:ESettingsTab.Sandbox}}"
+                    Click="SandboxSettingsBtn_OnClick"
+                    Name="SandboxSettingsBtn">
+                    <TextBlock Text="{localization:Translate settings.tab.sandbox}" />
+                </Button>
+                <Button
+                    Classes="SettingsTabBtn"
+                    Classes.SettingsTabBtnActive="{Binding CurrentSettingsTab, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static enums:ESettingsTab.Misc}}"
                     Click="MiscSettingsBtn_OnClick"
                     Name="MiscSettingsBtn">
                     <TextBlock Text="{localization:Translate settings.tab.misc}" />
@@ -445,6 +457,51 @@
                                 MinHeight="128"
                                 Text="{Binding Config.CoreConfig.Java.JvmArguments, Mode=TwoWay}"
                                 TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Border>
+                </ListBox>
+
+                <!--  Sandbox  -->
+                <ListBox Classes="SettingsPageContainer" Padding="0,0,15,0">
+                    <Border Classes="SettingsCategoryBorder">
+                        <StackPanel>
+                            <!--  Category Title  -->
+                            <TextBlock Classes="SettingsCategoryText" Text="{localization:Translate settings.launcher.subtitle.general}" />
+
+                            <!--  Enable  -->
+                            <Grid Classes="SettingsContentGrid" ColumnDefinitions="*, 150">
+                                <TextBlock Classes="SettingsName" Text="{localization:Translate common.enable}" />
+                                <ToggleSwitch
+                                    Classes="SettingsSwitch"
+                                    Grid.Column="1"
+                                    IsChecked="{Binding Config.CoreConfig.Sandbox.Enable, Mode=TwoWay}" />
+                            </Grid>
+
+                            <!--  Allow Downloads Dir Access  -->
+                            <Grid
+                                Classes="SettingsContentGrid"
+                                ColumnDefinitions="*, 150"
+                                IsEnabled="False">
+                                <TextBlock Classes="SettingsName" Text="{localization:Translate settings.sandbox.allowDownDir}" />
+                                <ToggleSwitch
+                                    Classes="SettingsSwitch"
+                                    Grid.Column="1"
+                                    IsChecked="{Binding Config.CoreConfig.Sandbox.AllowDownloadDirAccess, Mode=TwoWay}" />
+                            </Grid>
+
+                            <!--  Allow Documents Dir Access  -->
+                            <Grid
+                                Classes="SettingsContentGrid"
+                                ColumnDefinitions="*, 150"
+                                IsEnabled="False">
+                                <TextBlock Classes="SettingsName" Text="{localization:Translate settings.sandbox.allowDocsDir}" />
+                                <ToggleSwitch
+                                    Classes="SettingsSwitch"
+                                    Grid.Column="1"
+                                    IsChecked="{Binding Config.CoreConfig.Sandbox.AllowDocumentsDirAccess, Mode=TwoWay}" />
+                            </Grid>
+
+                            <!--  Custom Paths  -->
                         </StackPanel>
                     </Border>
                 </ListBox>

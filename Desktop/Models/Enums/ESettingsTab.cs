@@ -20,8 +20,10 @@ public enum ESettingsTab
     /// </summary>
     Java = 2,
 
+    Sandbox = 3,
+
     /// <summary>
     ///     Miscellaneous settings (custom commands, native libraries, performance toggles, preferences).
     /// </summary>
-    Misc = 3
+    Misc = 4
 }

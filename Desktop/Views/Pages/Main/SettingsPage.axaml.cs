@@ -11,15 +11,12 @@ namespace Tavstal.SaplingLauncher.Desktop.Views.Pages.Main;
 /// </summary>
 public partial class SettingsPage : UserControl
 {
-    private Button _selectedSettingsTabButton;
-
     /// <summary>
     ///     Creates a new instance of the page.
     /// </summary>
     public SettingsPage()
     {
         InitializeComponent();
-        _selectedSettingsTabButton = LauncherSettingsBtn;
     }
 
     private void Language_OnSelected(object? sender, SelectionChangedEventArgs e)
@@ -48,6 +45,11 @@ public partial class SettingsPage : UserControl
         HandleSettingsTabChange(ESettingsTab.Java);
     }
 
+    private void  SandboxSettingsBtn_OnClick(object? sender, RoutedEventArgs e)
+    {
+        HandleSettingsTabChange(ESettingsTab.Sandbox);
+    }
+
     private void MiscSettingsBtn_OnClick(object? sender, RoutedEventArgs e)
     {
         HandleSettingsTabChange(ESettingsTab.Misc);
@@ -62,15 +64,5 @@ public partial class SettingsPage : UserControl
             return;
 
         viewModel.CurrentSettingsTab = tabType;
-        _selectedSettingsTabButton.Classes.Remove("SettingsTabBtnActive");
-        _selectedSettingsTabButton = tabType switch
-        {
-            ESettingsTab.Launcher => LauncherSettingsBtn,
-            ESettingsTab.Minecraft => MinecraftSettingsBtn,
-            ESettingsTab.Java => JavaSettingsBtn,
-            ESettingsTab.Misc => MiscSettingsBtn,
-            _ => _selectedSettingsTabButton
-        };
-        _selectedSettingsTabButton.Classes.Add("SettingsTabBtnActive");
     }
 }
