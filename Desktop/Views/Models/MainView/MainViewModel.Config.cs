@@ -261,6 +261,7 @@ public partial class MainViewModelConfig : LauncherObservableObject
                     EnableDiscordRpc = newValue.Launcher.EnableDiscordRpc,
                     EnableAutomaticUpdates = newValue.Launcher.EnableAutomaticUpdates,
                     UpdateInterval = newValue.Launcher.UpdateInterval,
+                    // ReSharper disable once ConstantConditionalAccessQualifier
                     NextUpdateCheck = oldSettings?.Launcher.NextUpdateCheck ?? DateTime.UtcNow,
                     Language = newValue.Launcher.Language,
                     Theme = newValue.Launcher.Theme,

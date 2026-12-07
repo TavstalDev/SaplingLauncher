@@ -76,10 +76,7 @@
                             <!--  Progress Bar and Details  -->
                             <StackPanel Grid.Row="1" Spacing="5">
                                 <!--  Progress bar  -->
-                                <ProgressBar
-                                    Classes="InstallProgress"
-                                    Name="ProgressBar"
-                                    Value="{Binding ProgressValue}" />
+                                <ProgressBar Name="ProgressBar" Value="{Binding ProgressValue}" />
 
                                 <Grid ColumnDefinitions="*, *">
                                     <!--  Task display  -->

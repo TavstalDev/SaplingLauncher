@@ -41,7 +41,7 @@ public partial class ResourceBaseModel : ObservableObject
     ///     Gets or sets the bitmap icon for the resource.
     /// </summary>
     [ObservableProperty]
-    public partial BitmapEntry Icon { get; set; }
+    public partial BitmapEntry Icon { get; set; } = null!;
 
     /// <summary>
     ///     Gets or sets the URL of the resource's icon.

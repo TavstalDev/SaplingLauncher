@@ -249,11 +249,7 @@ internal static class Program
         return AppBuilder.Configure<App>()
             .UsePlatformDetect()
             .WithInterFont()
-#if DEBUG
             .LogToTrace()
-#else
-            .LogToTrace(Avalonia.Logging.LogEventLevel.Warning)
-#endif
             .UseReactiveUI(_ => { });
     }
 

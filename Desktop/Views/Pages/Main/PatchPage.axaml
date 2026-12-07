@@ -7,8 +7,6 @@
     x:Name="Root"
     xmlns="https://github.com/avaloniaui"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:dtOs="clr-namespace:Tavstal.SaplingLauncher.Desktop.Models.DTOs"
-    xmlns:enums="clr-namespace:Tavstal.SaplingLauncher.Desktop.Models.Enums"
     xmlns:localization="clr-namespace:Tavstal.SaplingLauncher.Desktop.Localization"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:md="clr-namespace:MarkView.Avalonia;assembly=MarkView.Avalonia"

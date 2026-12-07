@@ -61,6 +61,7 @@ public partial class InstanceVersionSelectorViewModel : LauncherObservableObject
         IManifestService manifestService, IEventService eventService)
     {
         _instance = instance;
+        // ReSharper disable once ConditionalAccessQualifierIsNonNullableAccordingToAPIContract
         Kind = instance?.Kind ?? EMinecraftKind.VANILLA;
 
         if (Design.IsDesignMode)
