@@ -53,20 +53,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   solution.
 - **Portable detection**: `IUpdateService.IsPortable()` reports whether the launcher is installed, used to choose
   storage locations and skip update checks for portable builds.
+- **Sandbox settings**: Sandbox configuration models and a settings tab for file access limits of launched instances,
+  including localization strings.
 
 ### Changed
 
 - Upgraded the target framework to **.NET 10** and Avalonia to the 12.x release line, along with related packages
   (ReactiveUI.Avalonia, MarkView, BeaconSDK, Velopack, Microsoft.Extensions.* 11.0 and others).
-- Updated BeaconSDK to 0.1.4 and refreshed the GitHub Actions used by the workflows.
+- Updated BeaconSDK and related SDK/HTTP packages, and refreshed GitHub Actions used by the workflows.
 - Debug builds now use a version string that includes the short Git commit hash.
 - Split `MainWindow` into multiple pages and reorganized the main view into page containers; `PlayPage` now uses
   `ItemsRepeater` and a uniform grid layout.
 - Replaced `WrapPanel` button layouts with `Grid` for improved responsiveness, and applied updated button-wrapper,
   list-box and theme styles.
+- Restructured the edit instance window and page layouts for a cleaner structure.
 - Consolidated the codebase into the `Desktop` project; removed the separate `Common` and `Core` projects and
   reorganized service/model namespaces into layers.
 - Migrated from static helper classes to dependency-injected service abstractions throughout the application.
+- Moved service interfaces into `Abstractions` namespaces and switched instance process handling to `BeaconProcess`.
 - Replaced `Newtonsoft.Json` with `System.Text.Json` for better AOT support; added source generation contexts for
   serialization.
 - Switched observable properties to partial properties and added `ReactiveUI.Binding` to view models for improved data
