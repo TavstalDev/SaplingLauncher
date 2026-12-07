@@ -1,41 +1,43 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <SolidColorBrush x:Key="base-100" Color="#ffffff" />
-    <SolidColorBrush x:Key="base-200" Color="#f4f4f5" />
-    <SolidColorBrush x:Key="base-300" Color="#e9e9ec" />
-    <SolidColorBrush x:Key="base-content" Color="#18181b" />
-    <SolidColorBrush x:Key="base-overlay" Color="#B3000000" />
-    <SolidColorBrush x:Key="border-one" Color="#e0e0e4" />
-    <SolidColorBrush x:Key="border-two" Color="#d2d2d8" />
+    <!--  ReSharper disable InconsistentNaming  -->
+    <SolidColorBrush Color="#ffffff" x:Key="base-100" />
+    <SolidColorBrush Color="#f4f4f5" x:Key="base-200" />
+    <SolidColorBrush Color="#e9e9ec" x:Key="base-300" />
+    <SolidColorBrush Color="#18181b" x:Key="base-content" />
+    <SolidColorBrush Color="#B3000000" x:Key="base-overlay" />
+    <SolidColorBrush Color="#e0e0e4" x:Key="border-one" />
+    <SolidColorBrush Color="#d2d2d8" x:Key="border-two" />
 
-    <SolidColorBrush x:Key="default" Color="#eeeef0" />
-    <SolidColorBrush x:Key="default-border" Color="#d2d2d8" />
-    <SolidColorBrush x:Key="default-content" Color="#18181b" />
+    <SolidColorBrush Color="#eeeef0" x:Key="default" />
+    <SolidColorBrush Color="#d2d2d8" x:Key="default-border" />
+    <SolidColorBrush Color="#18181b" x:Key="default-content" />
 
-    <SolidColorBrush x:Key="primary" Color="#00805A" />
-    <SolidColorBrush x:Key="primary-border" Color="#006648" />
-    <SolidColorBrush x:Key="primary-content" Color="#FFFFFF" />
-    <SolidColorBrush x:Key="secondary" Color="#5B6170" />
-    <SolidColorBrush x:Key="secondary-border" Color="#444A58" />
-    <SolidColorBrush x:Key="secondary-content" Color="#FFFFFF" />
+    <SolidColorBrush Color="#00805A" x:Key="primary" />
+    <SolidColorBrush Color="#006648" x:Key="primary-border" />
+    <SolidColorBrush Color="#FFFFFF" x:Key="primary-content" />
+    <SolidColorBrush Color="#5B6170" x:Key="secondary" />
+    <SolidColorBrush Color="#444A58" x:Key="secondary-border" />
+    <SolidColorBrush Color="#FFFFFF" x:Key="secondary-content" />
 
-    <SolidColorBrush x:Key="accent" Color="#00a597" />
-    <SolidColorBrush x:Key="accent-content" Color="#00201d" />
+    <SolidColorBrush Color="#00a597" x:Key="accent" />
+    <SolidColorBrush Color="#00201d" x:Key="accent-content" />
 
-    <SolidColorBrush x:Key="neutral" Color="#1f2024" />
-    <SolidColorBrush x:Key="neutral-content" Color="#FFFFFF" />
+    <SolidColorBrush Color="#1f2024" x:Key="neutral" />
+    <SolidColorBrush Color="#FFFFFF" x:Key="neutral-content" />
 
-    <SolidColorBrush x:Key="info" Color="#0b9fe3" />
-    <SolidColorBrush x:Key="info-content" Color="#00141f" />
+    <SolidColorBrush Color="#0b9fe3" x:Key="info" />
+    <SolidColorBrush Color="#00141f" x:Key="info-content" />
 
-    <SolidColorBrush x:Key="success" Color="#00a06a" />
-    <SolidColorBrush x:Key="success-content" Color="#001a11" />
+    <SolidColorBrush Color="#00a06a" x:Key="success" />
+    <SolidColorBrush Color="#001a11" x:Key="success-content" />
 
-    <SolidColorBrush x:Key="warning" Color="#f5b000" />
-    <SolidColorBrush x:Key="warning-content" Color="#2b1400" />
+    <SolidColorBrush Color="#f5b000" x:Key="warning" />
+    <SolidColorBrush Color="#2b1400" x:Key="warning-content" />
 
-    <SolidColorBrush x:Key="error" Color="#ef4448" />
-    <SolidColorBrush x:Key="error-content" Color="#1a0005" />
+    <SolidColorBrush Color="#ef4448" x:Key="error" />
+    <SolidColorBrush Color="#1a0005" x:Key="error-content" />
 
-    <SolidColorBrush x:Key="text-faded" Color="#5F6573" />
-    <SolidColorBrush x:Key="text-muted" Color="#9499A5" />
+    <SolidColorBrush Color="#5F6573" x:Key="text-faded" />
+    <SolidColorBrush Color="#9499A5" x:Key="text-muted" />
+    <!--  ReSharper restore InconsistentNaming  -->
 </ResourceDictionary>
