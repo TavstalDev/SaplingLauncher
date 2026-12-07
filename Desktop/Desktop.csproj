@@ -62,7 +62,7 @@
         <PackageReference Include="Avalonia.Desktop" Version="12.2.1" />
         <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.1" />
         <PackageReference Include="Avalonia.Fonts.Inter" Version="12.2.1" />
-        <PackageReference Include="BeaconSDK" Version="0.1.5" />
+        <PackageReference Include="BeaconSDK" Version="0.1.7" />
         <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2"/>
         <PackageReference Include="DiscordRichPresence" Version="1.6.1.70"/>
         <PackageReference Include="DynamicData" Version="9.5.0"/>
@@ -70,7 +70,9 @@
         <PackageReference Include="Microsoft.AspNetCore.DataProtection" Version="11.0.0"/>
         <PackageReference Include="Microsoft.Extensions.Caching.Memory" Version="11.0.0"/>
         <PackageReference Include="Microsoft.Extensions.Hosting" Version="11.0.0"/>
-        <PackageReference Include="MinecraftSkinRender" Version="1.2.0"/>
+        <PackageReference Include="Microsoft.Extensions.Http" Version="11.0.0" />
+        <PackageReference Include="Microsoft.Mxc.Sdk" Version="1.2.0" />
+        <PackageReference Include="MinecraftSkinRender" Version="1.2.0" />
         <PackageReference Include="MinecraftSkinRender.Image" Version="1.2.0"/>
         <PackageReference Include="Modrinth.Net" Version="3.8.2"/>
         <PackageReference Include="NbtLib" Version="1.0.1"/>
