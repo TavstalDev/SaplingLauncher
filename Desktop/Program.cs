@@ -278,7 +278,14 @@ internal static class Program
                 {
                     var informationalVersionAttribute =
                         (AssemblyInformationalVersionAttribute)versionAttributes[0];
-                    currentVersion = new Version(informationalVersionAttribute.InformationalVersion);
+                    if (informationalVersionAttribute.InformationalVersion.Contains("+"))
+                    {
+                        string[] parts = informationalVersionAttribute.InformationalVersion.Split('+', 2);
+                        field = parts[0] +  "+" + (parts[1].Length > 8 ? parts[1].Substring(0, 8) : parts[1]);
+                    }
+                    else
+                        field = informationalVersionAttribute.InformationalVersion;
+                    return field;
                 }
                 else
                 {
@@ -302,11 +309,17 @@ internal static class Program
     {
         get
         {
-#if DEBUG
-            return "dev";
-#else
-            return "stable";
-#endif
+            var configuration = Assembly.GetExecutingAssembly()
+                .GetCustomAttribute<AssemblyConfigurationAttribute>()?
+                .Configuration;
+
+            return configuration?.ToLowerInvariant() switch
+            {
+                "debug" => "dev",
+                "snapshot" => "snapshot",
+                "release" => "stable",
+                _ => "unknown"
+            };
         }
     }
 
