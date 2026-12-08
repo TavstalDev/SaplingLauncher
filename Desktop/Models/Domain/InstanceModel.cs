@@ -399,6 +399,7 @@ public partial class InstanceModel : ObservableObject, ILauncherProgress, IDispo
                     OpenReporter();
                     javaPath = await _javaService.DownloadJavaVersionAsync(requiredJavaVersion,
                         settings.Launcher.JavaDirectoryPath, mirrorsPath, prog, cts);
+                    await _javaService.LocateJavaInstallationsAsync(settings.Launcher.JavaDirectoryPath, true, cts);
                     CloseReporter();
                     if (string.IsNullOrEmpty(javaPath))
                     {
