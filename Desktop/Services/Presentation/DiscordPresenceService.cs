@@ -3,6 +3,7 @@ using Avalonia.Controls;
 using DiscordRPC;
 using Tavstal.BeaconSDK.Models.Logging;
 using Tavstal.BeaconSDK.Services.Abstractions;
+using Tavstal.BeaconSDK.Services.Abstractions.Logging;
 using Tavstal.SaplingLauncher.Desktop.Models.Enums;
 using Tavstal.SaplingLauncher.Desktop.Services.Localization;
 using Tavstal.SaplingLauncher.Desktop.Services.Presentation.Abstractions;

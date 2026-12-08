@@ -18,6 +18,8 @@ using Tavstal.BeaconSDK.Models.Instance;
 using Tavstal.BeaconSDK.Models.Instance.Config;
 using Tavstal.BeaconSDK.Models.Logging;
 using Tavstal.BeaconSDK.Services.Abstractions;
+using Tavstal.BeaconSDK.Services.Abstractions.Instance;
+using Tavstal.BeaconSDK.Services.Abstractions.Logging;
 using Tavstal.SaplingLauncher.Desktop.Constants;
 using Tavstal.SaplingLauncher.Desktop.Models.DTOs;
 using Tavstal.SaplingLauncher.Desktop.Models.DTOs.InstanceConfig;

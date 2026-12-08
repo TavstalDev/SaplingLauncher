@@ -9,6 +9,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Tavstal.BeaconSDK.Helpers.IO;
 using Tavstal.BeaconSDK.Models.Logging;
 using Tavstal.BeaconSDK.Services.Abstractions;
+using Tavstal.BeaconSDK.Services.Abstractions.Logging;
 using Tavstal.SaplingLauncher.Desktop.Models.Enums;
 using Tavstal.SaplingLauncher.Desktop.Services;
 using Tavstal.SaplingLauncher.Desktop.Services.Storage.Abstractions;

@@ -1,5 +1,7 @@
 using Tavstal.BeaconSDK.Models.Config;
 using Tavstal.BeaconSDK.Services.Abstractions;
+using Tavstal.BeaconSDK.Services.Abstractions.Instance;
+using Tavstal.BeaconSDK.Services.Abstractions.Logging;
 using Tavstal.SaplingLauncher.Desktop.Models.Domain;
 using Tavstal.SaplingLauncher.Desktop.Models.DTOs;
 using Tavstal.SaplingLauncher.Desktop.Services.Instances.Abstractions;

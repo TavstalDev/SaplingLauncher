@@ -20,6 +20,7 @@ using Tavstal.BeaconSDK.Models.Logging;
 using Tavstal.BeaconSDK.Models.MojangApi.User;
 using Tavstal.BeaconSDK.Services.Abstractions;
 using Tavstal.BeaconSDK.Services.Abstractions.Auth;
+using Tavstal.BeaconSDK.Services.Abstractions.Logging;
 using Tavstal.SaplingLauncher.Desktop.Constants;
 using Tavstal.SaplingLauncher.Desktop.Models.Avalonia;
 using Tavstal.SaplingLauncher.Desktop.Models.Domain;

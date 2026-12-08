@@ -12,6 +12,7 @@ using Tavstal.BeaconSDK.Models.Accounts;
 using Tavstal.BeaconSDK.Models.Logging;
 using Tavstal.BeaconSDK.Models.MojangApi.User;
 using Tavstal.BeaconSDK.Services.Abstractions;
+using Tavstal.BeaconSDK.Services.Abstractions.Logging;
 
 namespace Tavstal.SaplingLauncher.Desktop.Services.Accounts;
 

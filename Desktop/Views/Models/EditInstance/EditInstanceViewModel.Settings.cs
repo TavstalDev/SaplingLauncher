@@ -12,6 +12,7 @@ using Tavstal.BeaconSDK.Enums;
 using Tavstal.BeaconSDK.Helpers.Platform;
 using Tavstal.BeaconSDK.Models.Logging;
 using Tavstal.BeaconSDK.Services.Abstractions;
+using Tavstal.BeaconSDK.Services.Abstractions.Logging;
 using Tavstal.SaplingLauncher.Desktop.Models.Avalonia;
 using Tavstal.SaplingLauncher.Desktop.Models.Config.Instance;
 using Tavstal.SaplingLauncher.Desktop.Models.DTOs;

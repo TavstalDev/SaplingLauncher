@@ -3,6 +3,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Tavstal.BeaconSDK.Models.Logging;
 using Tavstal.BeaconSDK.Services.Abstractions;
+using Tavstal.BeaconSDK.Services.Abstractions.Logging;
 using Velopack;
 using GithubSource = Velopack.Sources.GithubSource;
 

@@ -12,6 +12,7 @@ using Tavstal.BeaconSDK.Models.Config;
 using Tavstal.BeaconSDK.Models.Logging;
 using Tavstal.BeaconSDK.Services.Abstractions;
 using Tavstal.BeaconSDK.Services.Abstractions.Auth;
+using Tavstal.BeaconSDK.Services.Abstractions.Logging;
 using Tavstal.SaplingLauncher.Desktop.Models;
 using Tavstal.SaplingLauncher.Desktop.Services.Accounts;
 using Tavstal.SaplingLauncher.Desktop.Services.Presentation.Abstractions;

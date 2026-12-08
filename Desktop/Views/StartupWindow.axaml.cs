@@ -17,6 +17,7 @@ using Tavstal.BeaconSDK.Models;
 using Tavstal.BeaconSDK.Models.Instance;
 using Tavstal.BeaconSDK.Models.Logging;
 using Tavstal.BeaconSDK.Services.Abstractions;
+using Tavstal.BeaconSDK.Services.Abstractions.Logging;
 using Tavstal.SaplingLauncher.Desktop.Localization;
 using Tavstal.SaplingLauncher.Desktop.Models;
 using Tavstal.SaplingLauncher.Desktop.Models.Avalonia;
