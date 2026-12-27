@@ -4,7 +4,7 @@
 
 # Sapling Launcher
 
-![Release (latest by date)](https://img.shields.io/github/v/release/TavstalDev/SaplingLauncher?style=plastic-square)
+![Release (latest by date)](https://img.shields.io/github/v/release/TavstalDev/SaplingLauncher?style=plastic-square&label=latest%20version)
 ![Workflow Status](https://img.shields.io/github/actions/workflow/status/TavstalDev/SaplingLauncher/snapshot.yml?branch=stable&label=release)
 ![Snapshot](https://img.shields.io/github/actions/workflow/status/TavstalDev/SaplingLauncher/snapshot.yml?branch=snapshot&label=snapshot)
 ![License](https://img.shields.io/github/license/TavstalDev/SaplingLauncher?style=plastic-square)
